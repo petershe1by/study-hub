@@ -49,3 +49,6 @@ footer{border-top:1px solid #dce2e7;padding:18px 0 32px}
 .teal .cover svg{right:-2%;width:40%;bottom:-20%;opacity:.87}
 @media(min-width:801px){.teal .cover svg{width:43%;right:1%;bottom:-2%}.teal h3{font-size:clamp(20px,1.9vw,26px)}.teal .cover small{letter-spacing:0.7px}}
 @media(max-width:450px){.teal .cover svg{right:1%;bottom:0;width:41%}}
+.berry{--color:#8b3055}
+.berry .cover svg{width:40%;right:-2%;bottom:-7%;opacity:.84}
+@media(min-width:801px){.berry h3{font-size:clamp(20px,1.9vw,26px)}}
