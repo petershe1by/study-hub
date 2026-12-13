@@ -19,7 +19,10 @@ h2{font-size:20px;margin-bottom:16px;display:flex;align-items:center;gap:18px}
 h2:after{content:"";height:1px;background:#d8dfe4;flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 article{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 4px #18263808,0 0 0 1px #dce2e7;display:flex;flex-direction:column}
-.blue{--color:#184cb4}.green{--color:#066659}.rust{--color:#a24125}
+.blue{--color:#184cb4}.green{--color:#066659}.rust{--color:#a24125}.violet{--color:#59398b}
+.violet .cover svg{right:-22%;opacity:.55}
+.violet h3{font-size:clamp(18px,1.85vw,25px)}
+@media(max-width:800px){.violet .cover h3{font-size:clamp(20px,5.6vw,25px)}}
 .cover{display:block;background:linear-gradient(90deg,#0b152037,transparent 3%,#ffffff15 4%,#0b152020 5%,transparent 6%),var(--color);color:white;position:relative;isolation:isolate;overflow:hidden;padding:24px 0 34px 8%}
 .cover svg{position:absolute;z-index:-1;right:-12%;width:54%;bottom:-28%;opacity:.72;stroke-width:.85;transition:transform .4s}
 .cover:hover svg{transform:scale(1.08)}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微纳电子材料与器件 · 绪论至第 3 章 | 复习书架</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body id="top">
+<header>
+  <a href="../index.html#microelectronics">← 复习书架</a>
+  <a href="handout.pdf" download="微纳电子材料与器件讲义_绪论至第3章.pdf">下载 PDF · 19 页</a>
+</header>
+<div class="layout">
+<aside>
+<details id="contents" open>
+<summary>讲义目录</summary>
+<nav aria-label="章节目录">
+<strong>绪论</strong>
+<a href="#intro">绪论与制造工艺</a>
+<strong>第 1 章　纳米技术与量子基础</strong>
+<a href="#scale">纳米尺度与分类</a>
+<a href="#effects">四类纳米效应</a>
+<a href="#blackbody">黑体辐射</a>
+<a href="#bohr">波尔模型与氢光谱</a>
+<a href="#photoelectric">光电效应</a>
+<a href="#compton">康普顿散射与物质波</a>
+<strong>第 2 章　半导体与能带</strong>
+<a href="#bands">本征半导体与能带</a>
+<a href="#doping">掺杂与载流子</a>
+<a href="#devices">光伏与 LED</a>
+<a href="#review">综合复习与自测</a>
+<strong>第 3 章　显微成像技术</strong>
+<a href="#stm">扫描隧道显微镜</a>
+<a href="#stm-mode">STM 模式与判图</a>
+<a href="#probes">扫描探针技术</a>
+<a href="#sem">扫描电子显微镜</a>
+<a href="#eds">SEM 制样与能谱</a>
+<a href="#tem">透射电子显微镜</a>
+<a href="#samples">TEM 制样与判图</a>
+<a href="#quiz">显微成像自测</a>
+</nav>
+</details>
+</aside>
+<main>
+<div class="opening"><small>绪论至第 3 章</small>
+<h1>微纳电子材料与器件</h1></div>
+<p>本讲义从微电子制造流程入手，解释材料进入纳米尺度后为什么会出现新性质，再用量子化、电子跃迁和能带模型说明半导体怎样导电、吸光和发光。第 3 章通过 STM、SEM 和 TEM 说明怎样观察微纳结构。各节末尾的页码按原 PDF 从封面起计。</p>
+<section id="intro"><h2>0 绪论</h2>
+<h3>从材料到器件</h3>
+<p>硅、锗等半导体的导电性能可以通过掺杂调节。课件以双极型晶体管为例，它有发射极、基极、集电极三端，分 NPN 和 PNP 两类，可用于放大和开关。把大量器件和互连做在同一芯片上，便形成集成电路。典型应用有通信、计算、消费电子和工业控制。课件用晶体管、集成电路、大规模和超大规模集成、纳米尺度器件串起技术发展。</p>
+<h3>工艺分工</h3>
+<div class="matrix"><table><thead><tr><th>环节</th><th>作用</th><th>关注参数或例子</th></tr></thead><tbody><tr><td>薄膜制备</td><td>形成导电层、绝缘层或其他功能层</td><td>PVD、CVD、电镀，关注厚度和均匀性</td></tr><tr><td>光刻与刻蚀</td><td>光刻形成光刻胶图形，刻蚀把图形转入下层材料</td><td>分辨率、尺寸控制、图形一致性</td></tr><tr><td>掺杂</td><td>引入杂质以调节载流子浓度</td><td>掺杂浓度、深度和均匀性</td></tr><tr><td>封装与测试</td><td>实现电连接并保护芯片，再验证功能、性能和可靠性</td><td>贴装、引脚连接、塑封或陶瓷封装，温度循环等</td></tr></tbody></table></div>
+<p>功能测试回答“能否正常工作”，性能测试测频率、功耗等指标，可靠性测试观察长期或加速应力下是否失效。绪论还列出石墨烯等新材料、纳米压印等新工艺，以及 3D 堆叠和异质集成。</p>
+<p class="source">课件 0《绪论》第 2–24 页。课件列出的考核权重为平时 30%（课堂表现、课后作业）、期末 70%。</p>
+</section>
+<section id="scale"><h2>1.1 纳米尺度与材料分类</h2>
+<h3>怎样判断材料进入了纳米尺度</h3>
+<p>1 nm = 10<sup>−9</sup> m，1 μm = 1000 nm。课件把约 1–100 nm 作为纳米尺度。识别纳米材料时，看组成单元、晶粒、膜厚或孔径等结构特征是否至少有一个方向达到这一尺度，再联系尺度变化引起的性能变化。样品外形可以远大于 100 nm，例如由纳米晶粒组成的块体。</p>
+<h3>维度按可延伸方向计数</h3>
+<div class="matrix"><table><thead><tr><th>类别</th><th>几何判据</th><th>典型例子</th></tr></thead><tbody><tr><td>零维 0D</td><td>三个方向都受限在纳米尺度</td><td>纳米颗粒、半导体量子点</td></tr><tr><td>一维 1D</td><td>横截面两个方向受限，沿一个方向延伸</td><td>纳米线、纳米棒、碳纳米管</td></tr><tr><td>二维 2D</td><td>厚度方向受限，面内两个方向延伸</td><td>纳米薄膜、石墨烯、超晶格中的薄层</td></tr><tr><td>三维 3D</td><td>整体为三维块体，内部有纳米尺度的结构单元</td><td>纳米晶陶瓷、部分纳米多孔材料</td></tr></tbody></table></div>
+<p>同一个样品可同时按不同口径描述。例如，硅纳米线按形貌属一维，按组成属半导体，作为检测元件时可归入纳米敏感材料。课件还按物理性质列出磁性、铁电、超导、热电等材料。</p>
+<p class="example"><b>判别例　</b>直径 20 nm、长 5 μm 的纳米线，横向两个方向受限，轴向延伸，所以归为一维。若颗粒三个方向均约 20 nm，则归为零维。</p>
+<h3>怎样观察纳米结构</h3>
+<div class="matrix"><table><thead><tr><th>方法</th><th>主要信号</th><th>适合读出的信息</th></tr></thead><tbody><tr><td>扫描隧道显微镜 STM</td><td>导电针尖和样品之间的隧穿电流，电流对间距非常敏感</td><td>导体或半导体表面的原子尺度图像，也可用于操纵单个原子</td></tr><tr><td>扫描电子显微镜 SEM</td><td>电子束扫描时收集二次电子等信号</td><td>样品表面形貌</td></tr><tr><td>透射电子显微镜 TEM</td><td>电子束穿过薄样品后形成的信号</td><td>薄样品内部结构、晶格等信息</td></tr></tbody></table></div>
+<p>STM 图像还受样品局部电子态影响。课件中的硅表面、人工排列原子和量子栅栏属于用 STM 认识纳米结构的例子。</p>
+<p class="source">课件 1.1《纳米技术概述》第 3–19、43–44 页。三种显微技术也见课件 0 第 6 页。</p>
+</section>
+<section id="effects"><h2>1.1 纳米材料的四类效应</h2>
+<h3>先判断变化的物理原因</h3>
+<div class="matrix"><table><thead><tr><th>效应</th><th>判断线索</th><th>典型结果</th></tr></thead><tbody><tr><td>表面效应</td><td>尺寸越小，比表面积及表面原子占比越高，表面原子常具有较低配位数，界面作用更明显</td><td>吸附、催化、润湿及烧结行为改变</td></tr><tr><td>小尺寸效应</td><td>几何尺寸接近某个物理特征尺度，例如电子平均自由程、光波波长或激子尺度</td><td>边界散射使金属纳米结构电阻率上升，光学和磁学响应改变</td></tr><tr><td>量子尺寸效应</td><td>空间限域增强，相关能级间距增大。若间距与 k<sub>B</sub>T 可比或更大，热展宽较难掩盖离散结构</td><td>金属小颗粒近费米能级由准连续转为可分辨的离散能级，半导体量子点的吸收和发光随尺寸改变</td></tr><tr><td>宏观量子隧道效应</td><td>能描述宏观系统的集体自由度可发生隧穿</td><td>超导约瑟夫森结中的集体量子隧穿</td></tr></tbody></table></div>
+<h3>表面积和体积怎样缩放</h3>
+<p>对直径 d 的球，表面积 S = πd<sup>2</sup>，体积 V = πd<sup>3</sup>/6，因此 S/V = 6/d。同材质球形粒子从 100 nm 缩至 10 nm，单位体积的表面积增至 10 倍。若把同质量材料分成更小的粒子，且忽略团聚，暴露的总表面积也增至 10 倍。最小颗粒的表面原子比例还受原子排列影响，几何比例式用于看趋势。</p>
+<h3>量子限域怎样改变发光</h3>
+<p>对同一种半导体，在量子限域显著时，粒子缩小通常使有效跃迁能量增大，由 λ = hc/ΔE 得到发光趋向短波。孤立氢原子的离散谱线和纳米结构的离散能级都能用能级差解释，但各自的能级结构由不同的势能和边界条件决定。久保模型讨论金属微粒低温下离散能级的影响。</p>
+<h3>用结构解释应用</h3>
+<p>课件以多孔纳米硅说明发光与光电集成，以碳纳米管说明一维结构和尖端场发射，以 C<sub>60</sub> 说明笼状分子结构。纳米线可用于敏感器件，量子点可用于荧光成像，纳米结构也可用于能量采集、电极和催化。</p>
+<p class="example"><b>概念辨析　</b>库珀对的电荷量为 2e。电荷量与电流的量纲不同，理解宏观量子隧穿时应关注集体自由度穿越势垒。单电子穿过 STM 的真空间隙属于微观隧穿。</p>
+<p class="source">课件 1.1《纳米技术概述》第 21–34 页（效应）、第 36–55 页（应用）。</p>
+</section>
+<section id="blackbody"><h2>1.2 黑体辐射与能量量子化</h2>
+<h3>三个实验问题</h3>
+<div class="matrix"><table><thead><tr><th>现象</th><th>需要解释的问题</th><th>课件采用的思路</th></tr></thead><tbody><tr><td>黑体辐射</td><td>不同频率的辐射能量如何分布？</td><td>普朗克的能量量子假说</td></tr><tr><td>氢原子光谱</td><td>为何只出现一条条分立谱线？</td><td>波尔定态与跃迁</td></tr><tr><td>光电效应</td><td>为何存在阈频，最大动能为何随频率改变？</td><td>爱因斯坦的光子模型</td></tr></tbody></table></div>
+<h3>黑体与热平衡</h3>
+<p>理想黑体能吸收全部入射辐射。用开小孔的等温腔近似黑体，小孔射出的辐射可反映腔内的热平衡光谱。在热平衡下，黑体谱由绝对温度 T 决定。温度升高时，波长谱峰向短波移动。</p>
+<h3>普朗克定律</h3>
+<p>普朗克把腔壁中的振子与辐射之间的能量交换写成 hν 的整数倍。课件用按频率计的谱能量密度 ρ<sub>ν</sub>，因此 ρ<sub>ν</sub> dν 表示单位体积中频率区间 [ν, ν + dν] 的辐射能量。</p>
+<p class="formula">ρ<sub>ν</sub>(T) = (8πhν<sup>3</sup>/c<sup>3</sup>) / [exp(hν/k<sub>B</sub>T) − 1]</p>
+<p>设 x = hν/(k<sub>B</sub>T)。x 表示一份能量量子与热能尺度的比值。利用分母在不同范围的近似，可以看出同一个公式如何过渡到两个经典形式。</p>
+<div class="matrix"><table><thead><tr><th>条件</th><th>分母近似</th><th>极限</th></tr></thead><tbody><tr><td>x ≫ 1，高频或短波</td><td>exp(x) − 1 ≈ exp(x)</td><td>Wien 近似  ρ<sub>ν</sub> ≈ (8πhν<sup>3</sup>/c<sup>3</sup>) exp(−x)</td></tr><tr><td>x ≪ 1，低频或长波</td><td>exp(x) − 1 ≈ x</td><td>Rayleigh–Jeans 近似  ρ<sub>ν</sub> ≈ 8πν<sup>2</sup>k<sub>B</sub>T/c<sup>3</sup></td></tr></tbody></table></div>
+<p>低频极限与实验相符。若把 Rayleigh–Jeans 公式外推到高频，谱密度随 ν<sup>2</sup> 无限制增大，总辐射能量发散，即紫外灾难。普朗克式在高频有指数衰减。</p>
+<p class="example"><b>符号与谱变量　</b>式中的 c 为真空光速。维恩位移常数另用 b 表示，波长谱满足 λ<sub>max</sub>T = b ≈ 2.898 × 10<sup>−3</sup> m·K。ρ<sub>ν</sub> 与按波长定义的谱密度之间需要换算频带宽度，两个谱的峰位不能直接用 c/λ 对换。</p>
+<p class="source">课件 1.2《电子的波粒二象性》第 2–11 页。</p>
+</section>
+<section id="bohr"><h2>1.2 波尔模型与氢原子线光谱</h2>
+<h3>定态与跃迁</h3>
+<p>波尔假定原子有一组分立的定态，原子处于这些定态时不辐射。由高能级跃迁到低能级时可发射光子，反向跃迁可吸收光子，光子的能量为两能级差的绝对值。角动量量子化为 L = μvr = nℏ，其中 ℏ = h/(2π)，μ 是电子与原子核的约化质量，n = 1, 2, 3, …。</p>
+<h3>氢原子能级怎样求出</h3>
+<p>在波尔的圆轨道模型中，库仑力提供向心力。用 SI 单位写出两条关系，其中 k<sub>e</sub> = 1/(4πε<sub>0</sub>)，e 为元电荷大小。</p>
+<p class="formula">μv<sup>2</sup>/r = k<sub>e</sub>e<sup>2</sup>/r<sup>2</sup>， μvr = nℏ</p>
+<p>代入角动量条件得 r<sub>n</sub> = n<sup>2</sup>ℏ<sup>2</sup>/(μk<sub>e</sub>e<sup>2</sup>) ≈ n<sup>2</sup>a<sub>0</sub>，a<sub>0</sub> ≈ 0.0529 nm。由动能 T = k<sub>e</sub>e<sup>2</sup>/(2r)、势能 U = −k<sub>e</sub>e<sup>2</sup>/r 得总能量 E = −k<sub>e</sub>e<sup>2</sup>/(2r)。以电子与原子核相距无穷远时为零能级，得到</p>
+<p class="formula">E<sub>n</sub> = −μk<sub>e</sub><sup>2</sup>e<sup>4</sup>/(2n<sup>2</sup>ℏ<sup>2</sup>) ≈ −13.6 eV/n<sup>2</sup></p>
+<p>n 增大时，E<sub>n</sub> 从负值逼近 0，相邻能级间距逐渐缩小。n = 1 为基态。由基态电离到连续态阈值，至少需要约 13.6 eV。</p>
+<h3>从能级差算发射谱线</h3>
+<p>设高能级的量子数为 n、低能级为 m，且 n &gt; m。先算正的能量差，再换算频率或波长。</p>
+<p class="formula">hν = E<sub>n</sub> − E<sub>m</sub>， 1/λ = R<sub>H</sub>(1/m<sup>2</sup> − 1/n<sup>2</sup>)</p>
+<p>R<sub>H</sub> ≈ 1.097 × 10<sup>7</sup> m<sup>−1</sup>。终态 m = 1 为莱曼系，m = 2 为巴尔末系，m = 3 为帕邢系。例题中使用 hc ≈ 1240 eV·nm。</p>
+<p class="example"><b>例题　</b>n = 3 → m = 2 时，ΔE ≈ 13.6(1/4 − 1/9) = 1.89 eV，λ ≈ 1240/1.89 ≈ 656 nm，是巴尔末系的一条红线。</p>
+<h3>旧量子论的适用范围</h3>
+<p>索末菲把 L = nℏ 推广为周期运动的作用量条件 ∮p<sub>i</sub> dq<sub>i</sub> = n<sub>i</sub>h。波尔模型能解释氢原子等单电子体系的主要谱线规律。复杂原子的谱线、相对强度及非束缚态等问题需要进一步的量子力学描述。</p>
+<p class="source">课件 1.2 第 6–7、12–19 页，课件 1.1 第 30–32 页。库仑常数按 SI 写法列出。</p>
+</section>
+<section id="photoelectric"><h2>1.3 光子与光电效应</h2>
+<h3>光子的能量与动量</h3>
+<p>爱因斯坦将能量量子引入对光的描述。频率为 ν、真空波长为 λ 的单个光子，能量和动量大小分别为</p>
+<p class="formula">E = hν = hc/λ， p = E/c = h/λ</p>
+<p>频率提高或波长缩短，每个光子的能量与动量都增大。同一频率下，增强光强意味着单位面积、单位时间内入射的光子更多。</p>
+<h3>外光电效应的能量收支</h3>
+<p>入射光子被金属中的电子吸收。电子逃离金属表面至少要克服逸出功 A（也常记为 W 或 φ）。取能量损失最小的电子，得到最大初动能 K<sub>max</sub>。</p>
+<p class="formula">K<sub>max</sub> = ½m<sub>e</sub>v<sub>max</sub><sup>2</sup> = hν − A</p>
+<p class="formula">ν<sub>0</sub> = A/h， λ<sub>0</sub> = hc/A， eU<sub>s</sub> = K<sub>max</sub></p>
+<p>ν<sub>0</sub> 为阈频，λ<sub>0</sub> 为阈值波长，U<sub>s</sub> 是遏止电压的大小。ν &gt; ν<sub>0</sub>（λ &lt; λ<sub>0</sub>）时，最大初动能为正。阈值处 K<sub>max</sub> = 0。在普通单光子模型下，低于阈频时单纯提高光强也不能使电子逸出。</p>
+<div class="matrix"><table><thead><tr><th>改变什么</th><th>在金属表面条件固定时怎么看结果</th></tr></thead><tbody><tr><td>固定频率，增大光强</td><td>超过阈频时，通常每秒逸出的电子增多，饱和光电流增大，最大初动能和遏止电压不变</td></tr><tr><td>提高入射频率</td><td>越过阈值后，最大初动能按 hν − A 增大。K<sub>max</sub>–ν 图的斜率为 h，横轴截距为 ν<sub>0</sub></td></tr><tr><td>换成逸出功更大的金属</td><td>阈频升高，阈值波长缩短。频率相同时，若电子仍能逸出，最大初动能较小</td></tr></tbody></table></div>
+<h3>计算例题</h3>
+<p>设金属逸出功 A = 2.20 eV，用 400 nm 的单色光照射。光子能量约为 1240/400 = 3.10 eV，大于逸出功，故 K<sub>max</sub> = 0.90 eV，U<sub>s</sub> = 0.90 V。阈值波长 λ<sub>0</sub> ≈ 564 nm。若改用 620 nm 光，光子能量约 2.00 eV，低于阈值。</p>
+<p class="example"><b>单位换算　</b>1 eV ≈ 1.602 × 10<sup>−19</sup> J。用 hc ≈ 1240 eV·nm 时，波长代 nm，算得能量单位为 eV。若 K<sub>max</sub> 已用 eV 表示，遏止电压的伏特数等于该能量的电子伏特数。</p>
+<p class="source">课件 1.2 第 5、13 页，课件 1.3《光量子》第 3–4 页。遏止电压及例题为计算补充。</p>
+</section>
+<section id="compton"><h2>1.3 康普顿散射与物质波</h2>
+<h3>为什么散射光的波长变长</h3>
+<p>X 射线被材料散射时，可观察到原波长分量和波长较长的分量。对移位分量，可把过程近似成一个光子与一个初始静止的自由电子发生碰撞。光子把能量和动量传给反冲电子，光子的频率降低、波长变长。散射角 θ 指入射光子方向和出射光子方向的夹角。</p>
+<h3>波长位移公式</h3>
+<p class="formula">Δλ = λ′ − λ = [h/(m<sub>e</sub>c)](1 − cos θ) = 2λ<sub>C</sub> sin<sup>2</sup>(θ/2)</p>
+<p>电子的康普顿波长 λ<sub>C</sub> = h/(m<sub>e</sub>c) ≈ 2.426 pm = 0.002426 nm。θ 从 0° 增大到 180° 时，位移从 0 增至约 4.852 pm。θ = 90° 时，位移恰为 λ<sub>C</sub>。原波长分量可与束缚较紧电子参与的近似弹性散射有关。</p>
+<p class="example"><b>例题　</b>入射 X 射线 λ = 0.0710 nm，测得散射角 θ = 90°。先把位移 2.426 pm 换成 0.002426 nm，得到 λ′ ≈ 0.07343 nm。若还要求反冲电子动能，可用 K = hc(1/λ − 1/λ′)。</p>
+<h3>补充 康普顿位移怎样得到</h3>
+<p>令 p<sub>e</sub> 为反冲电子动量大小，E、E′ 为入射与散射光子能量。初态电子静止，动量三角形与相对论能量守恒给出</p>
+<p class="formula">p<sub>e</sub><sup>2</sup>c<sup>2</sup> = E<sup>2</sup> + E′<sup>2</sup> − 2EE′ cos θ</p>
+<p class="formula">E + m<sub>e</sub>c<sup>2</sup> = E′ + √(m<sub>e</sub><sup>2</sup>c<sup>4</sup> + p<sub>e</sub><sup>2</sup>c<sup>2</sup>)</p>
+<p>将第二式移项平方，代入第一式并约去共同项，得 1/E′ − 1/E = (1 − cos θ)/(m<sub>e</sub>c<sup>2</sup>)。再用 E = hc/λ，即得波长位移。</p>
+<h3>补充 电子的波粒二象性</h3>
+<p>光电效应说明光以一份一份的能量与电子交换，康普顿散射进一步显示光子携带动量。电子也具有波动性，德布罗意关系为 λ = h/p。晶体中的电子衍射可用这一波长解释。若电子由静止经电压 U 加速，且 eU 远小于电子静能 m<sub>e</sub>c<sup>2</sup>，则 p ≈ √(2m<sub>e</sub>eU)。代入 U = 150 V，λ ≈ 0.100 nm，与常见晶格尺度相近。</p>
+<p>课件最后用光量子芯片和量子计算作应用引入。光学干涉可用于操控光子量子态，探测器读出时则会记录单次光子事件。</p>
+<p class="source">课件 1.3 第 5–8 页。相对论推导、德布罗意关系和加速电子例题为讲义补充。</p>
+</section>
+<section id="bands"><h2>2 能带形成与本征半导体</h2>
+<h3>从原子能级到晶体能带</h3>
+<p>孤立原子的允许能量为离散能级。大量原子靠近形成晶体时，相邻原子的电子波函数重叠，原来能量相同的原子态分裂成许多非常密集的允许能级，形成能带。外层电子可在晶体范围内离域，课件称为共有化运动。</p>
+<h3>怎样读半导体的能带图</h3>
+<div class="matrix"><table><thead><tr><th>符号</th><th>名称</th><th>物理含义</th></tr></thead><tbody><tr><td>E<sub>C</sub></td><td>导带底</td><td>导带的最低能量</td></tr><tr><td>E<sub>V</sub></td><td>价带顶</td><td>价带的最高能量</td></tr><tr><td>E<sub>g</sub> = E<sub>C</sub> − E<sub>V</sub></td><td>禁带宽度</td><td>理想晶体中价带顶和导带底间无允许带态的能量间隔</td></tr><tr><td>E<sub>F</sub></td><td>费米能级</td><td>热平衡下电子系统的化学势，用来确定允许态的电子占据概率。E<sub>F</sub> 可位于禁带</td></tr></tbody></table></div>
+<figure><a href="figures/1.png"><img width="1140" height="337" src="figures/1.png" alt="本征半导体的导带、价带、费米能级与电子跃迁。" loading="lazy"></a>
+<figcaption>图 1　本征半导体的能带示意。纵轴为能量，箭头表示热激发，能级间隔未按实际比例绘制。</figcaption></figure>
+<h3>电子和空穴怎样成对产生</h3>
+<p>理想本征半导体在 0 K 时价带满、导带空。升温后，少数价带电子可被热激发到导带，同时在价带留下空位，这个空位作为有效带正电的载流子处理，称为空穴。热平衡时，电子与空穴成对产生或复合，所以本征材料的浓度满足 n = p = n<sub>i</sub>。本征费米能级通常在禁带中部附近。</p>
+<h3>为什么金属与绝缘体的导电性不同</h3>
+<p>金属具有部分填充的能带，或存在能带重叠，费米能级附近有可用能态，电子较易响应电场。半导体和绝缘体都有禁带。通常绝缘体的禁带较宽，常温下热激发的载流子极少。课件还用准金属作对照，讨论极小重叠等能带情形。</p>
+<p class="source">课件 2《半导体与能带理论》第 4–14 页。</p>
+</section>
+<section id="doping"><h2>2 掺杂与载流子</h2>
+<h3>施主给电子 受主留下空穴</h3>
+<div class="matrix"><table><thead><tr><th>项目</th><th>N 型半导体</th><th>P 型半导体</th></tr></thead><tbody><tr><td>掺杂与杂质能级</td><td>施主能级 E<sub>D</sub> 略低于导带底 E<sub>C</sub></td><td>受主能级 E<sub>A</sub> 略高于价带顶 E<sub>V</sub></td></tr><tr><td>电子往哪里走</td><td>施主电子进入导带，留下正电离子 D<sup>+</sup></td><td>价带电子被受主俘获，留下空穴和负电离子 A<sup>−</sup></td></tr><tr><td>多数与少数载流子</td><td>电子为多数，空穴为少数</td><td>空穴为多数，电子为少数</td></tr><tr><td>费米能级移动</td><td>通常上移，靠近导带</td><td>通常下移，靠近价带</td></tr></tbody></table></div>
+<figure><a href="figures/2.png"><img width="1140" height="372" src="figures/2.png" alt="N 型施主能级靠近导带，P 型受主能级靠近价带。箭头表示电子跃迁。" loading="lazy"></a>
+<figcaption>图 2　浅杂质能级及电子跃迁方向。虚线表示费米能级，位置按常见非简并掺杂示意。</figcaption></figure>
+<h3>怎样根据材料判断掺杂类型</h3>
+<p>硅中常见的施主是磷或砷，受主是硼。课件以 GaAs 为例。若 VI 族元素取代 V 族 As 位，通常形成施主。若 II 族元素取代 III 族 Ga 位，通常形成受主。判断化合物半导体的掺杂类型时，要把杂质与它取代的晶格原子比较。</p>
+<h3>浓度与工艺</h3>
+<p>低浓度时，杂质能级可近似为分立的局域态。掺杂很重时，杂质态可能相互重叠并形成杂质带。离子注入把加速后的杂质离子送入晶圆，可通过选择离子种类、剂量和能量调节载流子类型、浓度和掺杂深度。</p>
+<p class="example"><b>常见误读　</b>施主失去电子后留下的是固定在晶格中的正电离子。N 型材料的少数空穴属于价带载流子。均匀样品在宏观上仍可保持电中性，N 和 P 表示哪类载流子占多数。</p>
+<p class="source">课件 2 第 12、14–18 页。</p>
+</section>
+<section id="devices"><h2>2 能带怎样决定器件功能</h2>
+<h3>光伏电池把光能转为电能</h3>
+<p>入射光子要引起理想半导体的带间激发，能量 hν 至少需达到禁带宽度 E<sub>g</sub>。达到条件并被吸收的光可在材料内产生电子–空穴对，结区电场等机制把两类载流子分离并收集，外电路中就可形成电流。</p>
+<p>禁带窄，能吸收更长波长的光，但器件可获得的电压受到较小禁带的限制。禁带宽，对较低能量的光利用不足。高能光子的多余能量通常经载流子热化损失。因此要把禁带宽度和入射光谱、器件结构一起考虑。</p>
+<p class="example"><b>例题　</b>取硅在室温下 E<sub>g</sub> ≈ 1.12 eV，估算带间吸收长波边 λ<sub>g</sub> ≈ 1240/1.12 ≈ 1110 nm。约 1000 nm 光子的能量高于该阈值，约 1200 nm 光子的能量低于该阈值。硅是间接带隙材料，带边吸收通常需要声子参与，吸收强度还受材料厚度影响。</p>
+<h3>LED 把电能转为光能</h3>
+<p>正向偏置下注入电子与空穴。当它们发生辐射复合时，可发射光子。常用直接带隙发光材料中，带边发光近似满足 hν ≈ E<sub>g</sub>。禁带宽度越大，发光波长通常越短。例如 450 nm 蓝光对应的光子能量约为 2.76 eV。课件以 GaN 基蓝光 LED 作为应用例子。</p>
+<p>LED 的颜色可通过选择材料、调节合金组分和量子阱结构来控制。常规掺杂主要用于形成 P/N 区和调节载流子注入。若特定杂质引入参与发光的能级，发光能量还可由这些能级间的跃迁决定。</p>
+<div class="matrix"><table><thead><tr><th>过程</th><th>电子发生什么变化</th><th>用哪个能量判断</th></tr></thead><tbody><tr><td>原子吸收或发射</td><td>在两个离散定态之间跃迁</td><td>两能级之差 ΔE</td></tr><tr><td>金属外光电效应</td><td>吸收光子后逸出到材料外</td><td>逸出功 A</td></tr><tr><td>光伏中的带间激发</td><td>价带电子进入导带，产生电子–空穴对</td><td>半导体禁带宽度 E<sub>g</sub></td></tr><tr><td>LED 带边辐射复合</td><td>导带电子与价带空穴复合并发光</td><td>跃迁能量，近似 E<sub>g</sub></td></tr></tbody></table></div>
+<h3>制造与产业讨论</h3>
+<p>课件还列出半导体制造的能耗与污染、绿色工厂，以及关键设备、材料和产业链配套等讨论主题。这些主题对应绪论中的工艺选择、集成与可靠性。</p>
+<p class="source">课件 2 第 19–23 页。硅吸收长波边和蓝光光子能量为计算补充。</p>
+</section>
+<section id="review"><h2>绪论至第 2 章综合复习</h2>
+<h3>公式与适用条件</h3>
+<div class="matrix"><table><thead><tr><th>问题</th><th>关系式</th><th>使用条件</th></tr></thead><tbody><tr><td>球形颗粒比表面积</td><td>S/V = 6/d</td><td>d 为直径，比较时保持形状与材质可比</td></tr><tr><td>黑体谱的极限</td><td>x = hν/(k<sub>B</sub>T)</td><td>x ≫ 1 用 Wien，x ≪ 1 用 Rayleigh–Jeans</td></tr><tr><td>氢原子谱线</td><td>E<sub>n</sub> ≈ −13.6 eV/n<sup>2</sup>，hν = ∣ΔE∣</td><td>波尔模型的氢原子主能级</td></tr><tr><td>光电子最大初动能</td><td>K<sub>max</sub> = hc/λ − A</td><td>单光子外光电效应，先判断能否逸出</td></tr><tr><td>康普顿位移</td><td>Δλ = λ<sub>C</sub>(1 − cos θ)</td><td>自由电子近似静止，θ 为光子散射角</td></tr><tr><td>半导体带间光跃迁</td><td>E<sub>g</sub> = E<sub>C</sub> − E<sub>V</sub>，λ<sub>g</sub> ≈ hc/E<sub>g</sub></td><td>吸收边或近带边发光的估算</td></tr></tbody></table></div>
+<h3>自测题</h3>
+<p class="exercise">1　用同样质量的材料制成直径分别为 60 nm 和 15 nm 的球形颗粒，两组都忽略团聚。哪组总表面积更大？是另一组的几倍？</p>
+<p class="exercise">2　氢原子从 n = 4 跃迁到 n = 2 时发射的光子约有多少 eV？波长约为多少 nm？</p>
+<p class="exercise">3　逸出功为 2.50 eV 的金属用 500 nm 单色光照射时能否产生外光电效应？若换为 450 nm，最大初动能是多少？</p>
+<p class="exercise">4　X 射线发生 180° 康普顿散射，波长增量是多少 pm？</p>
+<p class="exercise">5　硅中掺入少量硼，画出杂质能级位置并写出多子、少子和离化杂质的电荷符号。</p>
+<p class="exercise">6　某半导体 E<sub>g</sub> = 2.00 eV。700 nm 光子能否产生理想带间激发？近带边辐射的波长约为多少？</p>
+<details class="answers"><summary>参考答案</summary>
+<p class="exercise">1　15 nm 组的总表面积是 60 nm 组的 4 倍。总材料体积相同，总表面积之比等于 (S/V) 之比。</p>
+<p class="exercise">2　ΔE ≈ 13.6(1/4 − 1/16) = 2.55 eV，λ ≈ 486 nm。</p>
+<p class="exercise">3　500 nm 对应 2.48 eV，低于逸出功。450 nm 对应约 2.76 eV，K<sub>max</sub> ≈ 0.26 eV。</p>
+<p class="exercise">4　1 − cos 180° = 2，故 Δλ ≈ 4.85 pm。</p>
+<p class="exercise">5　硼是受主，E<sub>A</sub> 略高于 E<sub>V</sub>。空穴为多子、电子为少子，离化受主带负电。</p>
+<p class="exercise">6　700 nm 对应约 1.77 eV，低于 E<sub>g</sub>。近带边波长约为 620 nm。</p>
+</details>
+<p class="source">换算常数  hc ≈ 1240 eV·nm，1 nm = 1000 pm，k<sub>B</sub> ≈ 8.617 × 10<sup>−5</sup> eV/K。自测题为讲义配套练习。</p>
+</section>
+<div class="chapter"><h2>第 3 章 显微成像技术</h2>
+<p>上一章用能级和能带描述电子可以处于哪些状态。本章转向实验观察。先问仪器接收什么信号，再问信号来自样品的哪个区域，最后判断图像能支持什么结论。页末标注的原课件页码从各 PDF 封面起计。</p>
+</div>
+<section id="stm"><h2>3.1 扫描隧道显微镜的成像原理</h2>
+<h3>电子怎样穿过间隙</h3>
+<p>导电针尖逼近样品，二者之间保留极小的间隙并加偏压。电子的波函数可延伸进势垒。即使电子能量 E 低于势垒高度 V<sub>0</sub>，也有一定概率穿过宽度为 a 的势垒。在矩形势垒且透射很弱的近似下，主要的距离依赖为</p>
+<p class="formula">T ∝ exp(−2κa)， κ = √[2m(V<sub>0</sub> − E)]/ℏ</p>
+<p>T 是透射概率，m 是粒子质量，ℏ = h/(2π)。势垒越宽、越高，或粒子越重，透射概率越小。计算 κ 时，能量和长度应使用彼此一致的单位。</p>
+<h3>从隧穿概率到可测电流</h3>
+<p>在小偏压、针尖和样品电子态近似不变时，电流大小可写成 |I| ∝ |V<sub>b</sub>| exp(−2κs)，s 是针尖与样品的间距。若以平均功函数 Φ 估计势垒，κ ≈ √(2m<sub>e</sub>Φ)/ℏ，Φ 越大，电流随距离衰减越快。电流对 s 的指数敏感性给了 STM 极高的垂直灵敏度。</p>
+<p class="example"><b>估算例　</b>取 Φ ≈ 4 eV 时，κ ≈ 10 nm<sup>−1</sup>。针尖靠近 0.10 nm，其他条件相同，电流倍率约为 exp(2 × 10 × 0.10) ≈ 7.4。亚纳米的机械振动也会显著改变电流。</p>
+<p>信号需要稳定的隧道电流通路，常规 STM 适合导体和满足导电条件的半导体。样品表面过厚的绝缘层和污染层通常会使成像困难。</p>
+<p class="source">课件 3.1《扫描隧道显微镜》第 2–8 页。指数式省略了矩形势垒透射系数中的前因子，数值例为讲义补充。</p>
+</section>
+<section id="stm-mode"><h2>3.1 STM 扫描模式与图像判读</h2>
+<h3>调节量决定图像记录什么</h3>
+<div class="matrix"><table><thead><tr><th>模式</th><th>如何扫描</th><th>横向各点记录什么</th></tr></thead><tbody><tr><td>恒电流</td><td>反馈比较电流与设定值，驱动 z 向压电器件，使平均电流跟随设定值</td><td>记录针尖高度 z(x,y)，可跟随一定范围内的表面起伏</td></tr><tr><td>恒高度</td><td>横扫时保持 z 近似固定，通过电流变化感知间隙和电子态变化</td><td>记录电流 I(x,y)，适合较平整的小区域，可较快扫描</td></tr></tbody></table></div>
+<figure><a href="figures/3.png"><img width="747" height="479" src="figures/3.png" alt="恒高度 STM 示意图" loading="lazy"></a>
+<figcaption>图 1　恒高度示意。针尖高度固定，跨过凸起处时针尖与样品的间隙较小。图取自课件 3.1 第 10 页。</figcaption></figure>
+<p>前提相同且局部电子态相近时，真实凸起会让恒高度模式中的电流增大。在恒电流模式中，反馈则让针尖退开，记录到较高的表观高度。遇到陡台阶或颗粒时，恒高度模式容易碰针，恒电流反馈也受响应速度和行程限制。</p>
+<h3>哪些部件影响成像</h3>
+<p>针尖需要尖锐、稳定，常用钨或铂铱合金。三维压电扫描器通过逆压电效应把电压变成微小位移，x、y 负责扫描，z 调节间隙。粗调机构负责让针尖安全接近工作距离。减震系统压低机械扰动，低噪声电流放大器和反馈电路负责读取并稳定信号。</p>
+<h3>恒电流图中的亮处怎样解释</h3>
+<p>同一设定电流下，局部电子态的变化也会让针尖升降。因而 z(x,y) 是表观形貌，可能同时包含几何起伏和与偏压有关的电子态衬度。可改变偏压比较图像，或用扫描隧道谱 STS 在特定位置测量 I–V 或 dI/dV。适用近似下，dI/dV 可用于研究样品局部电子态密度。</p>
+<p>课件的 Si(111)-7×7 是表面重构的图例。原子操纵、量子围栏与局部隧道谱分别展示了 STM 还能操控原子、观测表面电子行为和比较不同位置的电子态。</p>
+<p class="source">课件 3.1 第 9–20、30 页。表观高度与 dI/dV 的解释为判图补充。</p>
+</section>
+<section id="probes"><h2>3.1 扫描探针技术怎样扩展</h2>
+<p>扫描探针技术共用的思路是用小探针逐点扫描，让信号由探针与样品的局部相互作用决定。改变探针、读出信号和反馈量，就能探测不同性质。</p>
+<h3>从作用力到局部物理量</h3>
+<div class="matrix"><table><thead><tr><th>技术</th><th>探针感受什么</th><th>能读出什么</th></tr></thead><tbody><tr><td>AFM 原子力显微镜</td><td>针尖与样品相互作用导致微悬臂弯曲或振动改变</td><td>表面形貌，可用于绝缘样品。课件以接触式排斥力为例</td></tr><tr><td>激光力显微术（课件写作 LFM）</td><td>近共振探针受局部作用力影响，振幅随之变化，激光读出位移</td><td>表面起伏。课件此处用 LFM 指其介绍的激光读出方式</td></tr><tr><td>MFM 磁力显微镜</td><td>磁化探针感受样品漏磁场引起的力梯度</td><td>磁畴及磁记录图样</td></tr><tr><td>EFM 静电力显微镜</td><td>针尖与样品间的静电作用改变探针振动</td><td>与表面电荷、电势等有关的电学衬度</td></tr></tbody></table></div>
+<h3>怎样探测界面和其他局部性质</h3>
+<div class="matrix"><table><thead><tr><th>技术</th><th>信号或功能</th></tr></thead><tbody><tr><td>BEEM 弹道电子发射显微术</td><td>STM 针尖注入电子，测量穿过埋藏界面后收集到的电流，研究局部界面势垒</td></tr><tr><td>SICM 扫描离子电导显微镜</td><td>电解液中微滴管接近表面时，离子通道受限，离子电流变小。保持电流设定值可跟随表面形貌</td></tr><tr><td>扫描热显微镜</td><td>读取热探针温度或热流变化，反映局部热传输</td></tr><tr><td>STP 扫描隧道电位法</td><td>测量扫描位置的局部电位，研究电流通过材料时的电位分布</td></tr><tr><td>PSTM 与扫描近场光学显微镜</td><td>用近场探针收集局部光信号。课件以全反射倏逝场和受孔径限制的光纤探针为例</td></tr></tbody></table></div>
+<p class="example"><b>选用例　</b>观察绝缘薄膜表面台阶，可考虑 AFM。若样品需浸在电解液里，并希望以非接触方式跟随软表面，可考虑 SICM。要识别磁记录区域，则用带磁性探针的 MFM。</p>
+<p class="source">课件 3.1 第 21–29 页。</p>
+</section>
+<section id="sem"><h2>3.2 SEM 光栅扫描与电子衬度</h2>
+<h3>每个像素怎样形成</h3>
+<p>电子枪发射电子，电磁透镜把电子束聚成细探针，扫描线圈控制它在样品表面逐行移动。探测器在每个像素位置记录一种信号的强度，与束位置同步生成图像。课件列出钨灯丝、LaB<sub>6</sub> 和场发射电子枪。真空维持电子光学系统工作，并有助于减少气体散射和污染。</p>
+<p class="formula">M = L/l</p>
+<p>L 是显示宽度，l 是样品上的扫描宽度，二者用同一长度单位。若 L = 100 mm，l = 20 μm，则 M = 5000。重新排版或截屏会改变显示尺寸，测量时应读图中的比例尺。</p>
+<h3>同一束电子会产生哪些信号</h3>
+<div class="matrix"><table><thead><tr><th>信号</th><th>来源</th><th>主要用途</th></tr></thead><tbody><tr><td>SE 二次电子</td><td>束流与样品发生非弹性相互作用，激发出低能样品电子。典型能量低于 50 eV，信号主要来自近表面</td><td>观察颗粒、边缘、孔隙和断口形貌</td></tr><tr><td>BSE 背散射电子</td><td>入射电子在样品中散射后返回表面，能量通常高于 SE</td><td>比较成分，也可通过探测器方向获得形貌衬度</td></tr><tr><td>特征 X 射线</td><td>内层能级出现空位后，外层电子跃迁填补空位并释放特征光子</td><td>配合 EDS 或 WDS 鉴别元素</td></tr></tbody></table></div>
+<p>入射电子进入样品后会向纵深与横向散射。不同信号有不同的激发和逃逸范围，所以 SE 图上的细节尺度、BSE 图的空间分辨率、EDS 分析区域可能不同。</p>
+<figure><a href="figures/4.png"><img width="1092" height="438" src="figures/4.png" alt="锡铅镀层的二次电子像与背散射电子像" loading="lazy"></a>
+<figcaption>图 2　锡铅镀层的 SE 像（左）和 BSE 像（右）。截自课件 3.2 第 18 页。</figcaption></figure>
+<p>SE 对局部表面倾角和边缘敏感，凸起边缘常偏亮。对平整样品，若探测条件相同，BSE 成分像中平均原子序数较高的区域通常较亮。表面倾斜、探头位置及晶体取向也能改变 BSE 亮度。</p>
+<p class="source">课件 3.2《扫描电子显微镜》第 2–18 页。</p>
+</section>
+<section id="eds"><h2>3.2 SEM 制样与能谱分析</h2>
+<h3>分辨率 景深和放大倍率</h3>
+<p>分辨率指仍能分开的最小间距，景深指样品沿高度方向仍能清晰成像的范围。提高显示倍率只会把已采集的细节放大。课件第 20 页以 SE 约 5–10 nm、BSE 约 50–200 nm 举例。实际数值随设备、束能、探测器、样品和工作距离而变。不同信号下，应按实际图像和测量条件判断可见细节。</p>
+<h3>样品为何要固定和接地</h3>
+<p>导电样品可用导电胶固定，并确保观察面能经样品座泄放电荷。绝缘样品在常规高真空条件下可能积累电荷，出现异常亮区、条纹、漂移或失真。可按任务选用导电镀层、较低束能或设备支持的低真空模式。课件的约 20 nm 镀层厚度是制样示例。观察微细孔隙或做元素分析时，要考虑镀层遮盖细节、引入额外谱峰以及背景信号的可能。</p>
+<h3>从 X 射线峰识别元素</h3>
+<p>内层电子被击出后，较高能级的电子填补空位。释放的特征 X 射线能量等于能级差。例如从 L 层到 K 层的典型跃迁产生 K<sub>α</sub> 线。对同一系列的对应谱线，莫塞莱定律近似给出 ν ∝ (Z − σ)<sup>2</sup>，因此 λ = c/ν ∝ 1/(Z − σ)<sup>2</sup>。σ 为屏蔽常数。</p>
+<div class="matrix"><table><thead><tr><th>方法</th><th>测量什么</th><th>何时选用</th></tr></thead><tbody><tr><td>EDS 能量色散谱</td><td>一次采集一定能区内的 X 射线能量，便于快速测点、线扫和元素面分布</td><td>快速鉴别多个可测元素，对可疑的峰重叠需检查</td></tr><tr><td>WDS 波长色散谱</td><td>通过分析晶体分开不同波长的 X 射线，谱峰分辨能力较强</td><td>需要拆分邻近谱峰、分析较低含量或做较精确定量时</td></tr></tbody></table></div>
+<p>X 射线在样品内部的作用范围可能大于电子束直径。元素图的一个像素强度反映对应作用体积内的信号，边界也会受激发体积和峰重叠影响。</p>
+<p class="example"><b>判图例　</b>在抛光合金上用 BSE 找到亮、暗相后，分别采 EDS 谱或元素图来鉴别成分。若观察芯片导线断口的孔隙与裂纹，先用 SE 找形貌细节，再根据问题决定是否分析成分。</p>
+<p class="source">课件 3.2 第 19–34 页。衬度和元素图判读参考 JEOL 电镜术语，莫塞莱定律参见 NIST 的 Henry Moseley and the Periodic Table of the Elements。</p>
+</section>
+<section id="tem"><h2>3.3 TEM 光路与晶格成像</h2>
+<h3>电子束怎样同时用于成像和衍射</h3>
+<p>透射电子显微镜使用高能电子和电磁透镜。照明系统把电子送到薄样品，电子穿透样品时发生散射和衍射。物镜在像平面形成初级像，在后焦平面形成衍射图。中间镜把所需平面送入投影系统，再由屏幕或相机记录。</p>
+<p>常规 TEM 广束照明时，可用平行束得到投影像和选区电子衍射图。STEM 把会聚电子束聚焦成细探针并逐点扫描，用样品下方的探测器收集透射或散射电子。HRTEM 强调高分辨率，分析型电镜强调与成分、结构分析功能的组合。</p>
+<h3>为什么高能电子能观察小尺度结构</h3>
+<p>上一讲的德布罗意关系 λ = h/p 同样适用于电镜。加速电压升高，电子动量增大、波长减短。若计算高压电镜里的电子波长，应计入相对论修正。仪器最终可分辨的距离还受物镜像差、稳定性、样品厚度与取向影响。晶面衍射可以用布拉格关系理解，其中 d 为晶面间距，θ 为布拉格角。</p>
+<p class="formula">2d sin θ = nλ</p>
+<h3>点分辨与晶格分辨各测什么</h3>
+<p>点分辨能力用两个独立像点还能被区分的最小间距衡量。晶格分辨能力描述能够观察到的周期性晶格细节。晶格条纹常由透射波和衍射波干涉产生，其衬度受离焦、厚度和晶体取向影响。</p>
+<figure><a href="figures/5.png"><img width="1028" height="725" src="figures/5.png" alt="金的 (220) 与 (200) 晶格像" loading="lazy"></a>
+<figcaption>图 3　金的 (220) 与 (200) 晶格像。截自课件 3.3 第 10 页。</figcaption></figure>
+<p>图中的平行条纹可用来测量晶面间距。辨认晶面时，应把测到的间距与衍射、FFT 或成分信息结合。亮点与原子柱之间的对应取决于成像条件。</p>
+<p class="source">课件 3.3《透射电子显微镜》第 2–13 页。点分辨和高分辨成像定义参考 JEOL 电镜术语。</p>
+</section>
+<section id="samples"><h2>3.3 TEM 样品制备与判图</h2>
+<h3>薄样品需要兼顾可透射与代表性</h3>
+<p>课件第 14 页给出约 100–200 nm 的观察区厚度作示例。实际合适厚度随材料、加速电压和成像目标而变，高分辨观察常需要更薄的区域。过厚会增强多重散射和投影重叠。制样还要尽量保留原有结构，并确认所观察的位置能代表要研究的组织。</p>
+<div class="matrix"><table><thead><tr><th>样品路线</th><th>制备思路</th><th>图像所代表的对象</th></tr></thead><tbody><tr><td>直接样品 粉末</td><td>分散超细颗粒并沉积在带支持膜的载网上，使颗粒尽量独立</td><td>被电子透过的颗粒本身</td></tr><tr><td>直接样品 晶体薄膜</td><td>先把体材初步减薄，课件以约 100–200 μm 的薄片和直径 3 mm 圆片举例，再预减薄及终减薄</td><td>原材料中可透射的局部区域</td></tr><tr><td>间接样品 一级或二级复型</td><td>一级复型直接制作碳膜副本，二级复型先转印到塑料膜，再用碳膜复制</td><td>由复型膜保存的表面形貌</td></tr><tr><td>间接样品 萃取复型</td><td>用复型膜从基体中带出部分第二相颗粒</td><td>被提取并留在膜上的颗粒，适合研究析出相等</td></tr></tbody></table></div>
+<p>初减薄的 100–200 μm 与观察区的 100–200 nm 分属两个阶段，相同数值的单位相差 1000 倍。</p>
+<h3>看到图像后先判断什么</h3>
+<p>先读比例尺和模式。低倍图适合看颗粒尺寸、分散和界面位置。高分辨图适合看局部周期及缺陷。普通 TEM 是沿束向投影，厚度方向的结构可能重叠，明暗也会随衍射条件变化。若要证明某一相存在，可结合晶面间距、夹角、衍射和成分数据。</p>
+<p class="example"><b>测量例　</b>若相邻同类条纹之间量出 8 个间隔，总跨度为 1.88 nm，则 d = 1.88/8 ≈ 0.235 nm。沿垂直条纹方向取线，跨多个间隔取平均比只量一个间隔更稳。进一步判定晶面还需比对其他间距或衍射信息。</p>
+<h3>课件图例怎么用</h3>
+<p>纳米碗与纳米线图用来读几何关系，原位加热图用来跟踪催化剂融合和纳米带随时间的变化，金的晶格图用来读晶面间距。回答图像题时，先指出哪张图给出什么信息，再说明结论依据。</p>
+<p class="source">课件 3.3 第 6–18 页。多条纹间隔测量为讲义练习例。</p>
+</section>
+<section id="quiz"><h2>第 3 章综合复习</h2>
+<h3>按问题选择技术</h3>
+<div class="matrix"><table><thead><tr><th>想回答的问题</th><th>优先信号或技术</th><th>先确认的样品条件</th></tr></thead><tbody><tr><td>导电表面有无原子重构</td><td>STM 隧道电流及反馈高度</td><td>导电通路良好，表面清洁且稳定</td></tr><tr><td>绝缘薄膜台阶或粗糙度</td><td>AFM 悬臂响应</td><td>选合适探针及扫描方式</td></tr><tr><td>断口、线宽或孔隙长什么样</td><td>SEM 二次电子</td><td>样品固定，控制充电并看比例尺</td></tr><tr><td>抛光合金不同区域有哪些元素</td><td>SEM 的 BSE 定位，EDS 或 WDS 鉴别元素</td><td>表面平整，考虑峰重叠和作用体积</td></tr><tr><td>薄片内部晶格、界面及取向</td><td>TEM 或 HRTEM，结合电子衍射</td><td>观察区足够薄且有代表性</td></tr></tbody></table></div>
+<h3>自测题</h3>
+<p class="exercise">1　STM 针尖靠近样品 Δs，若 κ 不变，电流增加几倍？恒电流和恒高度各记录什么？</p>
+<p class="exercise">2　恒电流 STM 图的一处亮斑随偏压改变明显。应怎样解释这处亮斑？</p>
+<p class="exercise">3　SEM 图中 5 μm 的标尺在屏幕上长 25 mm，颗粒在同一图中长 40 mm。颗粒实际长多少？</p>
+<p class="exercise">4　抛光合金的 BSE 图出现亮相。能从亮度推断什么？怎样查明亮相含有哪些元素？</p>
+<p class="exercise">5　绝缘样品的 SEM 图出现随扫描变化的亮区和条纹。优先排查什么？可怎样改善？</p>
+<p class="exercise">6　TEM 样品初减薄至 150 μm，随后需要约 150 nm 的透明观察区。两种厚度相差多少倍？若 5 个晶格间隔共 1.02 nm，平均间距是多少？</p>
+<details class="answers"><summary>参考答案</summary>
+<p class="exercise">1　电流变为原来的 exp(2κΔs) 倍。恒电流记录反馈后的高度，恒高度记录隧道电流。</p>
+<p class="exercise">2　亮斑可能包含局部电子态衬度。比较多偏压图、附近区域和 STS，有助于分析来源。</p>
+<p class="exercise">3　按同图比例尺换算，40/25 × 5 μm = 8 μm。</p>
+<p class="exercise">4　在表面平整、探测条件一致时，亮区通常有较高平均原子序数。用 EDS 或 WDS 鉴别元素。</p>
+<p class="exercise">5　优先排查充电和接地。可改善导电通路，或按样品及仪器条件选择导电镀层、低束能或低真空。</p>
+<p class="exercise">6　厚度相差 1000 倍，平均晶格间距约为 1.02/5 = 0.204 nm。</p>
+</details>
+<p class="source">自测题为讲义配套练习。</p>
+</section>
+<footer><a href="#top">回到顶部 ↑</a><a href="../index.html#microelectronics">复习书架</a></footer>
+</main>
+</div>
+<script>
+const contents = document.querySelector('#contents');
+const narrow = matchMedia('(max-width: 850px)');
+function fitContents() {
+  contents.open = !narrow.matches;
+}
+fitContents();
+narrow.addEventListener('change', fitContents);
+contents.addEventListener('click', event => {
+  if (narrow.matches && event.target.closest('a')) contents.open = false;
+});
+const links = Array.from(contents.querySelectorAll('a'));
+const chapters = links.map(link => document.querySelector(link.hash));
+let current;
+function highlightSection() {
+  const index = chapters.findLastIndex(section => section.getBoundingClientRect().top <= 155);
+  const active = links[Math.max(0, index)];
+  if (active === current) return;
+  current?.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'location');
+  current = active;
+  if (!narrow.matches) {
+    const rect = active.getBoundingClientRect();
+    const side = contents.parentElement;
+    if (rect.bottom > innerHeight || rect.top < 65) side.scrollTop += rect.top - innerHeight / 2;
+  }
+}
+addEventListener('scroll', highlightSection, {passive: true});
+addEventListener('load', highlightSection);
+</script>
+</body>
+</html>

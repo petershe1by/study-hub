@@ -31,3 +31,15 @@ for(let i=-8;i<=8;i++){
  draw('globe','ellipse',{cx:78,cy:90+70*sin(a),rx:70*cos(a),ry:13*cos(a),transform:'rotate(28 78 90)'});
  if(i>=0)draw('globe','ellipse',{cx:78,cy:90,rx:70*cos(a),ry:70,transform:'rotate(28 78 90)'});
 }
+
+const lattice = document.getElementById('lattice');
+if (lattice) {
+  for (let row = 0; row < 7; row++) {
+    for (let col = 0; col < 6; col++) {
+      const x = col * 28 + (row % 2) * 14;
+      const y = row * 24 + 12;
+      draw('lattice', 'path', {d: 'M'+x+' '+y+'h28m-28 0 14 24m-14-24-14 24', opacity: .64});
+      draw('lattice', 'circle', {cx:x, cy:y, r:3, fill:'currentColor'});
+    }
+  }
+}
