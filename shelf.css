@@ -44,3 +44,8 @@ footer{border-top:1px solid #dce2e7;padding:18px 0 32px}
 @media(max-width:450px){.hero svg{top:46px;width:39%}.cover h3{font-size:23px}.hero p{font-size:13px}.cover svg{right:-18%}}
 @media(prefers-reduced-motion:reduce){.cover svg{transition:none}}
 @media(min-width:801px){.rust .cover svg{right:-20%}.rust h3{font-size:clamp(19px,2vw,27px)}}@media(max-width:355px){.rust .cover svg{right:-29%}}
+
+.teal{--color:#075777}
+.teal .cover svg{right:-2%;width:40%;bottom:-20%;opacity:.87}
+@media(min-width:801px){.teal .cover svg{width:43%;right:1%;bottom:-2%}.teal h3{font-size:clamp(20px,1.9vw,26px)}.teal .cover small{letter-spacing:0.7px}}
+@media(max-width:450px){.teal .cover svg{right:1%;bottom:0;width:41%}}
