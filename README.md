@@ -8,7 +8,7 @@
 
 | 资料 | 快速入口 | 文件与代码 |
 | --- | --- | --- |
-| [电磁场理论 · 六章精讲（核校版）](https://petershe1by.github.io/study-hub/electromagnetics/) | [Smith 圆图](https://petershe1by.github.io/study-hub/electromagnetics/#h2-11) · [麦克斯韦方程](https://petershe1by.github.io/study-hub/electromagnetics/#h4-1) · [手稿索引](https://petershe1by.github.io/study-hub/electromagnetics/#page-index) | [讲义目录](electromagnetics/) |
+| [电磁场理论 · 六章精讲与极化计算](https://petershe1by.github.io/study-hub/electromagnetics/) | [极化计算](https://petershe1by.github.io/study-hub/electromagnetics/#b55) · [板书 × 手抄](https://petershe1by.github.io/study-hub/electromagnetics/#cross) · [往期板书](https://petershe1by.github.io/study-hub/electromagnetics/boards.html) · [Smith 圆图](https://petershe1by.github.io/study-hub/electromagnetics/#h2-11) · [麦克斯韦方程](https://petershe1by.github.io/study-hub/electromagnetics/#h4-1) · [手稿索引](https://petershe1by.github.io/study-hub/electromagnetics/#page-index) | [讲义目录](electromagnetics/) |
 | [大学物理下 · 双语讲义](https://petershe1by.github.io/university-physics-ii-review/) | [振动](https://petershe1by.github.io/university-physics-ii-review/#chapter-9) · [波动](https://petershe1by.github.io/university-physics-ii-review/#chapter-10) · [光学](https://petershe1by.github.io/university-physics-ii-review/#chapter-11) · [气体动理论](https://petershe1by.github.io/university-physics-ii-review/#chapter-12) · [热力学](https://petershe1by.github.io/university-physics-ii-review/#chapter-13) · [相对论](https://petershe1by.github.io/university-physics-ii-review/#chapter-14) · [量子物理](https://petershe1by.github.io/university-physics-ii-review/#quantum-review) | [源码](https://github.com/petershe1by/university-physics-ii-review) |
 | [应用电磁学基础 · 第 8 版双语书房](https://petershe1by.github.io/applied-electromagnetics-bilingual/) | [传输线](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=61) · [矢量分析](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=145) · [静电学](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=187) · [静磁学](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=242) · [时变场](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=287) | [源码](https://github.com/petershe1by/applied-electromagnetics-bilingual) |
 | [微纳电子材料与器件 · 绪论至第 3 章](https://petershe1by.github.io/study-hub/microelectronics/) | [纳米效应](https://petershe1by.github.io/study-hub/microelectronics/#effects) · [半导体能带](https://petershe1by.github.io/study-hub/microelectronics/#bands) · [显微成像](https://petershe1by.github.io/study-hub/microelectronics/#stm) · [下载 PDF](https://petershe1by.github.io/study-hub/microelectronics/handout.pdf) | [讲义目录](microelectronics/) |
@@ -19,7 +19,7 @@
 
 电子电路应用共 7 章，含 68 张插图。解压课程离线包后，打开其中的 index.html 阅读，或将 guide.md 和 figures/ 放在一起使用。课件页码保留供查阅原文，原始 PDF 未随包分发。
 
-六章讲义可离线阅读。搜索框支持按小节编号或标题定位，图片可放大。手稿页码指向讲义内的反查表，教材链接联网跳转至双语书房。阅读器比原 PDF 多一页封面，链接已补上页差。原始 PDF 未随仓库分发。
+电磁场讲义可离线阅读。前五批板书在「往期板书」，12 月 19 日平面波与极化计算紧接第六章。星号标出板书与手抄重合的题和步骤，极化轨迹支持拖动相位。搜索框支持按小节编号或标题定位，图片可放大。手稿页码指向讲义内的反查表，教材链接联网跳转至双语书房。阅读器比原 PDF 多一页封面，链接已补上页差。原始 PDF 未随仓库分发。
 
 ## 维护
 
