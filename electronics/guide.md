@@ -14,11 +14,29 @@ The eleven slide sets span 371 pages. Page references follow the original PDF or
 
 ## 期末考试范围 · Final Exam
 
+[直达 8 项复习重点](#priorities)
+
 > **Canvas 已确认 · 第 6–11 章**  
 > Final Exam 公告（12 月 6 日）规定从 Slide Pack #6 开始，涵盖期中之后一直到课程结束的全部授课内容。课程单元的 Final Exam Content 分界线下依次列出第 6–11 份课件。第 1–5 章可用于回查先修知识。  
 > **2026 年 12 月 28 日，星期一，18:30–20:30**。以解题为主，包含电路绘图。适用时须写出过程。只可带基本文具和计算器。试卷随附公式表，不提前发放，可能不覆盖全部所需公式。老师要求提前掌握基本方程，并复习所有课堂笔记、课堂讨论和作业。
 
 **Official guidance**　Monday, 28 December 2026, 18:30–20:30. All material taught from Slide Pack 6 through the end of the course is in scope. Expect problem solving and circuit drawing. Show your working. Bring only basic stationery and a calculator. A formula sheet is supplied with the paper, may be incomplete and will not be circulated beforehand. Learn basic equations and revisit notes, discussions and homework.
+
+
+<a id="priorities"></a>
+
+### 期末复习重点 · Practice priorities
+
+老师确认的范围是第 6–11 章。以下顺序是根据课件例题和绘图要求给出的复习建议，不代表官方划重点或分值分配。
+
+1. [尾电流源差分对](#practice-7-13)　第 7 章 · 40–43 页　**优先练习**
+2. [跨接电阻差分对](#practice-7-15)　第 7 章 · 45–47 页　**优先练习**
+3. [三级运放例 15.4](#practice-8-5)　第 8 章 · 25–29 页　**优先练习**
+4. [米勒效应与上截止频率](#practice-11-5)　第 11 章 · 13–20 页　**优先练习**
+5. [低频电容设计](#practice-11-3)　第 11 章 · 11–12 页　**优先练习**
+6. [三种 MOS 电流镜](#practice-9-4)　第 9 章 · 23 页　**巩固练习**
+7. [有源负载与带载增益](#practice-10-2)　第 10 章 · 10–14 页　**巩固练习**
+8. [多级放大器的级间加载](#practice-6-2)　第 6 章 · 6.2–6.3 节　**巩固练习**
 
 ### 按章练画和计算 · Drawing and calculation checklist
 
@@ -1519,7 +1537,12 @@ A CS first stage gives $R_{\mathrm{in}}\approx R_{G}$=1 MΩ. With a 10 kΩ sourc
 
 Compare the two drawings. Opening C3 and C5 in DC leaves each stage's bias independent of the preceding output voltage. At midband the caps act as wires. The first drain shares a signal node with the second base, and the second collector shares a signal node with the third base. The incremental voltage of the 15 V rail is zero.
 
+<a id="practice-6-2"></a>
+
 ### 6.2 电压增益与级间加载 · Voltage gain and interstage loading
+
+> **巩固练习 08**　从末级往回标出每一级的实际负载。求总电压增益后，继续算 6.3 的电流增益和功率增益。  
+> Include the next input resistance before multiplying stage gains.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 17–26*
 
@@ -2023,7 +2046,12 @@ $$
 
 **English**　At the positive boundary the collector meets the rising base. Include the change in tail current with common-mode input. The result is about +5.23 V for equal collector and tail resistors.
 
+<a id="practice-7-13"></a>
+
 ### 7.13 电流源偏置与端口电阻 · Current-source bias and ports
+
+> **优先练习 01**　画直流、差模、共模三张半电路。先求 Q 点，再用同一输出端的两种增益求 CMRR。  
+> Draw all three half-circuits and compare gains at the same output.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 35–43*
 
@@ -2075,7 +2103,12 @@ $$
 
 **English**　Infer the collector current from half the differential input resistance. Convert decibels to a linear ratio before solving for the tail source's incremental resistance.
 
+<a id="practice-7-15"></a>
+
 ### 7.15 横跨两侧的电阻怎样拆 · Bridged differential pair
+
+> **优先练习 02**　遮住答案，分别画出 1 MΩ 和 5 kΩ 跨接电阻的差模、共模接法。解释为什么差模取一半，而共模可移除。  
+> Halve each bridge in differential mode and remove it in common mode.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 45–47*
 
@@ -2215,7 +2248,12 @@ $$
 
 **English**　The current sink raises the second-stage gain but leaves a high output resistance. The follower reflects the load to its base multiplied by about β + 1. Its voltage gain is slightly below unity.
 
+<a id="practice-8-5"></a>
+
 ### 8.5 例 15.4 三个级怎样串起来 · Complete three-stage example
+
+> **优先练习 03**　从输出往前算基极电流和级间负载，再从输入往后乘三级增益。检查两次反相后的符号。  
+> Work backwards for loading, then multiply the loaded gains.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 25–29*
 
@@ -2351,7 +2389,12 @@ $$
 
 **English**　Gate current is negligible. Solve the reference branch for overdrive, verify saturation at the output and then correct the geometry ratio for unequal drain voltages. A matched pair can still have a mirror ratio above one.
 
+<a id="practice-9-4"></a>
+
 ### 9.4 三幅变化图逐一代入 · Three worked configurations
+
+> **巩固练习 06**　每幅图先标漏、源电位并检查饱和条件。先按尺寸求镜比，再加入沟道长度调制。  
+> Check saturation and correct the geometry ratio for unequal drain voltages.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 23*
 
@@ -2415,7 +2458,12 @@ $$
 
 **English**　A large passive collector resistor consumes DC headroom. A PNP mirror supplies bias while offering high incremental resistance. A positive base perturbation increases the lower transistor's current and pulls the output down.
 
+<a id="practice-10-2"></a>
+
 ### 10.2 从节点方程推到增益 · From KCL to gain
+
+> **巩固练习 07**　在输出端画两只管的输出电阻，用节点方程求空载增益。接着做 10.3 的两种外接负载，比较衰减。  
+> Derive the open-circuit gain, then repeat with each external load.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 7–10*
 
@@ -2534,7 +2582,12 @@ $$
 
 **English**　Remove one capacitor at a time, short the other large capacitors and zero independent sources. The two coupling capacitors see a series path through ground. The bypass capacitor sees parallel paths, with the base network divided by β + 1.
 
+<a id="practice-11-3"></a>
+
 ### 11.3 设计下限 100 Hz · Designing the lower corner
+
+> **优先练习 05**　分别画出三只电容看到的电阻。按本例 10%、80%、10% 分配频率，选值后代回验证。  
+> Find the three resistances and recheck the lower corner after rounding.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 11–12*
 
@@ -2581,7 +2634,12 @@ $$
 
 **English**　Use the gain between the actual terminals of the feedback capacitance. Opposite swings increase the charging current. The dominant-pole estimate works when the output pole and other high-frequency effects lie sufficiently far away.
 
+<a id="practice-11-5"></a>
+
 ### 11.5 从器件参数求上限 · Full upper-corner example
+
+> **优先练习 04**　先画 11.4 的高频模型，再从过渡频率反推结电容。解释米勒公式为什么用 −120 而非 −39。  
+> Use the gain across the feedback capacitor for Miller multiplication.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 19–20*
 
