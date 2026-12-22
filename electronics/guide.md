@@ -2,25 +2,62 @@
 
 *Electronics and Labs · 中英双语基础详解版 / Illustrated Study Guide*
 
-按 7 份课件的 255 页编排。先读中文，再用英文核对术语。每节页码按原课件 PDF 的实际页序标注，原始 PDF 未随讲义分发。标为“补充”或“变化题”的内容用于练习，遇到课件数值与代入结果不一致时，会分开列出。
+按 11 份课件的 371 页编排。先读中文，再用英文核对术语。每节页码按原课件 PDF 的实际页序标注，原始 PDF 未随讲义分发。标为“补充”或“变化题”的内容用于练习，遇到课件数值与代入结果不一致时，会分开列出。
 
-The seven slide sets span 255 pages. Page references follow the original PDF order. The source PDFs are not included. Supplementary problems and variants offer extra practice. Where a printed value differs from the calculation, both are identified.
+The eleven slide sets span 371 pages. Page references follow the original PDF order. The source PDFs are not included. Supplementary problems and variants offer extra practice. Where a printed value differs from the calculation, both are identified.
 
 > **第一次学 · First pass**  
 > 从[分压例题](#notation-practice)开始。先遮住解答，给电路标上输入、输出和地。再写一条节点方程，最后检查电流方向和单位。  
 > Start with the divider. Mark the input, output and ground. Write one node equation, then check the current signs and units.
 
+<a id="final-exam"></a>
+
+## 期末考试范围 · Final Exam
+
+> **Canvas 已确认 · 第 6–11 章**  
+> Final Exam 公告（12 月 6 日）规定从 Slide Pack #6 开始，涵盖期中之后一直到课程结束的全部授课内容。课程单元的 Final Exam Content 分界线下依次列出第 6–11 份课件。第 1–5 章可用于回查先修知识。  
+> **2026 年 12 月 28 日，星期一，18:30–20:30**。以解题为主，包含电路绘图。适用时须写出过程。只可带基本文具和计算器。试卷随附公式表，不提前发放，可能不覆盖全部所需公式。老师要求提前掌握基本方程，并复习所有课堂笔记、课堂讨论和作业。
+
+**Official guidance**　Monday, 28 December 2026, 18:30–20:30. All material taught from Slide Pack 6 through the end of the course is in scope. Expect problem solving and circuit drawing. Show your working. Bring only basic stationery and a calculator. A formula sheet is supplied with the paper, may be incomplete and will not be circulated beforehand. Learn basic equations and revisit notes, discussions and homework.
+
+### 按章练画和计算 · Drawing and calculation checklist
+
+下表是依据课件编写的自测建议。公告没有指定各章分值、必出题目或免考小节。先遮住图重画，再遮住解答算一次。  
+These are practice targets, not an official weighting or a prediction of specific questions.
+
+|范围 / Scope|先画 / Draw|再算 / Solve|
+|---|---|---|
+|[6 多级放大器](#chapter-06) · 33 页|三级交流等效图，标出每级输入电阻|6.2–6.4 带载电压增益、电流与功率增益、低频截止点|
+|[7 差分放大器](#chapter-07) · 47 页|直流、差模、共模三张半电路|7.7、7.11–7.15 工作点、输入范围、端口电阻、CMRR 和反向设计|
+|[8 运放内部电路](#chapter-08) · 33 页|差分级、共射级、跟随级及各级负载|8.2–8.5 基极分流、三级增益和输出电阻|
+|[9 电流镜](#chapter-09) · 25 页|参考管短接、上下镜、不同尺寸 MOS 镜|9.1–9.5 设定电阻、镜比与非理想误差|
+|[10 有源负载](#chapter-10) · 15 页|在同一输出节点画两只管的输出电阻|10.2–10.3 用 KCL 求空载和带载增益|
+|[11 频率响应](#chapter-11) · 21 页|三只外接电容的测试电路和高频模型|11.2–11.6 下限设计、中频增益、米勒电容、上限与带宽|
+
+**两小时考试的练习方法**　拿到电路先写清输出取哪两个点，画出参考方向。直流先标 Q 点并检查工作区，交流再换模型。计算保留符号和单位，最后检查反相次数、数量级和适用条件。公式表内容尚未公布，可先默写 $g_m=I_C/V_T$、$r_\pi=\beta/g_m$、$r_o\approx V_A/I_C$、$20\log_{10}|A|$ 和 $1/(2\pi RC)$，再用节点方程推导其余关系。
+
+**Practice tip**　Label output polarity, solve the bias point, verify the device region and draw the incremental circuit. Show units and check gain signs. The suggested equations above are study aids.
+
+---
+
+
 <a id="toc"></a>
 
 ## 目录 Contents
 
-- [1 模拟信号与运算放大器 · Analog Signals and Operational Amplifiers](#chapter-01)
-- [2 二端口网络 · Two Port Networks](#chapter-02)
-- [3 二极管与双极型晶体管 · Diodes and Bipolar Junction Transistors](#chapter-03)
-- [4 交直流等效与小信号模型 · DC and AC Equivalents and Small Signal Models](#chapter-04)
-- [5 单管放大器 · Single Transistor Amplifiers](#chapter-05)
-- [6 多级放大器 · Multistage Amplifiers](#chapter-06)
-- [7 差分放大器 · Differential Amplifiers](#chapter-07)
+- [期末考试范围与自测表 · Final Exam](#final-exam)
+
+- **先修回顾** [1 模拟信号与运算放大器 · Analog Signals and Operational Amplifiers](#chapter-01)
+- **先修回顾** [2 二端口网络 · Two Port Networks](#chapter-02)
+- **先修回顾** [3 二极管与双极型晶体管 · Diodes and Bipolar Junction Transistors](#chapter-03)
+- **先修回顾** [4 交直流等效与小信号模型 · DC and AC Equivalents and Small Signal Models](#chapter-04)
+- **先修回顾** [5 单管放大器 · Single Transistor Amplifiers](#chapter-05)
+- **期末范围** [6 多级放大器 · Multistage Amplifiers](#chapter-06)
+- **期末范围** [7 差分放大器 · Differential Amplifiers](#chapter-07)
+- **期末范围** [8 运放内部电路的演进 · Evolution of Operational Amplifiers](#chapter-08)
+- **期末范围** [9 电流镜 · Current Mirrors](#chapter-09)
+- **期末范围** [10 有源负载 · Active Loads](#chapter-10)
+- **期末范围** [11 放大器的频率响应 · Frequency Response](#chapter-11)
 - [附录 公式与解题步骤 · Appendix Problem Solving and Formula Reference](#chapter-appendix)
 
 ### 重点例题与变化图 · Worked Problems and Circuit Variants
@@ -95,6 +132,8 @@ The incoming current equals the sum in both lower branches. Multiply the node eq
 <a id="chapter-01"></a>
 
 ## 1 模拟信号与运算放大器 · Analog Signals and Operational Amplifiers
+
+> **[先修回顾 · Prerequisites](#final-exam)**　本章在第 6 份课件之前，可按需回查。
 
 原课件 / Source PDF · 1_Introduction_v2.pdf · 40 页 / pages
 
@@ -282,6 +321,8 @@ In the left equivalent, $v_o=A_{\mathrm{OL}}(V_{\mathrm{OS}}-v_-)$ determines th
 <a id="chapter-02"></a>
 
 ## 2 二端口网络 · Two Port Networks
+
+> **[先修回顾 · Prerequisites](#final-exam)**　本章在第 6 份课件之前，可按需回查。
 
 原课件 / Source PDF · Two_Ports_III.pdf · 36 页 / pages
 
@@ -583,6 +624,8 @@ For p. 36, set $V_{CE}$=10 V for the 2N2222 and adjust I1 for $I_{C}$≈1 mA. Th
 
 ## 3 二极管与双极型晶体管 · Diodes and Bipolar Junction Transistors
 
+> **[先修回顾 · Prerequisites](#final-exam)**　本章在第 6 份课件之前，可按需回查。
+
 原课件 / Source PDF · 3_D&T_II.pdf · 40 页 / pages
 
 ### 3.1 PN 结与偏置 · PN junction and bias
@@ -854,6 +897,8 @@ Drop the −1 terms once both junctions are strongly forward biased. Write $x=i_
 
 ## 4 交直流等效与小信号模型 · DC and AC Equivalents and Small Signal Models
 
+> **[先修回顾 · Prerequisites](#final-exam)**　本章在第 6 份课件之前，可按需回查。
+
 原课件 / Source PDF · 4_SSM_II.pdf · 39 页 / pages
 
 ### 4.1 工作点与负载线 · Bias point and load line
@@ -1101,6 +1146,8 @@ Convert 50 μA to amperes. Divide by 0.025 V to obtain 2 mS. Divide $\beta_0=75$
 <a id="chapter-05"></a>
 
 ## 5 单管放大器 · Single Transistor Amplifiers
+
+> **[先修回顾 · Prerequisites](#final-exam)**　本章在第 6 份课件之前，可按需回查。
 
 原课件 / Source PDF · 5_STA_III.pdf · 42 页 / pages
 
@@ -1440,6 +1487,8 @@ $g_{m}$=0.245 mA/25 mV=9.80 mS, $r_{\pi}$=100/$g_{m}$≈10.20 kΩ, and $R_{iE}$�
 
 ## 6 多级放大器 · Multistage Amplifiers
 
+> **[期末范围 · Final Exam](#final-exam)**　级间加载时，从最后一级往前求每一级的实际负载。
+
 原课件 / Source PDF · 6_Multistage_II.pdf · 33 页 / pages
 
 ### 6.1 级联的作用与三级电路 · Why stages are cascaded and the three-stage circuit
@@ -1640,7 +1689,9 @@ Start at the 42.13 dB plateau. Move down by 3.01 dB and trace the intersection t
 
 ## 7 差分放大器 · Differential Amplifiers
 
-原课件 / Source PDF · L7_DiffAmp_I.pdf · 25 页 / pages
+> **[期末范围 · Final Exam](#final-exam)**　分别练习单端和双端输出，新增的 7.10–7.15 对应第二版第 26–47 页。
+
+原课件 / Source PDF · L7_DiffAmp_II.pdf · 47 页 / pages
 
 ### 7.1 直流耦合与差分对原电路 · Direct Coupling and Differential Pair Topology
 
@@ -1877,7 +1928,7 @@ These are nominal values for the slide model. Finite $r_o$ or an instrument load
 
 ### 7.9 尾电流源与 MOS 半电路 · Tail Current Bias and MOS Half-Circuits
 
-*补充讲解 / Supplement · 尾电流源列于课件第 2 页目录，这份 PDF 在第 25 页设计题结束。The p. 2 outline lists current-source bias. This PDF ends with the resistor-tail design problem on p. 25.*
+*课件 PDF 页 / Source PDF pp. 35–39 · 尾电流源与补充比较 / Tail current sources and comparison*
 
 ![尾电阻与理想尾电流源原理图 / Resistor tail and ideal current sink schematic](figures/fig-68.png)
 
@@ -1892,6 +1943,690 @@ Replace the tail resistor by a sink with 1 MΩ of incremental resistance while k
 **迁移到 NMOS · Transfer to NMOS.** 对 7.3 的两管，在低频忽略栅极电流、体效应和沟道长度调制。纯差模的公共源节点为虚交流地，半电路等价于源极接交流地的共源级。$g_m=K_nV_{\mathrm{OV}}=0.5142$ mS，每侧看到 22 kΩ，所以 $v_{od}/v_{id}=-g_mR_D\approx-11.31$ V/V。纯共模时半电路看见 $2R_{SS}$，按共源退化有 $v_{d1}/v_{ic}=-g_mR_D/(1+2g_mR_{SS})\approx-0.689$ V/V。两个漏极仍同向运动。理想低频栅极模型给无穷大的输入阻抗，若实际电路加栅极偏置电阻，输入阻抗由其接法决定。
 
 For the p. 10 NMOS pair, neglect gate leakage, body effect, and channel-length modulation. Under differential drive the common source is at AC ground, and each half is a common-source stage. With $g_m=0.5142$ mS, the differential gain is about −11.31 V/V. Under common drive, set the half-circuit source resistance to $2R_{SS}$, which gives approximately −0.689 V/V at one drain. Both drains move together. The ideal low-frequency gate draws no current, while external gate bias resistors can set the actual input resistance.
+
+[↑ 返回目录 · Contents](#toc)
+
+---
+
+
+### 7.10 从整图画出三张半电路 · Drawing three half-circuits
+
+*课件 PDF 页 / Source PDF pp. 26–29*
+
+![对称展开 / Symmetric construction](figures/fig-69.png)
+
+*图 7-27　对称展开 / Symmetric construction*
+
+先画对称轴。共用的尾电阻拆成两只 $2R_{EE}$ 并联，因为两只并联要还原成 $R_{EE}$。电源可以左右各画一次，电压值保持原值。直流平衡时，两边各流一半尾电流。
+
+![差模虚地 / Differential virtual ground](figures/fig-70.png)
+
+*图 7-28　差模虚地 / Differential virtual ground*
+
+**差模**　左输入 $+v_{id}/2$，右输入 $-v_{id}/2$。公共节点的电压增量既要等于自身又要等于自身的相反数，只能为零。将对称轴上的节点接交流地。若两边各自还有发射极电阻，必须保留它们。
+
+![共模开路 / Common-mode open circuit](figures/fig-71.png)
+
+*图 7-29　共模开路 / Common-mode open circuit*
+
+**共模**　两个输入都加 $v_{ic}$，对应节点等电位，左右之间没有横向增量电流，沿对称轴断开横向连线。每侧仍经 $2R_{EE}$ 到交流地。不要把整条尾支路都删掉。
+
+**English**　Start with a symmetric drawing. Under opposite excitation the symmetry plane is an AC ground. Under equal excitation no current crosses it. Preserve each side's own components and the doubled share of the common tail resistor.
+
+### 7.11 带发射极电阻的差分对 · Emitter degeneration
+
+*课件 PDF 页 / Source PDF pp. 30–32*
+
+![题目与端口极性 / Problem and polarity](figures/fig-72.png)
+
+*图 7-30　题目与端口极性 / Problem and polarity*
+
+**题目**　±22 V，β 为 150，$R_C=R_{EE}=200\,\mathrm{k\Omega}$，每个发射极串 $R_1=2\,\mathrm{k\Omega}$。求 Q 点、双端差模和单端共模增益。
+
+![直流、共模和差模三种接法 / DC, common and differential paths](figures/fig-73.png)
+
+*图 7-31　直流、共模和差模三种接法 / DC, common and differential paths*
+
+1. 直流从 −0.7 V 到 −22 V 有 21.3 V，半边电阻 $2+400=402\,\mathrm{k\Omega}$。$I_C=(150/151)(21.3/402\,\mathrm{k\Omega})=52.6\,\mathrm{\mu A}$，$V_{CE}=22-0.0526\times200+0.7=12.18\,\mathrm V$。
+2. $r_\pi=\beta V_T/I_C=71.3\,\mathrm{k\Omega}$。由基极回路 $v_b=i_b r_\pi+(\beta+1)i_bR_s$，集电极 $v_c=-\beta i_bR_C$。所以每种模式只需选对 $R_s$。
+3. 差模时 $R_s=2\,\mathrm{k\Omega}$，左右输出相减消去输入的 1/2，$A_{dd}=-150\times200/(71.3+151\times2)=-80.4$。若只读左端则为 −40.2。
+4. 共模时 $R_s=402\,\mathrm{k\Omega}$，$A_{cm,SE}=-30000/(71.3+151\times402)=-0.494$。同一左端的抑制比约 $40.2/0.494=81.4$，即 38.2 dB。
+
+![计算核对 / Checking the denominator](figures/fig-74.png)
+
+*图 7-32　计算核对 / Checking the denominator*
+
+**为什么不能套 $-g_mR_C$？**　发射极电流增大时，2 kΩ 上电压也升高，抵消一部分基极电压变化。只有 $R_1$ 可忽略时，整个输入增量才近似落在基射结上。
+
+**English**　Use the same base-loop equation for both modes. The private 2 kΩ resistor remains under differential excitation. In common mode add twice the shared tail resistance. Compare gains at the same output for CMRR.
+
+### 7.12 共模直流输入能升到多高 · Positive common-mode limit
+
+*课件 PDF 页 / Source PDF pp. 33–34*
+
+![共模输入上限 / Upper limit](figures/fig-75.png)
+
+*图 7-33　共模输入上限 / Upper limit*
+
+两输入一起升高会同时产生两个效果，基极电位上升，集电极电流增大使集电极电位下降。两者相遇时集电结刚好不再反偏。无独立发射极电阻时，令 $k=\alpha R_C/(2R_{EE})$。
+
+$$
+V_{IC}\le V_C=V_{CC}-k(V_{IC}-V_{BE}+V_{EE})
+\quad\Rightarrow\quad V_{IC,\max}=\frac{V_{CC}-k(V_{EE}-V_{BE})}{1+k}.
+$$
+
+![等电阻练习 / Equal resistors](figures/fig-76.png)
+
+*图 7-34　等电阻练习 / Equal resistors*
+
+**代入**　±15 V，$R_C=R_{EE}$，$\alpha\approx1$，则 $k=0.5$。上限为 $(15-0.5\times14.3)/1.5=5.23\,\mathrm V$。回代电阻压降约 9.77 V，集电极恰为 5.23 V。这是正向上限，负向还要另查截止或电流源的最小工作压降。
+
+**English**　At the positive boundary the collector meets the rising base. Include the change in tail current with common-mode input. The result is about +5.23 V for equal collector and tail resistors.
+
+### 7.13 电流源偏置与端口电阻 · Current-source bias and ports
+
+*课件 PDF 页 / Source PDF pp. 35–43*
+
+![BJT、MOS 与实际电流源模型 / Practical tail sources](figures/fig-77.png)
+
+*图 7-39　BJT、MOS 与实际电流源模型 / Practical tail sources*
+
+理想电压源固定电压、内阻为零。理想电流源固定电流、增量电阻无限大。课件以 LM134/234/334 为实际器件例子。实际电流源需要足够端电压，交流下有有限输出电阻。直流半电路保留一半偏置电流，交流共模半电路保留两倍输出电阻。两者用于不同计算。
+
+![原题 P15.8 / Complete exercise](figures/fig-78.png)
+
+*图 7-40　原题 P15.8 / Complete exercise*
+
+**已知**　±15 V，尾电流 400 μA，电流源增量电阻 270 kΩ，β 为 100，$R_C=47\,\mathrm{k\Omega}$，忽略输入管 Early 效应，取热电压 25 mV。
+
+![第一步，直流 / Step 1, DC](figures/fig-79.png)
+
+*图 7-41　第一步，直流 / Step 1, DC*
+
+每支 $I_E=200\,\mathrm{\mu A}$，$I_C=198.02\,\mathrm{\mu A}$。$V_C=15-0.19802\times47=5.69\,\mathrm V$，$V_{CE}=6.39\,\mathrm V$。$g_m=7.921\,\mathrm{mS}$，$r_\pi=12.625\,\mathrm{k\Omega}$。
+
+![第二步，差模 / Step 2, differential drive](figures/fig-80.png)
+
+*图 7-42　第二步，差模 / Step 2, differential drive*
+
+发射极虚地，$A_{dd}=-g_mR_C=-372.28$，左单端 −186.14。差模输入端之间 $R_{id}=2r_\pi=25.25\,\mathrm{k\Omega}$；两集电极之间 $R_{od}=2R_C=94\,\mathrm{k\Omega}$。**变化题**　若 $V_A=50\,\mathrm V$，则 $r_o\approx252.5\,\mathrm{k\Omega}$，每边负载变为 $47\parallel252.5=39.62\,\mathrm{k\Omega}$，双端增益约 −314。
+
+![第三步，共模 / Step 3, common drive](figures/fig-81.png)
+
+*图 7-43　第三步，共模 / Step 3, common drive*
+
+每边发射极对地 540 kΩ，基极看入 $12.625+101\times540=54552.625\,\mathrm{k\Omega}$。两基极并接后的 $R_{ic}=27.28\,\mathrm{M\Omega}$。$A_{cm,SE}=-4700/54552.625=-0.0862$，所以单端 CMRR 约 2161，即 66.7 dB。输入置零后，单侧输出看入 47 kΩ；若共模测试将两个集电极并接，得到 23.5 kΩ。标明测试端口即可区分。
+
+**English**　A real sink fixes DC current approximately and has a finite incremental resistance. Under differential drive the two input resistances appear in series. Under common drive the tied inputs appear in parallel. Always specify whether the output test uses one collector or a pair.
+
+### 7.14 由输入电阻和抑制比反推尾源 · Reverse design
+
+*课件 PDF 页 / Source PDF pp. 44*
+
+![设计题 / Tail-source design](figures/fig-82.png)
+
+*图 7-44　设计题 / Tail-source design*
+
+要求 $R_{id}=5\,\mathrm{M\Omega}$，β 为 100，CMRR 为 100 dB。采用 7.7 的单端定义。
+
+1. 每支 $r_\pi=2.5\,\mathrm{M\Omega}$，$I_C=\beta V_T/r_\pi=1\,\mathrm{\mu A}$。两支发射极电流相加得 $I_{EE}=2(101/100)I_C=2.02\,\mathrm{\mu A}$。
+2. 先把 100 dB 还原成 $10^{100/20}=10^5$。由两种增益相除，$\mathrm{CMRR}_{SE}=1/2+(\beta+1)R_{EE}/r_\pi$。
+3. 得 $R_{EE}=(100000-0.5)\times2.5\,\mathrm{M\Omega}/101\approx2.48\,\mathrm{G\Omega}$。这里的 GΩ 是电流源的小信号输出电阻，不能用它乘尾电流求直流压降。
+
+**English**　Infer the collector current from half the differential input resistance. Convert decibels to a linear ratio before solving for the tail source's incremental resistance.
+
+### 7.15 横跨两侧的电阻怎样拆 · Bridged differential pair
+
+*课件 PDF 页 / Source PDF pp. 45–47*
+
+![双电流源与两条跨接电阻 / Two sinks and two bridges](figures/fig-83.png)
+
+*图 7-45　双电流源与两条跨接电阻 / Two sinks and two bridges*
+
+**题目**　±16 V，两个独立电流源各 100 μA，输出电阻各 600 kΩ。β 为 100，每个集电极接 100 kΩ，两集电极之间跨 1 MΩ，两发射极之间跨 5 kΩ。
+
+![对称轴断开和接地的区别 / Open plane versus ground](figures/fig-84.png)
+
+*图 7-46　对称轴断开和接地的区别 / Open plane versus ground*
+
+1. 静态平衡，两条跨接电阻无电流。每边已各有一只电流源，不能再除以二。$I_C=99.0\,\mathrm{\mu A}$，$V_{CE}=16-9.90+0.7=6.8\,\mathrm V$，$r_\pi=25.25\,\mathrm{k\Omega}$。
+2. 共模也无横向电流，移除两条跨接电阻。独立尾源仍各为 600 kΩ，$A_{cm,SE}=-100\times100/(25.25+101\times600)\approx-0.165$。
+3. 差模把跨接电阻中点接交流地，半边分别看到 500 kΩ 和 2.5 kΩ。于是 $R'_L=100\parallel500=83.33\,\mathrm{k\Omega}$，$R_s=600\parallel2.5=2.49\,\mathrm{k\Omega}$。
+4. $A_{dd}=-100\times83.33/(25.25+101\times2.49)\approx-30.1$。对比 7.10，共用对地电阻拆成并联支路要乘二，横跨两侧的电阻从中点切开要除二。
+
+![末页数值对照 / Final numerical check](figures/fig-85.png)
+
+*图 7-47　末页数值对照 / Final numerical check*
+
+**English**　Each sink already biases one branch. A bridge carries zero common-mode current. Under differential drive its midpoint is a virtual ground, so each half sees half the bridge resistance. This differs from splitting a shared tail resistor into parallel branches.
+
+
+
+<a id="chapter-08"></a>
+
+## 8 运放内部电路的演进 · Evolution of Operational Amplifiers
+
+> **[期末范围 · Final Exam](#final-exam)**　先画出每一级，再沿连线核对电流方向和增益符号。
+
+原课件 / Source PDF · 8_OpAmpEval_II (1).pdf · 33 页 / pages
+
+### 8.1 先沿信号走一遍 · Signal polarity
+
+*课件 PDF 页 / Source PDF pp. 1–5*
+
+第 7 章的差分对把两个输入之差变成两路反向变化的电流。现在只取右支路的电压，驱动一只 PNP 共射管，最后从它的集电极取单端输出。先把负电源写成 $-V_{EE}$，其中 $V_{EE}$ 表示正的幅值。
+
+![两级原型与输入位置 / Two-stage prototype](figures/fig-86.png)
+
+*图 8-04　两级原型与输入位置 / Two-stage prototype*
+
+**读图练习**　遮住正负号，设 $v_{id}=v_1-v_2$ 增大，平均电压保持不变。
+
+1. 右边 Q2 的基极上升，尾电流总量基本不变，Q2 多分到一些电流，Q1 少分到一些。
+2. 右侧电阻压降增大，Q2 集电极电压下降。这也是 Q3 的基极电压。
+3. PNP 的发射极接正电源，基极越低，$V_{EB3}$ 越大。Q3 向输出送出更多电流，电阻 R 上压降增大，输出升高。因此图中的 $v_1$ 是同相端。改从左侧驱动 Q3，符号就反过来。
+
+**English**　Follow the wire from the right collector. Increasing the right input steers current into Q2, pulling the base of the PNP down. Its emitter stays fixed, so it supplies more current and the output rises. Swapping collectors reverses the sign.
+
+### 8.2 静态工作点与基极电流 · DC bias and base loading
+
+*课件 PDF 页 / Source PDF pp. 6–9*
+
+![从输出反推偏置 / Working backwards from the output](figures/fig-87.png)
+
+*图 8-07　从输出反推偏置 / Working backwards from the output*
+
+**例题**　两输入接地，希望静态输出为零。双电源为 ±15 V，尾电流 150 μA，两个集电极电阻各 10 kΩ，输出电阻 R 为 20 kΩ，各管 β 为 100。检查这个设计是否自洽。
+
+1. 先看输出电阻下端。上端是 0 V，下端是 −15 V，故 $I_{C3}=15/20\,\mathrm{k\Omega}=0.75\,\mathrm{mA}$，$I_{B3}=7.5\,\mathrm{\mu A}$。Q3 的 $V_{EC3}=15\,\mathrm V$。
+2. 对称分流得到 $I_{E1}=I_{E2}=75\,\mathrm{\mu A}$。乘 $\alpha=100/101$ 得每支集电极电流 74.26 μA。发射极约 −0.70 V。
+3. 左电阻独自供电，$V_{C1}=15-0.7426=14.2574\,\mathrm V$。右边 PNP 基极也向节点送电流，所以 $I_{RC2}+I_{B3}=I_{C2}$，右电阻只需供 66.76 μA。得 $V_{C2}=14.3324\,\mathrm V$。
+4. 分别减去 −0.70 V，得 $V_{CE1}\approx14.96\,\mathrm V$、$V_{CE2}\approx15.03\,\mathrm V$。两管集电极均高于基极，满足正向放大条件。
+
+![例题参数与近似 / Bias example](figures/fig-88.png)
+
+*图 8-09　例题参数与近似 / Bias example*
+
+**反算检查**　上述工作点要求 $V_{EB3}=0.668\,\mathrm V$。若把 0.700 V 当严格给定值，又要求零输出，右侧应选 $R_C=0.700/66.76\,\mathrm{\mu A}\approx10.49\,\mathrm{k\Omega}$。粗算时忽略基极电流和 α 与 1 的差别，两边都会得到约 14.95 V。答题时说明采用哪种近似。
+
+**English**　At zero output the resistor still has 15 V across it. The PNP base supplies part of Q2's collector current, so subtract its current before computing the resistor drop. A fixed 0.700 V junction drop and a 10 kΩ resistor cannot both give exactly the target bias under this model.
+
+### 8.3 差模、共模和级间负载 · Differential gain and loading
+
+*课件 PDF 页 / Source PDF pp. 10–16*
+
+![差模半电路 / Differential half-circuit](figures/fig-89.png)
+
+*图 8-11　差模半电路 / Differential half-circuit*
+
+在偏置点附近，理想直流电源短接到交流地，恒流源的小信号支路开路。差模激励使两个基极分别变化 $\pm v_{id}/2$，公共发射极近似不动。Q2 的电流增量为 $g_{m2}v_{id}/2$。Q3 发射极也是交流地，故从基极看进去，$r_{\pi3}$ 与 $R_C$ 并联。
+
+$$
+A_1=-\tfrac12 g_{m2}(R_C\parallel r_{\pi3}),\qquad A_2=-g_{m3}R,\qquad A_{dm}=A_1A_2.
+$$
+
+![输入、输出与共模通路 / Port resistances and common mode](figures/fig-90.png)
+
+*图 8-12　输入、输出与共模通路 / Port resistances and common mode*
+
+两基极间要依次穿过两个 $r_\pi$，所以 $R_{id}=2r_{\pi2}$。输出端向上看见 $r_{o3}$，向下看见 R，故 $R_{out}=R\parallel r_{o3}$。若计入 Early 效应，第二级增益中的 R 也要换成这个并联值。
+
+**推导课件中的 560**　取 $V_T=25\,\mathrm{mV}$，先忽略基极直流负载。由 $I_{C2}R_C\approx0.7$ 得 $g_{m2}R_C=28$，由 $I_{C3}R=V_{EE}$ 得 $g_{m3}R=40V_{EE}$（电压以 V 代入）。把并联写成 $R_C/(1+R_C/r_{\pi3})$，代入 $r_{\pi3}=\beta_3 V_T/I_{C3}$：
+
+$$
+A_{dm}\approx\frac{560V_{EE}}{1+28I_{C3}/(\beta_3 I_{C2})}.
+$$
+
+共模时两支电流同向变化，尾电阻 $R_1$ 流过两倍的单支增量。每支等效有 $2R_1$ 发射极负反馈。于是 $A_{cm}\approx2A_{dm}/(1+2g_{m2}R_1)$，$\mathrm{CMRR}=|A_{dm}/A_{cm}|$。
+
+![输入偏置电流限制下的设计 / Bias-current constraint](figures/fig-91.png)
+
+*图 8-16　输入偏置电流限制下的设计 / Bias-current constraint*
+
+**例题**　±15 V，输入偏置电流最多 1 μA，输入管 β 为 50，Q3 的 β 为 100，$I_{C3}=500\,\mathrm{\mu A}$，$R_1=750\,\mathrm{k\Omega}$。
+
+1. 取最大允许值 $I_{C2}=50\times1=50\,\mathrm{\mu A}$。课件第 16 页末行印作 100 A。按两支集电极电流相加并忽略基极电流，本题应按约 100 μA 计算；若计入基极电流，则为 $2(50+1)=102\,\mathrm{\mu A}$。得 $g_{m2}=2\,\mathrm{mS}$、$r_{\pi2}=25\,\mathrm{k\Omega}$、$R_{id}=50\,\mathrm{k\Omega}$。
+2. 粗估 $R_C=14\,\mathrm{k\Omega}$，$R=30\,\mathrm{k\Omega}$，$r_{\pi3}=5\,\mathrm{k\Omega}$。忽略 Early 效应时，输出电阻约为 30 kΩ；若给出 $r_{o3}$，还要与它并联。第一级实际负载仅 3.684 kΩ，$A_1=-3.684$，$A_2=-600$。
+3. 得 $A_{dm}\approx2211$，远小于忽略下一级负载时的 8400。$\mathrm{CMRR}=1500.5$，取 $20\log_{10}$ 得 63.52 dB，$A_{cm}\approx1.47$。
+
+**English**　Each input receives half the differential signal. The next base shunts the collector resistor, reducing the gain from 8400 to about 2211. Common-mode currents add in the tail resistance. Use the voltage ratio and multiply its base-ten logarithm by 20.
+
+### 8.4 用电流源和跟随器改进 · Current sink and buffer
+
+*课件 PDF 页 / Source PDF pp. 17–24*
+
+![将 R 换成电流源 / Current-source load](figures/fig-92.png)
+
+*图 8-18　将 R 换成电流源 / Current-source load*
+
+保留约 0.5 mA 的静态通路，却让电压变化引起的电流变化很小，这就是大增量电阻。把 R 换成电流源后，第二级负载为 $R_2\parallel r_{o3}$。若 $R_2$ 很大，$g_{m3}r_{o3}\approx V_{A3}/V_T$，上式分子改为 $560V_{A3}$。取 75 V，空载上限 42000，沿用上一题输入负载因子 3.8，得约 11053。
+
+![直接接负载的后果 / Direct loading](figures/fig-93.png)
+
+*图 8-23　直接接负载的后果 / Direct loading*
+
+**变化题**　若 $r_{o3}=150\,\mathrm{k\Omega}$，直接挂 2 kΩ，则只剩 1.974 kΩ，原第二级增益只保留 1.32%。解决办法是在两者之间插入射极跟随器。
+
+![插入射极跟随器 / Emitter follower](figures/fig-94.png)
+
+*图 8-24　插入射极跟随器 / Emitter follower*
+
+跟随器基极只需提供约 $1/(\beta_4+1)$ 的发射极电流。理想偏置源下，$R_{iB4}=r_{\pi4}+(\beta_4+1)R_L$，$A_3\approx g_{m4}R_L/(1+g_{m4}R_L)$。前一级看到的电阻大得多，而负载电压几乎跟着基极走。
+
+**English**　The current sink raises the second-stage gain but leaves a high output resistance. The follower reflects the load to its base multiplied by about β + 1. Its voltage gain is slightly below unity.
+
+### 8.5 例 15.4 三个级怎样串起来 · Complete three-stage example
+
+*课件 PDF 页 / Source PDF pp. 25–29*
+
+![三级电路与偏置 / Three-stage bias](figures/fig-95.png)
+
+*图 8-26　三级电路与偏置 / Three-stage bias*
+
+**已知**　双电源 ±15 V，三路偏置电流依次为 100 μA、0.5 mA、5 mA，β 均为 100，$R_1=750\,\mathrm{k\Omega}$，$V_{A3}=75\,\mathrm V$，$R_2,R_3$ 视作无穷大，$R_L=2\,\mathrm{k\Omega}$。要求零静态输出。先算直流，再从右向左求负载，最后从左向右乘增益。
+
+1. 零输出使负载无直流电流，$I_{E4}=5\,\mathrm{mA}$，$I_{B4}=5/101=0.0495\,\mathrm{mA}$，基极为 +0.7 V。Q3 同时供给电流源和这个基极，故 $I_{C3}=0.5495\,\mathrm{mA}$，$V_{EC3}=14.3\,\mathrm V$。
+2. 每只输入管 $I_C=50\times100/101=49.5\,\mathrm{\mu A}$。扣除 Q3 的 5.5 μA 基极电流，$R_C=0.7/(44\,\mathrm{\mu A})=15.9\,\mathrm{k\Omega}$。
+3. 用 $g_m=I_C/V_T$ 依次得到 1.98、22、198 mS（Q2、Q3、Q4）。$r_{\pi3}=4.55\,\mathrm{k\Omega}$，$r_{\pi4}=505\,\Omega$。保留工作电压修正，$r_{o3}=(75+14.3)/0.5495\,\mathrm{mA}\approx162\,\mathrm{k\Omega}$。
+4. $R_{iB4}=505+101\times2000\approx203\,\mathrm{k\Omega}$，第二级实际负载约 90 kΩ。第一级负载为 $15.9\parallel4.55=3.54\,\mathrm{k\Omega}$。
+5. $A_1\approx-3.50$，$A_2\approx-1980$，$A_3\approx396/397$。相乘约 **+6920 V/V**。检查量级，100 μV 差模输入给出约 +0.692 V，仍应检查输出摆幅。
+6. $R_{id}\approx101\,\mathrm{k\Omega}$。移除负载并置零输入，从发射极看，前级电阻折算到发射极会缩小约 β 倍，$R_{out}\approx1/g_{m4}+r_{o3}/\beta_4\approx1.62\,\mathrm{k\Omega}$。共模抑制比约 1485，即 63.4 dB。课件按较粗的有效数字列为 1490 或 63.5 dB。
+
+![参数复核 / Numerical checks](figures/fig-96.png)
+
+*图 8-29　参数复核 / Numerical checks*
+
+**English**　Start at the output to include Q4 base current in Q3's bias. Work backwards again for the AC loads, then multiply the three loaded gains in signal order. Remove the external load when finding the amplifier's output resistance.
+
+### 8.6 换成 MOS 或混合器件 · CMOS, BiCMOS and BiFET
+
+*课件 PDF 页 / Source PDF pp. 30–33*
+
+![CMOS 版本 / CMOS implementation](figures/fig-97.png)
+
+*图 8-31　CMOS 版本 / CMOS implementation*
+
+把差分输入、反相电压放大、同相缓冲三个功能逐一定位。NMOS 差分对分配尾电流，PMOS 共源级提供第二次反相，NMOS 源极跟随器输出。栅极直流电流近似零，前级无需再扣基极电流，但必须检查 $V_{DS}\ge V_{GS}-V_{TN}$，PMOS 则改用 $V_{SD}$ 与 $V_{SG}-|V_{TP}|$。
+
+![混合器件与失调 / Hybrid stages and offset](figures/fig-98.png)
+
+*图 8-33　混合器件与失调 / Hybrid stages and offset*
+
+BiCMOS 图中依次辨认 PMOS 输入、带发射极电阻的 NPN 共射级和 PMOS 跟随级。发射极电阻引入局部反馈，等效跨导约 $g_m/(1+g_mR_E)$。BiFET 也把场效应管输入与双极管放大结合。**失调电压**是使输出回到零所需的差分输入补偿。图中 11.37 mV 属于该电路的工作条件，补偿极性要看输入端标记。
+
+**English**　Identify each stage by function. A MOS gate draws almost no DC current but needs voltage headroom. Emitter degeneration trades gain for local feedback. Input offset is the differential correction needed to null the output.
+
+
+
+[↑ 返回目录 · Contents](#toc)
+
+---
+
+<a id="chapter-09"></a>
+
+## 9 电流镜 · Current Mirrors
+
+> **[期末范围 · Final Exam](#final-exam)**　找参考支路，核对输出管的工作区，最后计入镜比误差。
+
+原课件 / Source PDF · 9_CurrentMirrors_II (1).pdf · 25 页 / pages
+
+### 9.1 两管怎样复制电流 · BJT reference and output
+
+*课件 PDF 页 / Source PDF pp. 1–11*
+
+第 8 章用一个圆圈表示恒流源。现在打开它，看电阻怎样设定一条参考电流，其他支路怎样复制这条电流。**电流镜比**定义为 $MR=I_O/I_{REF}$。先沿电流箭头找到参考支路，再找与它共基极、共发射极的输出管。
+
+![基极与集电极短接 / Diode-connected reference](figures/fig-99.png)
+
+*图 9-09　基极与集电极短接 / Diode-connected reference*
+
+Q1 集电极与基极相连，$V_{CE1}=V_{BE1}$，所以基极电压会随参考电流自动建立。匹配管同温、同 $V_{BE}$，由 $I_C\approx I_S e^{V_{BE}/V_T}$ 可知两只集电极电流近似相等。电阻跨越的电压要扣除一次结压降。忽略 Early 效应时：
+
+$$
+I_{REF}=\frac{V^+-V^- -V_{BE}}{R}=I_{C1}+I_{B1}+I_{B2}=I_O(1+2/\beta).
+$$
+
+输出管集电极接负载，电流由负载提供。参考节点只需替它提供基极电流。输出端太低会使 NPN 饱和，复制关系失效。检查正向放大区可看集电极是否高于基极，不能只检查电阻算式。
+
+![参考支路电流分配 / Current balance](figures/fig-100.png)
+
+*图 9-10　参考支路电流分配 / Current balance*
+
+**例 10.1**　供电跨度 5 V，结压降 0.6 V，β 为 100，希望输出 200 μA。
+
+1. 每只管的基极消耗 2 μA，参考电流需 $200+2+2=204\,\mathrm{\mu A}$。
+2. 电阻两端 4.4 V，故 $R=4.4/(204\,\mathrm{\mu A})=21.57\,\mathrm{k\Omega}$，可取 21.6 kΩ。
+3. **变化题**　若直接取 22 kΩ，200 μA 是穿过电阻的电流。输出为 $200/1.02=196.08\,\mathrm{\mu A}$，低约 1.96%。
+
+**English**　A diode-connected transistor sets the common base voltage. The reference resistor feeds one collector and both bases. For a specified output, add the two base currents before selecting the resistor. Check that the load allows forward-active operation.
+
+### 9.2 多路、上下镜和面积比 · Multiple outputs and scaling
+
+*课件 PDF 页 / Source PDF pp. 12–16*
+
+![多路镜 / Multiple outputs](figures/fig-101.png)
+
+*图 9-13　多路镜 / Multiple outputs*
+
+N 条相同输出另有一只参考管，总共 N+1 个基极。$I_O=I_{REF}/[1+(N+1)/\beta]$。例如 3 路输出、β 为 100、参考 208 μA，每路就是 200 μA。电源通过各自的负载供电，不能把 208 除以 3。
+
+![上方 PNP 供电与下方 NPN 吸电 / Sources and sinks](figures/fig-102.png)
+
+*图 9-15　上方 PNP 供电与下方 NPN 吸电 / Sources and sinks*
+
+**例 10.7**　先把图中上下两排分别圈起来。下排 NPN 向负电源吸收电流，上排 PNP 从正电源送出电流。把并联的相同管看成多个单位面积，忽略基极电流。
+
+1. 下排第二支有两个单位，已知 $I_{O2}=400\,\mathrm{\mu A}$，则每单位 200 μA。
+2. 参考支路串联，上下参考管流过同一电流。因此 $I_{O1}=I_{O3}=200\,\mathrm{\mu A}$，上排三单位 $I_{O4}=600\,\mathrm{\mu A}$。
+3. ±5 V 之间有 10 V，参考路径穿过两只结，各扣 0.6 V。$R_1=(10-1.2)/0.2\,\mathrm{mA}=44\,\mathrm{k\Omega}$。
+
+**English**　Count all bases for finite β. In the large-β approximation, count equal emitter areas for each output. The upper and lower references share one series current, so both junction drops enter the resistor calculation.
+
+### 9.3 MOS 镜与沟道长度调制 · MOS mirrors and channel-length modulation
+
+*课件 PDF 页 / Source PDF pp. 17–22*
+
+![共栅与共源接线 / Shared gate and source voltages](figures/fig-103.png)
+
+*图 9-18　共栅与共源接线 / Shared gate and source voltages*
+
+MOS 栅极几乎不取直流电流，故 $I_{D1}=I_{REF}$。参考管漏栅短接使 $V_{DS1}=V_{GS}$。令 $S=W/L$，$K_n=K'_n S$，$V_{OV}=V_{GS}-V_{TN}$。以下采用含 1/2 的平方律约定。两只 NMOS 必须都导通且 $V_{DS}\ge V_{OV}$。
+
+$$
+I_D=\tfrac12 K'_n S V_{OV}^2(1+\lambda V_{DS}),\qquad
+MR=\frac{S_2}{S_1}\frac{1+\lambda V_{DS2}}{1+\lambda V_{GS}}.
+$$
+
+同工艺、相同阈值、共栅共源时，过驱动平方在相除时消掉。若漏压也相同，调制项同样消掉。若输出端漏压更大，实际镜比会高于尺寸比。
+
+![例 16.1 / Matched MOS pair](figures/fig-104.png)
+
+*图 9-22　例 16.1 / Matched MOS pair*
+
+**例 16.1**　匹配管，$I_{REF}=150\,\mathrm{\mu A}$，$K_n=250\,\mathrm{\mu A/V^2}$，阈值 1 V。
+
+1. 先令 λ 为零。$V_{OV}=\sqrt{2\times150/250}=1.095\,\mathrm V$，所以 $V_{GS}=2.095\,\mathrm V$。取正根是因为管子要导通。
+2. 给定 $V_{DS2}=10\,\mathrm V$，大于 1.095 V，饱和区公式可用。取 $\lambda=0.0133\,\mathrm{V^{-1}}$，用第一步栅压估算。
+3. $MR\approx1.133/(1+0.0133\times2.095)=1.102$，得 $I_O\approx165\,\mathrm{\mu A}$。若输出漏压只有 0.4 V，就要改用线性区方程。
+
+**English**　Gate current is negligible. Solve the reference branch for overdrive, verify saturation at the output and then correct the geometry ratio for unequal drain voltages. A matched pair can still have a mirror ratio above one.
+
+### 9.4 三幅变化图逐一代入 · Three worked configurations
+
+*课件 PDF 页 / Source PDF pp. 23*
+
+![课后题三种供电和尺寸 / Three supply arrangements](figures/fig-105.png)
+
+*图 9-23　课后题三种供电和尺寸 / Three supply arrangements*
+
+**题目**　$K'_n=25\,\mathrm{\mu A/V^2}$，阈值 1 V，参考 50 μA。分别求 λ 为零和 $0.02\,\mathrm{V^{-1}}$ 的镜比。图中负电源只改变绝对电位。左图漏端接地、源端接 −15 V，所以 $V_{DS2}=0-(-15)=15\,\mathrm V$。
+
+先取 $MR_0=S_2/S_1$。计入调制后由参考管方程整理出 $V_{GS}=1+\sqrt{4/[S_1(1+0.02V_{GS})]}$。右侧先代入不含调制的栅压，再把所得值代回，直到小数点后两位稳定。
+
+|图 / Circuit|尺寸 $S_1\to S_2$|漏源电压|理想比|栅压约值|修正计算 / Corrected ratio|
+|---|---|---|---|---|---|
+|左 Left|3 → 25|15 V|8.333|2.13 V|$8.333(1.30)/1.0426\approx10.39$|
+|中 Centre|5 → 2|10 V|0.400|1.88 V|$0.4(1.20)/1.0376\approx0.463$|
+|右 Right|3 → 7.5|12 V|2.500|2.13 V|$2.5(1.24)/1.0426\approx2.97$|
+
+中图用未修正栅压 1.894 V 得 0.4625 左右，课件列 0.462。三图漏源电压都大于过驱动。若问输出电流，镜比再乘 50 μA，例如左图约 520 μA。
+
+**English**　Measure drain voltage relative to the source. Iterate the diode-connected reference equation, then apply the correction to each geometry ratio. The left and right circuits share the same gate-to-source voltage because their reference devices have equal dimensions.
+
+### 9.5 Early 效应与两类镜的比较 · Early effect and comparison
+
+*课件 PDF 页 / Source PDF pp. 24–25*
+
+![两种电流镜的误差 / Mirror errors](figures/fig-106.png)
+
+*图 9-25　两种电流镜的误差 / Mirror errors*
+
+按课件的一阶基极电流近似，BJT 的输出支路乘 $1+V_{CE2}/V_A$，参考支路乘 $1+V_{BE}/V_A$，分母还要计入两个基极。**例 16.2**　输出电压均为 10 V，MOS 栅源电压 2 V，λ 为 0.02；BJT 的 $V_A=50\,\mathrm V$，β 为 100，$V_{BE}=0.7\,\mathrm V$。
+
+- MOS 匹配镜 $MR=1.20/1.04=1.154$。
+- BJT 匹配镜 $MR\approx(1+10/50)/(1+0.7/50+2/100)=1.161$。
+- 检查极限，令 $V_A$ 趋于无穷大，就回到 9.1 的有限 β 结果。提高输出电压和增加基极消耗对镜比的影响方向相反。
+
+**English**　Finite output resistance makes both mirrors sensitive to output voltage. The BJT reference must also supply base current. Taking the Early voltage to infinity recovers the finite-β result.
+
+[↑ 返回目录 · Contents](#toc)
+
+---
+
+<a id="chapter-10"></a>
+
+## 10 有源负载 · Active Loads
+
+> **[期末范围 · Final Exam](#final-exam)**　写输出节点方程，区分外接负载和晶体管的输出电阻。
+
+原课件 / Source PDF · 10_ActiveLoad (1).pdf · 15 页 / pages
+
+### 10.1 为什么用电流镜做负载 · Replacing the resistor
+
+*课件 PDF 页 / Source PDF pp. 1–6*
+
+若想让 0.2 mA 流过 240 kΩ，直流压降就要 48 V，普通低压电源难以提供，集成大电阻也占面积。电流镜能在较小的直流压降下呈现很大的增量电阻。后者定义为工作点附近的 $\Delta v/\Delta i$。
+
+![PNP 镜加载 NPN 共射级 / Mirror-loaded common emitter](figures/fig-107.png)
+
+*图 10-05　PNP 镜加载 NPN 共射级 / Mirror-loaded common emitter*
+
+图中 Q1 的基极、集电极短接以建立参考电压。Q2 从上面向输出节点供电，Q0 从下面取电流。输入略增，Q0 多取电流，输出节点电压下降，因而是反相级。静态时须让两管都处于放大区。输出过低，先检查下管；过高，先检查上管。
+
+**English**　A large passive collector resistor consumes DC headroom. A PNP mirror supplies bias while offering high incremental resistance. A positive base perturbation increases the lower transistor's current and pulls the output down.
+
+### 10.2 从节点方程推到增益 · From KCL to gain
+
+*课件 PDF 页 / Source PDF pp. 7–10*
+
+![两支电流随输出电压的变化 / Opposing current slopes](figures/fig-108.png)
+
+*图 10-07　两支电流随输出电压的变化 / Opposing current slopes*
+
+忽略基极电流，固定两端电源。下管电流大小正比于 $e^{V_{BE0}/V_T}(1+V_{CE0}/V_{AN})$，上管正比于 $e^{V_{EB2}/V_T}(1+V_{EC2}/V_{AP})$。输出升高时，下管 $V_{CE}$ 增加，上管 $V_{EC}$ 减少。上管流入减少与下管流出增加的效果相同，故两个输出电导相加。
+
+1. 取离开输出节点为正。下管贡献 $g_mv_i+v_o/r_{oN}$，上管贡献 $v_o/r_{oP}$。
+2. 空载时两项之和为零。移项并除以输入，得 $A_{vo}=-g_m(r_{oN}\parallel r_{oP})$。
+3. 近似两管电流均为 I，代入 $g_m=I/V_T$ 和 $r_o\approx V_A/I$，得到
+$$
+A_{vo}\approx-\frac{1}{V_T(1/V_{AN}+1/V_{AP})}.
+$$
+
+![例 10.11 / Open-circuit voltage gain](figures/fig-109.png)
+
+*图 10-10　例 10.11 / Open-circuit voltage gain*
+
+**例 10.11**　取两种 Early 电压幅值 120 V、80 V，本题热电压 26 mV。先算 $120\times80/(120+80)=48\,\mathrm V$，再除以 0.026 V 并加反相符号，得 −1846 V/V。此近似下电流抵消，增大偏置会同时增大跨导、减小输出电阻。
+
+**English**　Raising the output increases the NPN sink current and reduces the PNP source current. Both effects give positive conductance in the leaving-current equation. The bias current cancels in the unloaded gain under the stated approximations.
+
+### 10.3 接入负载以后 · Loaded gain and attenuation
+
+*课件 PDF 页 / Source PDF pp. 11–15*
+
+![交流等效电路 / Small-signal output node](figures/fig-110.png)
+
+*图 10-11　交流等效电路 / Small-signal output node*
+
+**例 10.12**　沿用上题，静态电流 0.2 mA，外接交流负载。先算 $g_m=0.2/26\,\mathrm S=7.692\,\mathrm{mS}$，$r_{oN}=600\,\mathrm{k\Omega}$，$r_{oP}=400\,\mathrm{k\Omega}$。两者并联得 $R_o=240\,\mathrm{k\Omega}$。外接负载与它们接在相同两个交流节点上。
+
+|外接负载 / Load|等效电阻|$A_v=-g_m(R_o\parallel R_L)$|输入 +1 mV 对应的输出增量|
+|---|---|---|---|
+|开路 Open|240 kΩ|−1846|−1.846 V|
+|200 kΩ|$240\times200/440=109.09$ kΩ|−839|−0.839 V|
+|20 kΩ|$240\times20/260=18.46$ kΩ|−142|−0.142 V|
+
+![例题对照 / Loading comparison](figures/fig-111.png)
+
+*图 10-14　例题对照 / Loading comparison*
+
+**反向设计**　希望保留 90% 的空载增益。由分压 $R_L/(R_o+R_L)\ge0.9$ 得 $R_L\ge9R_o=2.16\,\mathrm{M\Omega}$。若只能接低阻负载，可以回看 8.4 的跟随器。表中是线性预测，若静态输出到饱和边界只剩 1 V，第一行就会发生削顶。
+
+**English**　Include both transistor output resistances before adding the external load. To keep 90% of the open-circuit voltage gain, the load must be at least nine times the output resistance. Verify that the predicted swing fits within the available headroom.
+
+
+
+[↑ 返回目录 · Contents](#toc)
+
+---
+
+<a id="chapter-11"></a>
+
+## 11 放大器的频率响应 · Frequency Response
+
+> **[期末范围 · Final Exam](#final-exam)**　分频段画等效图，标出每个电容两端的节点。
+
+原课件 / Source PDF · 11_FreqResp.pdf · 21 页 / pages
+
+### 11.1 从曲线读通频带 · Reading the response curve
+
+*课件 PDF 页 / Source PDF pp. 1–5*
+
+![低频、中频、高频和两个截止点 / Frequency bands](figures/fig-112.png)
+
+*图 11-03　低频、中频、高频和两个截止点 / Frequency bands*
+
+横轴为频率，纵轴为 $20\log_{10}|v_o/v_{sig}|$。先找中间近似水平的增益 $A_M$。从平台下降 3 dB 画水平线，左右交点就是 $f_L,f_H$。电压幅度约为中频的 $1/\sqrt2$，同一电阻上的功率减半。负增益代表反相，取对数前要取绝对值。
+
+|频段 / Band|外接耦合与旁路电容|管内小电容|主要影响|
+|---|---|---|---|
+|低频 Low|保留容抗|近似开路|输入输出耦合变差，发射极负反馈增强|
+|中频 Midband|近似短路|近似开路|用前几章的电阻小信号模型|
+|高频 High|近似短路|必须保留|结电容分流、输入输出间反馈|
+
+因为 $|X_C|=1/(2\pi f C)$，大电容在较低频率就接近短路，小电容到高频才明显。直流耦合且没有其他低频限制的放大器能从 0 Hz 开始工作。带宽 $BW=f_H-f_L$，增益带宽积 $GB=|A_M|BW$，这里用线性倍数。
+
+**小练习**　平台 40 dB，截止点读 37 dB。若 $f_L=100\,\mathrm{Hz}$、$f_H=1\,\mathrm{MHz}$，带宽为 999900 Hz，增益 100 倍，GB 约 100 MHz。
+
+**English**　Read both corners relative to the midband plateau. At a −3 dB corner the voltage is about 70.7% of its midband value. Large external capacitors dominate the low end, while small device capacitances limit the high end.
+
+### 11.2 三个低频电容分别看见什么 · Short-circuit time constants
+
+*课件 PDF 页 / Source PDF pp. 6–10*
+
+![共射级和低频模型 / Low-frequency CE model](figures/fig-113.png)
+
+*图 11-07　共射级和低频模型 / Low-frequency CE model*
+
+$C_{C1}$ 串在信号源与基极之间，隔开直流偏置。$C_{C2}$ 串在集电极与负载之间，隔开集电极直流电压。$C_E$ 跨在发射极电阻两端，频率升高时给交流电流提供低阻旁路，使增益上升。
+
+![混合 π 与 T 模型 / Hybrid-π and T models](figures/fig-114.png)
+
+*图 11-08　混合 π 与 T 模型 / Hybrid-π and T models*
+
+看基极常用 $r_\pi=\beta/g_m$，看发射极常用 $r_e=V_T/I_E=\alpha/g_m=r_\pi/(\beta+1)$。原因是同一个 $v_{be}$ 除以发射极电流，比除以基极电流小 $\beta+1$ 倍。$r_e$ 是管内动态电阻，$R_E$ 是外接元件。
+
+![逐只移去电容求电阻 / Resistances seen by the capacitors](figures/fig-115.png)
+
+*图 11-09　逐只移去电容求电阻 / Resistances seen by the capacitors*
+
+**短路时间常数法**　独立电压源置零，保留源内阻和受控源。每次拿掉一只待测电容，另外两只低频大电容短接。忽略 $r_o$，令 $R_B=R_{B1}\parallel R_{B2}$。
+
+1. 输入电容左端经 $R_{sig}$ 到地，右端经 $R_B\parallel r_\pi$ 到地。两端之间的测试电流要走完两段，故 $R_{C1}=R_{sig}+(R_B\parallel r_\pi)$。
+2. 输出电容同理，$R_{C2}=R_C+R_L$。中频时该电容已经短路，才把两只电阻看成并联。
+3. 旁路电容一端接地，另一端有两条路，一条走 $R_E$，另一条进入发射极，故 $R_{CE}=R_E\parallel[r_e+(R_B\parallel R_{sig})/(\beta+1)]$。
+
+$$
+f_L\approx\frac1{2\pi}\left(\frac1{R_{C1}C_{C1}}+\frac1{R_{CE}C_E}+\frac1{R_{C2}C_{C2}}\right).
+$$
+
+这是估算法。几个极点靠得很近或有附近的零点时，需用完整传递函数检查实际 −3 dB 点。
+
+**English**　Remove one capacitor at a time, short the other large capacitors and zero independent sources. The two coupling capacitors see a series path through ground. The bypass capacitor sees parallel paths, with the base network divided by β + 1.
+
+### 11.3 设计下限 100 Hz · Designing the lower corner
+
+*课件 PDF 页 / Source PDF pp. 11–12*
+
+![分配三个电容的频率贡献 / Allocating the lower corner](figures/fig-116.png)
+
+*图 11-11　分配三个电容的频率贡献 / Allocating the lower corner*
+
+**题目**　$R_B=100\,\mathrm{k\Omega}$，$R_C=8\,\mathrm{k\Omega}$，$R_E=R_{sig}=R_L=5\,\mathrm{k\Omega}$，β 为 100，$g_m=40\,\mathrm{mS}$，$r_\pi=2.5\,\mathrm{k\Omega}$。求三只电容。
+
+1. 用 kΩ 计算，$R_{C1}=5+100\times2.5/102.5=7.44$，$R_{C2}=8+5=13$。发射极这一路，$r_e\approx25\,\Omega$，$100\,\mathrm{k\Omega}\parallel5\,\mathrm{k\Omega}=4762\,\Omega$，故 $R_{CE}=5000\parallel(25+4762/101)\approx71\,\Omega$。
+2. 因为 71 Ω 最小，同样的目标频率需要最大的电容。给它分配较大的 80 Hz，另外两只各分 10 Hz，以控制电容尺寸。三项之和为 100 Hz。
+3. 用 $C=1/(2\pi R f)$。输入 $1/(2\pi\times7440\times10)=2.14\,\mathrm{\mu F}$；旁路 $1/(2\pi\times71\times80)=28.0\,\mathrm{\mu F}$；输出 $1/(2\pi\times13000\times10)=1.22\,\mathrm{\mu F}$。
+4. **变化题**　若选 2.2、33、1.5 μF，回代约 $9.72+67.93+8.16=85.81\,\mathrm{Hz}$。按此估算满足不高于 100 Hz 的要求，实际还需考虑容差。
+
+**为什么出现零点**　$R_E\parallel1/(sC_E)=R_E/(1+sR_EC_E)$，代入带发射极反馈的增益并通分后，分子含 $1+sR_EC_E$。使用原来的 28 μF，零点约 $1/(2\pi R_EC_E)=1.14\,\mathrm{Hz}$，而极点约为 80 Hz。注意两处电阻取值不同。
+
+**English**　Allocate 80 Hz to the small emitter resistance and 10 Hz to each coupling path. Solve for each capacitor separately and substitute the selected values back into the sum. The bypass zero uses the external emitter resistor alone.
+
+### 11.4 高频模型与米勒效应 · High-frequency model and Miller effect
+
+*课件 PDF 页 / Source PDF pp. 13–18*
+
+![基区电阻与内部电容 / Internal base and junctions](figures/fig-117.png)
+
+*图 11-15　基区电阻与内部电容 / Internal base and junctions*
+
+$r_x$ 在外部基极和内部基极之间。$C_\pi$ 跨基极与发射极，$C_\mu$ 跨基极与集电极。发射极已由大电容交流接地，$C_\pi$ 直接对地，$C_\mu$ 的另一端却在反向摆动。
+
+![跨接电容的等效 / Miller transformation](figures/fig-118.png)
+
+*图 11-17　跨接电容的等效 / Miller transformation*
+
+若内部基极升高 1 mV 而集电极降低 120 mV，跨接电容电压变化就是 121 mV。由 $i=C\,dv/dt$，输入端供给的电流相当于给 121 倍的对地电容充电。一般增益 $K=v_c/v_\pi$ 时，输入、输出等效电容分别为 $C_\mu(1-K)$、$C_\mu(1-1/K)$。
+
+![主极点近似 / Dominant input pole](figures/fig-119.png)
+
+*图 11-18　主极点近似 / Dominant input pole*
+
+令 $R'_L=R_C\parallel R_L\parallel r_o$。用内部节点增益 $K\approx-g_mR'_L$，才与电容的两个端点对应。假设输入极点占主导：
+
+$$
+C_{in}=C_\pi+C_\mu(1+g_mR'_L),\quad R'_{sig}=r_\pi\parallel[r_x+(R_B\parallel R_{sig})],\quad f_H\approx\frac1{2\pi R'_{sig}C_{in}}.
+$$
+
+**English**　Use the gain between the actual terminals of the feedback capacitance. Opposite swings increase the charging current. The dominant-pole estimate works when the output pole and other high-frequency effects lie sufficiently far away.
+
+### 11.5 从器件参数求上限 · Full upper-corner example
+
+*课件 PDF 页 / Source PDF pp. 19–20*
+
+![高频例题与原电路 / Specifications and circuit](figures/fig-120.png)
+
+*图 11-19　高频例题与原电路 / Specifications and circuit*
+
+沿用 11.3 的电阻，$I_C\approx1\,\mathrm{mA}$，$V_A=100\,\mathrm V$，$r_x=50\,\Omega$，$C_\mu=1\,\mathrm{pF}$，$f_T=800\,\mathrm{MHz}$。求中频增益、上限和传输零点。
+
+1. $g_m=1\,\mathrm{mA}/25\,\mathrm{mV}=40\,\mathrm{mS}$，$r_\pi=100/0.04=2500\,\Omega$，$r_o=100\,\mathrm{k\Omega}$。$R'_L=100\parallel8\parallel5\approx3\,\mathrm{k\Omega}$，内部增益约 −120。
+2. 基极偏置网络使开路信号衰减为 $100/105$。再经过源等效电阻和 $r_x$ 分压，得到
+
+   $$
+   A_M\approx-\frac{100}{105}\frac{2.5}{2.5+0.05+(100\parallel5)}\times120\approx-39\,\mathrm{V/V}.
+   $$
+
+   取幅值后约 31.8 dB。−39 是从信号源到输出的增益，算米勒电容仍用 −120。
+
+3. $f_T$ 是短路电流增益幅值降至 1 的器件频率。$C_\pi+C_\mu\approx g_m/(2\pi f_T)=7.96\,\mathrm{pF}$，扣除 1 pF 得 $C_\pi\approx7\,\mathrm{pF}$。
+4. $C_{in}\approx7+1(1+120)=128\,\mathrm{pF}$。$R'_{sig}=2.5\parallel(0.05+4.762)\approx1.65\,\mathrm{k\Omega}$。时间常数约 211 ns，故 $f_H\approx754\,\mathrm{kHz}$。
+5. 跨接电容还有直接前馈电流。输出为零时有 $g_mv_\pi=sC_\mu v_\pi$，得到右半平面零点 $s=g_m/C_\mu$，对应频率 $f_z\approx6.37\,\mathrm{GHz}$。它远高于上限，不能当作放大器带宽。
+
+![对照结果与单位 / Numerical results](figures/fig-121.png)
+
+*图 11-20　对照结果与单位 / Numerical results*
+
+**English**　The full source gain is about −39, but the internal gain is −120. The device transition frequency gives the sum of the two intrinsic capacitances. Miller multiplication then produces a 128 pF input load and a circuit upper corner near 754 kHz.
+
+### 11.6 课后拓展：换一种组态 · Comparing configurations
+
+*课件 PDF 页 / Source PDF pp. 21*
+
+**课件任务的补充解法**　先画中频图，找跨接电容两端的增益，再决定有没有明显的米勒放大。下表假设采用常规接法，偏置端已充分交流接地。
+
+|组态 / Stage|电容两端怎样动|主要判断|
+|---|---|---|
+|共射 CE / 共源 CS|基极与集电极或栅极与漏极反向|$C_\mu$ 或 $C_{gd}$ 被放大，输入极点可能很低|
+|共基 CB / 共栅 CG|基极或栅极交流接地|反馈电容主要接输出对地，输入电阻低，注意源分压|
+|共集 CC / 共漏 CD|发射极或源极跟随输入|$C_\pi$ 或 $C_{gs}$ 两端同向，等效输入贡献约为 $C(1-A_v)$|
+
+**变化题**　若同为 2 pF 的跨接电容，反相级 $K=-49$ 时等效 100 pF，跟随级 $K=0.95$ 时仅 0.10 pF。实际比较带宽还要加上其余电容和各节点电阻。低频若去掉旁路电容，先重算含发射极电阻的中频增益，再求剩下两只耦合电容所见电阻。
+
+**English**　A grounded base or gate breaks the large input-to-output capacitive feedback path. Followers reduce voltage across the input-to-following-node capacitance. Recalculate the resistance at each node before ranking actual bandwidths.
+
+
 
 [↑ 返回目录 · Contents](#toc)
 
