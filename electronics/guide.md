@@ -14,6 +14,8 @@ The eleven slide sets span 371 pages. Page references follow the original PDF or
 
 ## 期末考试范围 · Final Exam
 
+**[作业重点 · 4 份中英题目与解析](#homework)**
+
 [直达 8 项复习重点](#priorities)
 
 > **Canvas 已确认 · 第 6–11 章**  
@@ -58,6 +60,25 @@ These are practice targets, not an official weighting or a prediction of specifi
 
 ---
 
+
+<a id="homework"></a>
+### 作业重点与章末解析 · Homework review
+
+老师要求复习所有作业。第 6–11 章是公告划定的期末范围。先练作业 3、4，再用作业 1、2 检查基础。以下解答按原题逐步推导，供独立验算，未标作教师标准答案。
+
+**期末应用 / Exam practice**
+
+- [作业 3 · 共射电路的三个电容](#hw3)　原题见第 5 章末。另见[第 6 章末的截止频率检查](#hw3-sctc)与[第 11 章末的整机设计](#hw3-freq)。
+- [作业 4 · 三组 MOS 电流镜](#hw4)　第 9 章末。分别练习理想镜比和沟道长度调制。
+
+**先修回顾 / Foundations**
+
+- [作业 1 · Z、Y、h、g 四组矩阵](#hw1)　第 2 章末。用开路、短路和互易性检查符号。
+- [作业 2 · NPN 管两道计算](#hw2)　第 3 章末。识别结电压的方向，分清基极、集电极与发射极电流。
+
+**Study tip**　Solve each circuit on paper before checking the worked solution. Homework 3 connects single-stage design with frequency response. Homework 4 revisits the three mirrors in §9.4.
+
+---
 
 <a id="toc"></a>
 
@@ -638,6 +659,74 @@ For p. 36, set $V_{CE}$=10 V for the 2N2222 and adjust I1 for $I_{C}$≈1 mA. Th
 
 ---
 
+<a id="hw1"></a>
+### 作业重点 1　双端口电阻网络 · Homework 1 — Two-port matrices
+
+**English**　Obtain the following parameters for the network shown in figure below. Write the calculated parameters in matrix form at the end of each part. (a) Impedance, (b) Admittance, (c) Hybrid, (d) Inverse-Hybrid.
+
+**中文**　求下图网络的（a）阻抗参数、（b）导纳参数、（c）混合参数和（d）逆混合参数。每一问最后都要写成矩阵。图中 11 个电阻均为 1 Ω。
+
+![作业 1 双线梯形网络 / Two-wire ladder](figures/hw1.png)
+
+**下笔前**　端口电压一律上正下负，两个端口电流均从上端流入网络。右端电流的参考箭头向左。试着先写出开路时的约束。
+
+**分步解析 / Worked solution**
+
+**(a) 阻抗 Z / Open-circuit impedance**
+
+1. 求第一列，令右端开路 $I_2=0$，从左端送入 1 A。最右侧两只横电阻无电流，所以端口 2 电压等于最后一只竖电阻的电压。下方四只电阻也有压降，不能把整条下线短接到地。
+2. 从右向左，记三根竖支路所在位置为 A、B、C。以 Ω 为单位，$R_C=1$。从 B 看，电流既可直接穿过竖电阻，也可走上横、右竖、下横三个 1 Ω，故 $R_B=1\parallel(1+1+1)=3/4$。同理 $R_A=1\parallel(1+3/4+1)=11/15$。
+3. 左端两只串联电阻各有 1 V 压降，故 $V_1=1+11/15+1=41/15$ V。A 处向右的电流为 $(11/15)/(1+3/4+1)=4/15$ A。于是 $V_B=(4/15)(3/4)=1/5$ V。再向右的电流为 $(1/5)/3=1/15$ A，故 $V_2=1/15$ V。
+4. 除以测试电流 1 A 得第一列。交换左右端口，电路结构不变，所以第二列是第一列上下互换。
+
+$$
+\begin{bmatrix}V_1\\V_2\end{bmatrix}=Z\begin{bmatrix}I_1\\I_2\end{bmatrix},\qquad
+Z=\frac1{15}\begin{bmatrix}41&1\\1&41\end{bmatrix}\,\Omega.
+$$
+
+**English**　Open port 2 and inject 1 A at port 1. Reduce the ladder from right to left, including both horizontal resistors in each return path. Work back towards the output by current division. Symmetry gives the second column.
+
+**(b) 导纳 Y / Short-circuit admittance**
+
+导纳以电压为自变量，故对整个矩阵求逆。$41^2-1^2=1680$，逆矩阵的系数为 $15/1680=1/112$。交叉项变负。
+
+$$
+\begin{bmatrix}I_1\\I_2\end{bmatrix}=Y\begin{bmatrix}V_1\\V_2\end{bmatrix},\qquad
+Y=\frac1{112}\begin{bmatrix}41&-1\\-1&41\end{bmatrix}\,\mathrm S.
+$$
+
+**English**　Invert the matrix as a whole. For a 1 V input and a shorted output, $I_2=-1/112$ A. Current leaves the output terminal, opposite to its reference arrow.
+
+**(c) 混合 h / Hybrid**
+
+保留 $I_1,V_2$。采用 V、A 代入，由 $15V_2=I_1+41I_2$ 解出 $I_2=(15V_2-I_1)/41$。代回 $15V_1=41I_1+I_2$，得 $V_1=(112I_1+V_2)/41$。按自变量顺序逐行取系数。
+
+$$
+\begin{bmatrix}V_1\\I_2\end{bmatrix}=h\begin{bmatrix}I_1\\V_2\end{bmatrix},\qquad
+h=\frac1{41}\begin{bmatrix}112\,\Omega&1\\-1&15\,\mathrm S\end{bmatrix}.
+$$
+
+**English**　Solve the second impedance equation for output current. Substitute it into the first equation. The diagonal entries are an impedance and an admittance. The transfer ratios have no units.
+
+**(d) 逆混合 g / Inverse hybrid**
+
+这次保留 $V_1,I_2$。先由第一式得到 $I_1=(15V_1-I_2)/41$，再代入第二式得到 $V_2=(V_1+112I_2)/41$。
+
+$$
+\begin{bmatrix}I_1\\V_2\end{bmatrix}=g\begin{bmatrix}V_1\\I_2\end{bmatrix},\qquad
+g=\frac1{41}\begin{bmatrix}15\,\mathrm S&-1\\1&112\,\Omega\end{bmatrix}.
+$$
+
+**English**　Solve for input current first, then output voltage. Check that $hg=I$. The top-left entry of the product is $(112\times15+1)/41^2=1$ and the off-diagonal entries cancel.
+
+**自检**　若得到两个正的转移导纳，先查电流方向。若 $z_{11}$ 小于 2 Ω，先查是否漏掉端口上下的两个串联电阻。
+
+
+
+[↑ 作业索引 · Homework](#homework)　·　[返回目录 · Contents](#toc)
+
+---
+
 <a id="chapter-03"></a>
 
 ## 3 二极管与双极型晶体管 · Diodes and Bipolar Junction Transistors
@@ -908,6 +997,56 @@ $I_{C}$=1 mA and $I_{B}$=0.1 mA give $q_{f}$=10. With $\beta_{F}$=50 and $\beta_
 Drop the −1 terms once both junctions are strongly forward biased. Write $x=i_F$ and $y=i_R$. Solve the collector equation for $x$, substitute into the base equation, solve for $y$, then form the ratio shown. The log of that ratio gives $V_{CE}$ because both currents use the same $I_S$. In Example 5.7, forced beta is 10, the ratio is 15, and the saturation drop is about 68 mV.
 
 [↑ 返回目录 · Contents](#toc)
+
+---
+
+<a id="hw2"></a>
+### 作业重点 2　NPN 电流与参数反推 · Homework 2 — NPN currents
+
+**两问共用 / Both questions**　室温热电压取 $V_T=0.025\,\mathrm V$。
+
+**Q1 · English**　Calculate the total current for NPN transistor with $I_S=10^{-16}\,\mathrm A$, $V_{BE}=0.75\,\mathrm V$ and $V_{BC}=-3\,\mathrm V$.
+
+**第 1 题 · 中文**　已知 NPN 管饱和电流为 $10^{-16}$ A，基射电压为 0.75 V，基集电压为 −3 V。求总电流。
+
+**分步解析 / Worked solution**
+
+**① 判区 / Check the bias.**　以发射极作零电位，则基极为 +0.75 V。因 $V_{BC}=V_B-V_C=-3$ V，集电极为 +3.75 V。基射结正偏、基集结反偏，忽略击穿时处于正向有源区。
+
+**② 选模型 / Choose the model.**　按双向传输模型，把题目的 total current 理解为净传输电流。正向注入和反向注入方向相反。两项中相同的常数项相消。
+
+$$
+I_T=I_S\left(e^{V_{BE}/V_T}-e^{V_{BC}/V_T}\right)
+=10^{-16}(e^{30}-e^{-120})\,\mathrm A.
+$$
+
+**③ 代数值 / Evaluate.**　$e^{30}\approx1.06865\times10^{13}$，$e^{-120}\approx7.67\times10^{-53}$。所以 $I_T\approx1.06865\times10^{-3}\,\mathrm A$，即 **1.069 mA**。负号在指数里，不能把 −3 V 改成 +3 V。
+
+**English**　The base–emitter junction is forward biased and the base–collector junction is reverse biased. Subtract the reverse transport term from the forward term. The result is approximately the active-region collector current. An exact emitter current would additionally require base-current information.
+
+**术语辨析**　若把“总电流”理解为发射极电流，必须另知 β 或基极电流，才能用 $I_E=I_C+I_B$。两道题独立，不能把第 2 题的 β 搬到这里。
+
+---
+
+**Q2 · English**　Calculate the values of $\beta$ and $I_S$ for the transistor in Figure #1.
+
+**第 2 题 · 中文**　求图 1 中晶体管的电流放大倍数 β 与饱和电流。图中两只电源均为 0.7 V，基极支路电流为 0.125 mA，发射极支路电流为 10 mA。
+
+![作业 2 图 1 基极和发射极电流方向 / Base and emitter currents](figures/hw2.png)
+
+**分步解析 / Worked solution**
+
+1. **读箭头。** 0.125 mA 流进基极，10 mA 从带箭头的发射极流出。上方电源给出 $V_{CB}=+0.7$ V，下方电源给出 $V_{BE}=+0.7$ V。两者相加才是 $V_{CE}=1.4$ V。
+2. **用 KCL。** $I_C=I_E-I_B=10-0.125=9.875\,\mathrm{mA}$。
+3. **求 β。** $\beta=I_C/I_B=9.875/0.125=\boxed{79}$。直接用 $10/0.125=80$ 算到的是 $\beta+1$。
+4. **反推饱和电流。** 在正向有源区，$I_C\approx I_S e^{V_{BE}/V_T}$。先把 mA 化为 A，$I_S=9.875\times10^{-3}e^{-0.7/0.025}\approx\boxed{6.83\times10^{-15}\,\mathrm A}$。
+5. **验算。** $(79+1)\times0.125=10$ mA。将饱和电流乘以 $e^{28}$，回到 9.875 mA。
+
+**English**　Identify the 10 mA arrow as emitter current. Subtract the base current before computing the gain. Use only the lower 0.7 V source for the base–emitter voltage. Dividing collector current in amperes by $e^{28}$ gives the saturation current.
+
+
+
+[↑ 作业索引 · Homework](#homework)　·　[返回目录 · Contents](#toc)
 
 ---
 
@@ -1501,6 +1640,83 @@ $g_{m}$=0.245 mA/25 mV=9.80 mS, $r_{\pi}$=100/$g_{m}$≈10.20 kΩ, and $R_{iE}$�
 
 ---
 
+<a id="hw3"></a>
+### 作业重点 3　共射放大器的三只电容 · Homework 3 — CE capacitor sizing
+
+**English**　For the common-emitter amplifier shown in Fig. A, determine the minimum values of the coupling capacitors $C_1$ and $C_2$ with a high-pass cutoff at 1 kHz. To simplify the calculations, the following small-signal resistances have already been obtained: $R_{in}=77.9\,\mathrm{k\Omega}$, $R_{out}=21.9\,\mathrm{k\Omega}$ and $g_m=9.80\,\mathrm{mS}$. Use the reduced AC circuits shown in Figures B and C to compute $C_1$ and $C_3$.
+
+**中文**　图 A 是共射放大器，高通截止频率为 1 kHz。求耦合电容 $C_1$ 和 $C_2$ 的最小值。已算得输入电阻 77.9 kΩ、输出电阻 21.9 kΩ、跨导 9.80 mS。利用图 B 和图 C 的交流简化电路计算 $C_1$ 和 $C_3$。
+
+![作业 3 图 A 完整电路、B 输入回路、C 旁路回路 / Full circuit and two AC models](figures/hw3.png)
+
+> **注意原题编号。** 开头指定 1、2，末句指定 1、3。图 A 的 $C_2$ 串在输出路径，$C_3$ 并在 $R_4$ 两端。这里三只都求，分别注明功能。  
+> The first sentence asks for the two coupling capacitors. The final sentence also calls for the emitter bypass capacitor.
+
+**分步解析 / Worked solution**
+
+**先说明假设 / State the design criterion**
+
+按第 5.5 节的单只电容选值法，让每只电容单独形成的极点不高于 1 kHz。求某一只时，将独立电压源短路，保留内阻，其他两只电容视作交流短路。移去待求电容，从它的两个焊点向电路看进去。由 $|X_C|=R_{\rm seen}$ 得
+
+$$
+C_{\min}=\frac{1}{2\pi f R_{\rm seen}},\qquad
+C_{\min}[\mathrm{nF}]=\frac{159.155}{R_{\rm seen}[\mathrm{k\Omega}]}\quad(f=1\,\mathrm{kHz}).
+$$
+
+**English**　Treat each capacitor separately with the other two shorted. Find the resistance between its terminals with the source set to zero. The equality gives the individual 1 kHz threshold.
+
+**① 图 B，输入耦合 / Input coupling**
+
+左极板通过 $R_I=2\,\mathrm{k\Omega}$ 到地，右极板通过已经算好的 $R_{in}$ 到地。测试电流从左极板经地走到右极板，要走过两段，所以相加。$R_{in}$ 已包含基极偏置网络，不能再并一次 104 kΩ。
+
+$$
+R_{C1}=2+77.9=79.9\,\mathrm{k\Omega},\qquad C_{1,\min}=159.155/79.9=\boxed{1.992\,\mathrm{nF}}.
+$$
+
+**English**　The input capacitor sees a path through the source resistance and the amplifier input resistance in series. The given input resistance already includes the bias network.
+
+**② 图 A，输出耦合 / Output coupling**
+
+移去 $C_2$，左端看入放大器得 21.9 kΩ，右端看入负载 $R_3$ 得 100 kΩ。两极板之间仍需经地走完这两段。若计算中频增益，$C_2$ 才近似短路，两电阻此时并联。
+
+$$
+R_{C2}=21.9+100=121.9\,\mathrm{k\Omega},\qquad C_{2,\min}=159.155/121.9=\boxed{1.306\,\mathrm{nF}}.
+$$
+
+**English**　With the output capacitor removed, add the amplifier output resistance and the load. Their parallel combination applies when the coupling capacitor acts as a short.
+
+**③ 图 C，发射极旁路 / Emitter bypass**
+
+下极板已接地。上极板有两条返回地的路径，一条经 $R_4=10$ kΩ，另一条经未旁路的 $R_E=3$ kΩ 再进入发射极。按图 C 近似，发射极看入电阻为 $1/g_m=1/0.00980=102.04\,\Omega$。先串联后并联。
+
+$$
+R_{C3}=10\parallel(3+0.10204)=\frac{10\times3.10204}{13.10204}=2.3676\,\mathrm{k\Omega}.
+$$
+
+$$
+C_{3,\min}=159.155/2.3676=\boxed{67.22\,\mathrm{nF}}.
+$$
+
+**English**　The bypass capacitor sees two paths to ground. Combine the unbypassed 3 kΩ with the emitter looking-in resistance first, then place this branch in parallel with 10 kΩ. The lowest resistance requires the largest capacitor.
+
+**交卷前核对 / Check the specification**
+
+|量 / Quantity|输入 $C_1$|输出 $C_2$|旁路 $C_3$|
+|---|---:|---:|---:|
+|单独截止值 / Individual threshold|1.992 nF|1.306 nF|67.22 nF|
+|第 5 章设计示例选值 / Example selections|20 nF|15 nF|0.68 μF|
+|示例选值的频率贡献 / Individual contributions|99.6 Hz|87.0 Hz|98.9 Hz|
+
+**变化题**　如果 1 kHz 指的是整机下截止频率，不能让三项各占 1 kHz。按第 6.4、11.2 节短路时间常数法，$f_L\approx f_1+f_2+f_3$。若分配 100、100、800 Hz，则电容分别为 $1.992\times10=19.92$ nF、$1.306\times10=13.06$ nF、$67.22/0.8=84.03$ nF。不同分配会有不同答案。这个近似设计需要完整频响再验证，不能把三只单独的最小值当作整机的唯一设计。
+
+**English**　For an overall lower corner, specify a frequency budget first. The short-circuit time-constant estimate adds the three contributions. The 100, 100 and 800 Hz allocation is one alternative design, not an additional requirement in the question.
+
+
+
+[↑ 作业索引 · Homework](#homework)　·　[返回目录 · Contents](#toc)
+
+---
+
 <a id="chapter-06"></a>
 
 ## 6 多级放大器 · Multistage Amplifiers
@@ -1705,6 +1921,28 @@ Start at the 42.13 dB plateau. Move down by 3.01 dB and trace the intersection t
 3. AC 1 是线性化的归一化激励。要观察真实时域波形，可用远小于 1 V 的正弦幅值做瞬态并检查是否削顶。例如在线性区内，1 mV 峰值对应约 128 mV 输出峰值。 The AC amplitude normalizes a small-signal analysis. For an actual large-signal waveform, use transient analysis and check clipping. Within the linear range, 1 mV peak predicts about 128 mV peak at the load.
 
 [↑ 返回目录 · Contents](#toc)
+
+---
+
+<a id="hw3-sctc"></a>
+### 作业重点 3　用时间常数验算 · Homework 3 — Cutoff check
+
+[查看中英文原题、图 A–C 与三只电容的推导](#hw3)
+
+**复习变化题 / Additional practice**　若作业 3 中三只电容均取单独 1 kHz 截止的最小值，整机下限也会是 1 kHz 吗？检验第 5 章设计示例的选值。  
+If each capacitor contributes 1 kHz, is the overall lower corner also 1 kHz? Check the example component values.
+
+**分步解析 / Worked solution**
+
+1. 第 6.4 节的短路时间常数法要求把各项 $1/(2\pi R_i C_i)$ 相加。三项各占 1 kHz 时估算为 3 kHz。极点相近时误差可能很大，这个数只用于检查设计，不能当作实测截止点。
+2. 改用 20 nF、15 nF 和 0.68 μF。将原题的 79.9、121.9 和 2.368 kΩ 依次与三只电容配对，算出 99.6、87.0 和 98.9 Hz。相加得到约 **285.5 Hz**。
+3. 若需要重新分配各项贡献，转到[第 11 章末](#hw3-freq)。注意本题的 3 kΩ 发射极电阻始终没有被旁路。
+
+**English**　The short-circuit estimate sums the individual contributions. The example selections give about 286 Hz. Closely spaced poles require a full transfer-function check for the actual −3 dB frequency.
+
+
+
+[↑ 作业索引 · Homework](#homework)　·　[返回目录 · Contents](#toc)
 
 ---
 
@@ -2436,6 +2674,69 @@ $$
 
 ---
 
+<a id="hw4"></a>
+### 作业重点 4　三组 MOS 电流镜 · Homework 4 — Three MOS mirrors
+
+**English**　(a) Calculate the mirror ratio for the MOS current mirrors in the figure here for $\lambda=0$. (b) For $\lambda=0.02\,\mathrm{V^{-1}}$ if $V_{TN}=1\,\mathrm V$, $K'_n=25\,\mathrm{\mu A/V^2}$, and $I_{REF}=50\,\mathrm{\mu A}$.
+
+**中文**　对图中左、中、右三组 MOS 电流镜分别求镜像比。（a）忽略沟道长度调制。（b）取调制系数 0.02 V⁻¹、阈值 1 V、工艺参数 25 μA/V²、参考电流 50 μA，重新计算。
+
+![作业 4 三组 NMOS 镜的电位与宽长比 / NMOS dimensions and supply arrangements](figures/hw4.png)
+
+**先识图**　每幅图左管为参考管 M1，右管为输出管 M2。虚线旁上下排列的数字表示宽长比。先把三组的源端和输出漏端电位分别写出来。
+
+**分步解析 / Worked solution**
+
+**(a) 忽略调制 / Ideal mirror**
+
+设 $S_i=(W/L)_i$。栅极不取直流电流，所以 $I_{D1}=I_{REF}$。两只管共栅共源，过驱动电压相同。用饱和区平方律 $I_D=\tfrac12 K'_n S(V_{GS}-V_{TN})^2$ 相除，消去共同项，得到 $MR=I_O/I_{REF}=S_2/S_1$。
+
+|电路|$V_{DS2}=V_{D2}-V_S$|$MR_0$|$I_O$，按 50 μA|
+|---|---|---|---|
+|左 Left|$0-(-15)=15$ V|$25/3=8.333$|416.67 μA|
+|中 Middle|$10-0=10$ V|$2/5=0.400$|20.00 μA|
+|右 Right|$0-(-12)=12$ V|$7.5/3=2.500$|125.00 μA|
+
+**English**　The output-to-reference ratio equals the output aspect ratio divided by the reference aspect ratio. A grounded drain can still have a large positive drain-to-source voltage if its source is negative.
+
+**(b) 计入调制 / Finite channel-length modulation**
+
+参考管漏栅短接，故 $V_{DS1}=V_{GS}$。两管的调制因子通常不同。对每支电流乘 $1+\lambda V_{DS}$ 后相除。
+
+$$
+MR=\frac{S_2}{S_1}\frac{1+0.02V_{DS2}}{1+0.02V_{GS}}.
+$$
+
+**第一步，求参考栅压。** 电流用 μA，电压用 V，代入 $50=(25/2)S_1(V_{GS}-1)^2(1+0.02V_{GS})$。取正根，因为导通需要 $V_{GS}>1$。用下式迭代，先忽略分母里的调制项给出初值。
+
+$$
+V^{(0)}=1+\sqrt{4/S_1},\qquad
+V^{(n+1)}=1+\sqrt{\frac4{S_1(1+0.02V^{(n)})}}.
+$$
+
+- 左、右两图参考管均为 3，依次得到 2.15470 → 2.13060 → 2.13086 V。相同参考管与电流给出相同的栅源电压，尽管两幅图的源端电位不同。
+- 中图参考管为 5，得到 1.89443 → 1.87795 → 1.87809 V。
+
+**第二步，逐图代入。** 分母用参考管栅源电压，分子用输出管漏源电压。镜比无单位，求电流才乘 50 μA。
+
+|电路|代入 / Substitution|镜比 / Ratio|输出 / Output|
+|---|---|---:|---:|
+|左|$(25/3)\times1.30/1.042617$|10.3905|519.53 μA|
+|中|$(2/5)\times1.20/1.037562$|0.46262|23.13 μA|
+|右|$(7.5/3)\times1.24/1.042617$|2.97329|148.66 μA|
+
+**第三步，检查模型。** 左、右过驱动约 1.131 V，中图约 0.878 V，均小于各自输出漏源电压 15、12、10 V，输出管满足饱和条件。三图 $V_{DS2}>V_{DS1}$，所以修正后镜比都应上升。中图仍小于 1，因为输出管尺寸仅为参考管的 40%。
+
+**与课件对照**　第 9 章 PDF 第 23 页列出的中图修正值为 0.462。若直接用未修正的 1.89443 V，得约 0.46248。上表将调制同时计入参考支路，得到 0.46262，保留三位小数为 0.463。写明所用近似，避免把两种精度混在同一行。
+
+**English**　The reference device is diode connected, so its drain voltage relative to its source equals the gate-to-source voltage. Solve its current equation before correcting the geometry ratio. Check saturation for each output. All corrected ratios increase because the output drain voltage exceeds the reference drain voltage. The small middle-case difference comes from how the reference voltage is approximated.
+
+
+
+[↑ 作业索引 · Homework](#homework)　·　[返回目录 · Contents](#toc)
+
+---
+
 <a id="chapter-10"></a>
 
 ## 10 有源负载 · Active Loads
@@ -2687,6 +2988,31 @@ $$
 
 
 [↑ 返回目录 · Contents](#toc)
+
+---
+
+<a id="hw3-freq"></a>
+### 作业重点 3　从单只电容到整机设计 · Homework 3 — Frequency response
+
+[第 5 章原题与单只电容解法](#hw3)　·　[第 6 章时间常数检查](#hw3-sctc)
+
+**期末迁移练习 / Additional practice**　沿用作业 3 的电路。若要求整机下限约 1 kHz，输入耦合、输出耦合和旁路电容分别承担 10%、10%、80%，该怎样选值？  
+Use the same circuit and allocate 10%, 10% and 80% of a 1 kHz lower corner to the input, output and bypass paths respectively.
+
+![作业 3 频响复习，注意 3 kΩ 电阻没有被旁路 / Unbypassed emitter resistance](figures/hw3.png)
+
+**分步解析 / Worked solution**
+
+1. 图 B 的输入路径是 $2+77.9=79.9$ kΩ。图 A 的输出路径为 $21.9+100=121.9$ kΩ。图 C 中 $C_3$ 只跨过 10 kΩ，所以 $R_{C3}=10\parallel(3+1/9.8)=2.368$ kΩ。这里跨导用 mS，倒数为 kΩ。
+2. 令 $C_i=1/(2\pi R_i f_i)$。取输入、输出各 100 Hz，分别得到 19.92 nF 和 13.06 nF。旁路项取 800 Hz，得到 84.03 nF。这里的分配比例是练习附加条件。
+3. 若可选 22 nF、15 nF、100 nF，回代得到 $90.54+87.04+672.22\approx850$ Hz，按估算满足不高于 1 kHz 的目标。若要精确求 −3 dB 点，须把所有电容同时放回模型求频响。
+4. 比较 11.3，原题还保留 3 kΩ，不能直接沿用 11.3 的 71 Ω。如果忽略 3 kΩ，会大幅低估旁路电容看到的电阻，进而把电容选得过大。
+
+**English**　Keep the 3 kΩ unbypassed resistor. With the stated budget, the calculated values are 19.92, 13.06 and 84.03 nF. Rounding upward to 22, 15 and 100 nF gives an estimated lower corner of about 850 Hz.
+
+
+
+[↑ 作业索引 · Homework](#homework)　·　[返回目录 · Contents](#toc)
 
 ---
 
