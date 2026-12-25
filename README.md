@@ -4,6 +4,8 @@
 
 如需离线复习，可[下载完整书架 ZIP](https://github.com/petershe1by/study-hub/archive/refs/heads/main.zip)，解压后打开根目录的 `index.html`。
 
+**[电磁场期末冲刺](https://petershe1by.github.io/study-hub/electromagnetics/sprint/)** · [五页速记](electromagnetics/sprint/quick.pdf) · [24 道简答](electromagnetics/sprint/oral.pdf)
+
 ## 课程复习
 
 | 资料 | 快速入口 | 文件与代码 |
