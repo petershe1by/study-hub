@@ -1,0 +1,290 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C 语言 · 四次实验与 75 道读程题</title>
+<style>
+*{box-sizing:border-box}body{max-width:1140px;margin:auto;display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;padding:28px 3%;font:16px/1.8 "Microsoft YaHei",sans-serif;color:#18354a;background:#eff4f6}nav{align-self:start;position:sticky;top:16px;max-height:95vh;overflow:auto;font-size:14px}nav a{display:block;padding:5px 0;border-bottom:1px solid #d2dfe2;text-decoration:none}a,summary,label,small{color:#06685e;cursor:pointer}header,article{background:white;border-radius:14px;padding:clamp(18px,4vw,38px);margin-bottom:22px}header{color:white;background:#123149}header a,header small{color:#94ebcd}small{letter-spacing:1px;font-weight:bold}h1,h2{line-height:1.36;margin:12px 0}h3{font-size:17px;margin:20px 0 6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;padding:15px;border-radius:7px;background:#142f44;color:#e7fff7;font:14px/1.58 Consolas,monospace}details,aside{padding:12px 16px;background:#e9f6f1;border-left:3px solid #178b7d;margin:12px 0}aside{background:#fff4dd;border-color:#c58327}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid #d6e0e4;padding:8px;overflow-wrap:anywhere}th{background:#eff5f6}label{font-size:14px}section{border-top:1px solid #dce3e6;margin:18px 0}section:has(input:checked) h3:after{content:"　✓";color:#08776d}button{font:inherit;padding:6px 10px;background:#06685e;color:white;border:0;border-radius:6px;cursor:pointer}input{accent-color:#06685e}#back{position:fixed;bottom:15px;right:12px;background:#123149;color:white;text-decoration:none;padding:4px 10px;border-radius:6px}@media(max-width:820px){body{display:block;padding:12px}nav{position:static;max-height:none;margin-bottom:18px}nav div{columns:2}nav a{break-inside:avoid}pre{font-size:13px}td{padding:4px}}@media print{nav,#back,label,summary,header a{display:none}body{display:block;font-size:10pt;background:white}header,pre{background:white;color:black}article{break-before:page;padding:0}section{break-inside:avoid}pre{font-size:9pt;padding:4px}}
+</style><nav id="nav"><b id="progress"></b><div><a href="../">← 返回 12 章讲义</a><a href="#syllabus">题型与分值</a><a href="#lab1">01　分支与循环</a><a href="#lab2">02　函数与变量跟踪</a><a href="#lab3">03　数组、指针与字符串</a><a href="#lab4">04　结构体与文件</a><a href="#drill">考前手写练习</a><a href="#q4">第 4 章　流程控制 · 18 题</a><a href="#q5">第 5 章　函数 · 16 题</a><a href="#q6">第 6 章　数组 · 11 题</a><a href="#q7">第 7 章　指针 · 14 题</a><a href="#q8">第 8 章　字符串 · 16 题</a></div><button onclick="print()">打印含解析版</button></nav><main><header><small>高级语言程序设计 A　 /　2026–27</small><h1>四次实验与 75 道读程题</h1><p>先合上参考代码，照输入写一遍。再用边界数据找错误，最后按题号核对每一步变量的值。</p><a href="lab-code.zip" download>下载四份 C11 参考程序 ↓</a></header><article id="syllabus"><small>SYLLABUS　 /　C PROGRAMMING</small><h2>先看分值，再选练习</h2><p>据《高级语言程序设计 A》2026/27 第一学期期末总复习提纲。五个模块为基础知识、流程控制、函数、数据类型与文件。提纲建议重写四次实验，尤其是数组、函数与结构体的综合运用。</p>
+<table><tr><th>题型</th><th>分值</th><th>练习方式</th></tr><tr><td>单选 20 题</td><td>20</td><td>进制、宏、类型、作用域、文件模式</td></tr><tr><td>填空 10 空</td><td>10</td><td>表达式、下标与地址换算</td></tr><tr><td>程序阅读 5 题</td><td>25</td><td>第 4–8 章各抽一道练习</td></tr><tr><td>程序填空 10 空</td><td>20</td><td>循环条件、结束符、结构体统计、文件操作</td></tr><tr><td>编程 1</td><td>10</td><td>拆位、筛选、累加</td></tr><tr><td>编程 2</td><td>15</td><td>多个函数协作处理学生记录</td></tr></table>
+<aside>原模拟卷 A 是自拟练习，程序阅读 20 分、编程合计 30 分，与本次提纲不同。上表最后一列是训练建议。下方示例采用 C11，按实验大纲的顺序组织，题号以实际文档为准。</aside></article><article id="lab1"><small>LAB1　 /　C PROGRAMMING</small><h2>分支与循环</h2><p>给定三条边和一个整数区间，判定三角形，求交错调和级数前 1000 项，再每行输出 5 个质数。</p><h3>试跑输入</h3><pre>5 3 4 11 31</pre><details><summary>核对结果</summary><pre>type=4 sum=0.692647
+  11  13  17  19  23
+  29  31
+count=7</pre></details><h3>01　先处理类型，再做四则运算</h3><p>大纲的热身题输入两个整数。7 和 2 的商应为 3.5，平均数为 4.5。用 (double)a/b 和 ((double)a+b)/2，在除法前完成转换。b 为零时跳过除法。和、差、积也要注意数据范围。</p>
+<h3>02　三角形要先排除退化情形</h3><p>做三次比较交换，让 a≤b≤c。先检查 a&gt;0 及 a+b&gt;c。再判断等边、等腰直角、等腰、直角，最后才是普通三角形。示例编号依次为 1 至 5，非法为 0。</p>
+<aside>原 exp1_1 中，勾股差只比较了上界。输入 2、3、4，差为 −3，也会通过小于 0.000001 的判断。应检查绝对值。示例先除以最长边再算差，适用于普通实验数据。输入 1、2、3 应判非法，1、1、1.41421356 应判等腰直角。</aside>
+<h3>03　从通项推导循环</h3><p>按 exp1_2，奇数项加 1/k，偶数项减 1/k。前四项为 1、−1/2、1/3、−1/4，和为 7/12。若写成整数 1/k，从第二项起就都为 0。把 for 改成 while 时，先令 k=1，循环末尾记得 ++k。do…while 版本在项数为零时需要先判断。</p>
+<h3>04　判断一个数，再扩展到区间</h3><p>exp1_3a 的 n&lt;=0&amp;&amp; 后缺少表达式。若只要求正整数，重输条件写 n&lt;=0。质数函数对 n&lt;2 返回假。49 要试到 7，故上界要取等号。exp1_3b 的范围是 10&lt;a≤b&lt;1000，只有找到质数才增加计数。第 5、10、15 个命中后换行。</p><details><summary>展开完整参考程序 · lab1.c</summary><pre>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+static void order(double *x,double *y){
+    if(*x&gt;*y){double t=*x; *x=*y; *y=t;}
+}
+/* 0 invalid, 1 equilateral, 2 isosceles right,
+   3 isosceles, 4 right, 5 other. */
+int triangle(double a,double b,double c){
+    order(&amp;a,&amp;b); order(&amp;b,&amp;c); order(&amp;a,&amp;b);
+    if(a&lt;=0 || a+b&lt;=c) return 0;
+    double x=a/c,y=b/c, eps=1e-6;
+    int iso=fabs(x-y)&lt;eps || fabs(y-1)&lt;eps;
+    int right=fabs(x*x+y*y-1)&lt;eps;
+    if(1-x&lt;eps) return 1;
+    if(iso &amp;&amp; right) return 2;
+    if(iso) return 3;
+    return right ? 4 : 5;
+}
+double series(int n){
+    double s=0;
+    for(int k=1;k&lt;=n;k++) s+=(k%2?1.0:-1.0)/k;
+    return s;
+}
+int prime(int n){
+    if(n&lt;2) return 0;
+    for(int d=2;d&lt;=n/d;d++)
+        if(n%d==0) return 0;
+    return 1;
+}
+int main(void){
+    int a,b;
+    double x,y,z;
+    if(scanf(&quot;%lf%lf%lf%d%d&quot;,&amp;x,&amp;y,&amp;z,&amp;a,&amp;b)!=5) return 1;
+    if(a&lt;=10 || a&gt;b || b&gt;=1000) return 1;
+    printf(&quot;type=%d sum=%.6f\n&quot;,triangle(x,y,z),series(1000));
+    int count=0;
+    for(int n=a;n&lt;=b;n++) if(prime(n)){
+        printf(&quot;%4d&quot;,n);
+        if(++count%5==0) puts(&quot;&quot;);
+    }
+    if(count%5) puts(&quot;&quot;);
+    printf(&quot;count=%d\n&quot;,count);
+    return 0;
+}
+</pre></details><a href="code/lab1.c" download>下载本题 C 源码 ↓</a></article><article id="lab2"><small>LAB2　 /　C PROGRAMMING</small><h2>函数与变量跟踪</h2><p>分别打印 5 行星号和 10 行井号的等腰三角形，观察三次函数调用，再为 4 到 2000 的每个偶数找一组质数分解。</p><h3>试跑输入</h3><pre>无需输入</pre><details><summary>核对结果</summary><pre>图形每行字符数依次为 1、3、5…
+g=1 a=1 s=1
+g=2 a=1 s=2
+g=3 a=1 s=3
+4=2+2
+6=3+3
+…
+2000=3+1997</pre></details><h3>01　图形先写行号关系</h3><p>第 i 行左侧补 n−i 个空格，随后写 2i−1 个符号。以 n=5 为例，第 3 行是两个空格后跟 5 个星号。把字符作为参数，第二次调用只换高度和字符。</p>
+<h3>02　判断条件放进独立函数</h3><p>以 28 为例，先看 2 与 26，再看 3 与 25，4 本身不满足，直到 5 与 23 同为质数。只需枚举到 n/2，否则会重复。找到第一对就从辅助函数返回，外层继续处理下一个偶数。4=2+2 提醒你不能漏掉等号。这里只验证有限区间。</p>
+<h3>03　把变量的可见范围和存活时间分开</h3><p>每次进入 trace，普通局部 a 都重新初始化为 0，静态局部 s 延续上一次的值，全局 g 也一直保留。返回后，主函数仍能直接使用 g，但不能直接使用 s。练习时遮住输出，分别写出每次调用前后的三列值。</p><details><summary>展开完整参考程序 · lab2.c</summary><pre>#include &lt;stdio.h&gt;
+void draw(int n,char ch){
+    for(int i=1;i&lt;=n;i++){
+        for(int j=0;j&lt;n-i;j++) putchar(&#x27; &#x27;);
+        for(int j=0;j&lt;2*i-1;j++) putchar(ch);
+        putchar(&#x27;\n&#x27;);
+    }
+}
+int prime(int x){
+    if(x&lt;2) return 0;
+    for(int d=2;d&lt;=x/d;d++) if(x%d==0) return 0;
+    return 1;
+}
+int first_pair(int n){
+    for(int p=2;p&lt;=n/2;p++)
+        if(prime(p) &amp;&amp; prime(n-p)) return p;
+    return 0;
+}
+int g=0;
+void trace(void){
+    int a=0;
+    static int s=0;
+    ++g; ++a; ++s;
+    printf(&quot;g=%d a=%d s=%d\n&quot;,g,a,s);
+}
+int main(void){
+    draw(5,&#x27;*&#x27;); draw(10,&#x27;#&#x27;);
+    trace(); trace(); trace();
+    for(int n=4;n&lt;=2000;n+=2){
+        int p=first_pair(n);
+        if(!p) return 1;
+        printf(&quot;%d=%d+%d\n&quot;,n,p,n-p);
+    }
+    return 0;
+}
+</pre></details><a href="code/lab2.c" download>下载本题 C 源码 ↓</a></article><article id="lab3"><small>LAB3　 /　C PROGRAMMING</small><h2>数组、指针与字符串</h2><p>输入 10 个整数、查找值和下一行字符串。统计最值及均值，查找首次出现的下标，再排序。最后只用一个字符数组删除所有普通空格。</p><h3>试跑输入</h3><pre>1 2 3 4 5 6 7 8 9 10 7
+    C   is fun  </pre><details><summary>核对结果</summary><pre>min=1 max=10 mean=5.50 pos=6
+去空格得到 Cisfun，程序还会输出原数组与升序数组。</pre></details><h3>01　拆成七个函数</h3><p>报告题 1 与 exp2_1 都围绕同一组操作。input、output、maximum、minimum、mean、find、sort 分工。先查找再排序，才能报告原下标。选择排序每轮找出剩余区间最小值的位置，再与本轮首项交换。最值初始取 a[0]，要求 n&gt;0。</p>
+<aside>原文件读 10 项却返回 sum/20，输入 1 至 10 会算成 2.75。改为 double 累加后除以 n。原查找函数未命中时返回 n；本版采用大纲建议的 −1，调用处也要按此约定判断。原文件还缺少排序调用。</aside>
+<h3>02　四种 swap，哪一种改了原变量？</h3><p>每次独立从 x=1、y=2 开始。先写传入的是什么，再找等号左边是否真的指向 x 或 y。</p>
+<table><tr><th>调用</th><th>返回后 x,y</th><th>原因</th></tr><tr><td>swap1(x,y)</td><td>1,2</td><td>只交换两个整数副本。</td></tr><tr><td>swap2(&amp;x,y)</td><td>2,2</td><td>*a 写回 x，b 是副本。</td></tr><tr><td>swap3(&amp;x,&amp;y)</td><td>2,1</td><td>通过 *a、*b 写回两个对象。</td></tr><tr><td>swap4(&amp;x,&amp;y)</td><td>1,2</td><td>只交换局部指针，没写入所指对象。</td></tr></table>
+<h3>03　原地删空格</h3><p>用 fgets 读取整行，再清掉行尾换行。读指针每轮前进，写指针仅在保留字符时前进。写位置最多追上读位置，不会破坏未读字符。结束时补空字符。用四个前导空格、连续空格、末尾空格、全空格和无空格串分别测试。这里不删除制表符，示例输入行限 250 字节。</p><details><summary>展开完整参考程序 · lab3.c</summary><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int input(int a[],int n){
+    for(int i=0;i&lt;n;i++) if(scanf(&quot;%d&quot;,&amp;a[i])!=1) return 0;
+    return 1;
+}
+void output(const int a[],int n){
+    for(int i=0;i&lt;n;i++) printf(&quot;%d &quot;,a[i]);
+    puts(&quot;&quot;);
+}
+int maximum(const int a[],int n){
+    int x=a[0];
+    for(int i=1;i&lt;n;i++) if(a[i]&gt;x) x=a[i];
+    return x;
+}
+int minimum(const int a[],int n){
+    int x=a[0];
+    for(int i=1;i&lt;n;i++) if(a[i]&lt;x) x=a[i];
+    return x;
+}
+double mean(const int a[],int n){
+    double s=0;
+    for(int i=0;i&lt;n;i++) s+=a[i];
+    return s/n;
+}
+int find(const int a[],int n,int x){
+    for(int i=0;i&lt;n;i++) if(a[i]==x) return i;
+    return -1;
+}
+void swap(int *a,int *b){
+    int t=*a; *a=*b; *b=t;
+}
+void sort(int a[],int n){
+    for(int i=0;i&lt;n-1;i++){
+        int k=i;
+        for(int j=i+1;j&lt;n;j++) if(a[j]&lt;a[k]) k=j;
+        swap(&amp;a[i],&amp;a[k]);
+    }
+}
+void compact(char *s){
+    char *w=s;
+    while(*s){
+        if(*s!=&#x27; &#x27;) *w++=*s;
+        ++s;
+    }
+    *w=&#x27;\0&#x27;;
+}
+int main(void){
+    int a[10],x,ch;
+    char line[256];
+    if(!input(a,10) || scanf(&quot;%d&quot;,&amp;x)!=1) return 1;
+    output(a,10);
+    printf(&quot;min=%d max=%d mean=%.2f pos=%d\n&quot;,
+           minimum(a,10),maximum(a,10),mean(a,10),find(a,10,x));
+    sort(a,10); output(a,10);
+    while((ch=getchar())!=&#x27;\n&#x27; &amp;&amp; ch!=EOF) {}
+    if(!fgets(line,sizeof line,stdin)) return 1;
+    line[strcspn(line,&quot;\r\n&quot;)]=&#x27;\0&#x27;;
+    compact(line); puts(line);
+    return 0;
+}
+</pre></details><a href="code/lab3.c" download>下载本题 C 源码 ↓</a></article><article id="lab4"><small>LAB4　 /　C PROGRAMMING</small><h2>结构体与文件</h2><p>依次输入日期、以 # 结束的文本、人数及学生记录。校验日期，回显文本，再将至多 40 条记录存档、读回并按成绩降序排列。</p><h3>试跑输入</h3><pre>1900 2 29
+2000 2 29
+C lab#
+3
+01 Lin 19 76
+02 Wu 20 92
+03 He 19 92</pre><details><summary>核对结果</summary><pre>拒绝第一行，接受 2000-02-29。回显 C lab，不含 #。
+先读回 01、02、03，再按成绩输出 02、03、01。</pre></details><h3>01　日期先验月，再查天数</h3><p>输入格式为用空格分隔的年、月、日。先检查三个整数和多余字符，再检查月份是否为 1 到 12。闰年规则是能被 400 整除，或能被 4 整除但不能被 100 整除。1900 与 2000 是一对反例。把 4 月 31 日和月份 13 也试一遍。</p>
+<h3>02　文本文件的结束条件</h3><p>getchar 返回 int。先判断 EOF 与 #，再 fputc，否则终止符也会写进文件。关闭后重开，用 fgetc 的返回值控制循环。若输入只有 #，应得到空文件。提纲特别强调单字符读写，别把 EOF 存进 char。</p>
+<h3>03　按成绩排序时整条移动</h3><p>输入学号、姓名、年龄和成绩。学号存为字符数组，保留前导零。示例约定姓名不含空格，学号最多 19 字节，姓名最多 29 字节。CreateFile 写入 n 条，ReadOut 读回并显示，Sort 只在左侧成绩严格更低时交换整个 Student，因此同分保持原次序。</p>
+<aside>练习使用当前目录的 lab4-text.txt 与 lab4-info.dat，采用 C11 独占创建模式 wx、wbx，若同名文件存在会停止。每次请在新的空目录试跑。课堂旧环境若不支持 x，请换用支持 C11 的环境。二进制结构体仅用于同一环境下读回。</aside>
+<h3>拓展　第 12 章工程怎么读</h3><p>从 mainControl.c 的控制流程进入 menu.c，再看 student.h 中 calcuTotal、calcuRank、calcuMark 和 file.h 中的读写接口。工程用三门成绩，和实验四的单科记录分开理解。排名可用“严格高于自己的人数加一”，总分 270、250、270 对应 1、3、1。</p><details><summary>展开完整参考程序 · lab4.c</summary><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+typedef struct {int year,month,day;} Date;
+int valid(Date d){
+    int days[]={0,31,28,31,30,31,30,31,31,30,31,30,31};
+    int y=d.year;
+    if(y&lt;1 || d.month&lt;1 || d.month&gt;12) return 0;
+    if(y%400==0 || (y%4==0 &amp;&amp; y%100!=0)) days[2]=29;
+    return d.day&gt;=1 &amp;&amp; d.day&lt;=days[d.month];
+}
+int echoFile(void){
+    FILE *f=fopen(&quot;lab4-text.txt&quot;,&quot;wx&quot;);
+    if(!f) return 0;
+    int ch;
+    while((ch=getchar())!=EOF &amp;&amp; ch!=&#x27;#&#x27;){
+        if(fputc(ch,f)==EOF){ fclose(f); return 0; }
+    }
+    if(fclose(f)!=0 || ch==EOF) return 0;
+    f=fopen(&quot;lab4-text.txt&quot;,&quot;r&quot;);
+    if(!f) return 0;
+    while((ch=fgetc(f))!=EOF) putchar(ch);
+    int ok=!ferror(f);
+    return fclose(f)==0 &amp;&amp; ok;
+}
+typedef struct {
+    char ID[20],name[30];
+    int age;
+    double score;
+} Student;
+void show(const Student a[],int n){
+    for(int i=0;i&lt;n;i++)
+        printf(&quot;%s %s %d %.2f\n&quot;,a[i].ID,a[i].name,a[i].age,a[i].score);
+}
+int CreateFile(const Student a[],int n){
+    FILE *f=fopen(&quot;lab4-info.dat&quot;,&quot;wbx&quot;);
+    if(!f) return 0;
+    size_t k=fwrite(a,sizeof a[0],n,f);
+    return fclose(f)==0 &amp;&amp; k==(size_t)n;
+}
+int ReadOut(Student a[],int n){
+    FILE *f=fopen(&quot;lab4-info.dat&quot;,&quot;rb&quot;);
+    if(!f) return 0;
+    size_t k=fread(a,sizeof a[0],n,f);
+    if(fclose(f)!=0 || k!=(size_t)n) return 0;
+    show(a,n);
+    return 1;
+}
+void Sort(Student a[],int n){
+    for(int end=n-1;end&gt;0;end--)
+        for(int j=0;j&lt;end;j++)
+            if(a[j].score&lt;a[j+1].score){
+                Student t=a[j]; a[j]=a[j+1]; a[j+1]=t;
+            }
+}
+int main(void){
+    Date d;
+    char line[128],extra;
+    int n;
+    Student a[40]={0};
+    do {
+        if(!fgets(line,sizeof line,stdin)) return 1;
+    } while(sscanf(line,&quot;%d%d%d %c&quot;,&amp;d.year,&amp;d.month,&amp;d.day,&amp;extra)!=3
+            || !valid(d));
+    printf(&quot;%04d-%02d-%02d\n&quot;,d.year,d.month,d.day);
+    if(!echoFile()) return 1;
+    puts(&quot;&quot;);
+    if(scanf(&quot;%d&quot;,&amp;n)!=1 || n&lt;0 || n&gt;40) return 1;
+    for(int i=0;i&lt;n;i++)
+        if(scanf(&quot;%19s%29s%d%lf&quot;,a[i].ID,a[i].name,
+                 &amp;a[i].age,&amp;a[i].score)!=4) return 1;
+    if(!CreateFile(a,n) || !ReadOut(a,n)) return 1;
+    Sort(a,n); puts(&quot;sorted:&quot;); show(a,n);
+    return 0;
+}
+</pre></details><a href="code/lab4.c" download>下载本题 C 源码 ↓</a></article><article id="drill"><small>DRILL　 /　C PROGRAMMING</small><h2>按提纲手写两道编程题</h2><h3>拆位筛选 · 10 分</h3><p>输入 0 至 27 的整数 x，打印各位数字之和等于 x 的所有三位数，并返回个数。</p><details><summary>看解法和自评分</summary><pre>int digits(int x){
+    int count=0;
+    for(int n=100;n&lt;=999;n++)
+        if(n/100+n/10%10+n%10==x){
+            printf(&quot;%d &quot;,n);
+            ++count;
+        }
+    return count;
+}</pre><p>百位直接除 100，十位先除 10 再取余，个位对 10 取余。x=5 时有 15 个，x=27 仅 999，x=0 无解。遍历范围 2 分，拆位和判断 4 分，输出与计数 4 分。</p></details><h3>学生统计 · 15 分</h3><p>沿用实验四的 Student 类型，输入已存入数组。用两个函数求平均分，再按原顺序打印严格高于均分的学号并返回人数。空班级返回 0。</p><details><summary>看解法和自评分</summary><pre>double avg(const Student a[],int n){
+    double sum=0;
+    for(int i=0;i&lt;n;i++) sum+=a[i].score;
+    return n ? sum/n : 0;
+}
+int above(const Student a[],int n){
+    double m=avg(a,n);
+    int k=0;
+    for(int i=0;i&lt;n;i++) if(a[i].score&gt;m){
+        puts(a[i].ID);
+        ++k;
+    }
+    return k;
+}</pre><p>先统计再筛选，不能在平均值还在变化时做判断。成绩 76、92、92 的平均分约 86.67，后两人入选。全同分无人入选。平均分与空数组 5 分，成员访问与比较 4 分，输出计数 3 分，函数协作 3 分。</p></details><h3>算法速查 · 第 5 章习题与算法总结</h3><details><summary>小于 100 且同时被 3 和 7 整除，先求和再开方</summary><p>21、42、63、84 相加为 210，最后只调用一次 sqrt，约为 14.491377。不要把每项分别开方。</p></details><details><summary>16 的因子和到底是 14 还是 15？</summary><p>第 5 章题 2 排除 1 和自身，故 2+4+8=14。判断完数则包含 1，真因子和为 15。完数 6 满足 1+2+3=6。</p></details><details><summary>斐波那契数中严格大于 8 的最小值</summary><p>令 a=0、b=1。当 b&lt;=8，依次计算 t=a+b、a=b、b=t。必须越过相等值，最后为 13。</p></details><details><summary>能被 5 或 9 整除的正整数的倒数和</summary><p>遍历 1 到 n，条件为 i%5==0 || i%9==0，使用 1.0/i。45 同时满足两项也只加一次。</p></details><details><summary>如何判断 153 是水仙花数？</summary><p>取出 1、5、3，将各位立方相加，1+125+27=153。C 的 ^ 表示按位异或，用 d*d*d。</p></details><details><summary>如何求 48 和 18 的最大公约数？</summary><p>辗转相除。保存余数 r=a%b 后，依次令 a=b、b=r。数对变为 (18,12)、(12,6)、(6,0)，答案为 6。</p></details></article><article id="q4"><small>Q4　 /　C PROGRAMMING</small><h2>第 4 章　流程控制读程题</h2><p>配合《4-8读程题》对应题号使用。网页仅列答案与推演，题干见本地版。按 ASCII 环境推演。输出保留主要内容，行尾空白与图形对齐以原格式串为准。</p><section id="r4-1"><h3>4 · 01</h3><details><summary>查看输出与推演</summary><pre>F,101</pre><p>大写 A 向后移 5 得 F，小写 a 加 4 得 e。第二个占位符是 %d，打印 101。</p></details><label><input type="checkbox" id="pass4-1"> 已独立做对</label></section><section id="r4-2"><h3>4 · 02</h3><details><summary>查看输出与推演</summary><pre>-2</pre><p>12&gt;5 为真，内层 5&lt;0 为假。else 属于内层，c 从 −3 自增一次。</p></details><label><input type="checkbox" id="pass4-2"> 已独立做对</label></section><section id="r4-3"><h3>4 · 03</h3><details><summary>查看输出与推演</summary><pre>right</pre><p>两个比较分别是 5&gt;4 和 4&gt;3，都为真。</p></details><label><input type="checkbox" id="pass4-3"> 已独立做对</label></section><section id="r4-4"><h3>4 · 04</h3><details><summary>查看输出与推演</summary><pre>5,0,3</pre><p>x==y 不成立，花括号内三条赋值全部跳过。</p></details><label><input type="checkbox" id="pass4-4"> 已独立做对</label></section><section id="r4-5"><h3>4 · 05</h3><details><summary>查看输出与推演</summary><pre>0,3,3</pre><p>条件把 y 的 0 赋给 x，跳过 z=x。随后 x=y、y=z 都执行。</p></details><label><input type="checkbox" id="pass4-5"> 已独立做对</label></section><section id="r4-6"><h3>4 · 06</h3><details><summary>查看输出与推演</summary><pre>1,0</pre><p>++x 得 0，左条件为假，右边 y-- 被短路。else 按 y、x 顺序打印。</p></details><label><input type="checkbox" id="pass4-6"> 已独立做对</label></section><section id="r4-7"><h3>4 · 07</h3><details><summary>查看输出与推演</summary><pre>a=2,b=1</pre><p>内层 case 0 使 a 加一。break 只跳出内层，外层贯穿进 case 2，两个变量再各加一。</p></details><label><input type="checkbox" id="pass4-7"> 已独立做对</label></section><section id="r4-8"><h3>4 · 08</h3><details><summary>查看输出与推演</summary><pre>1</pre><p>a%3 是 0，m 加一就 break。内层 switch 根本不执行。</p></details><label><input type="checkbox" id="pass4-8"> 已独立做对</label></section><section id="r4-9"><h3>4 · 09</h3><details><summary>查看输出与推演</summary><pre>1,3,1</pre><p>i=5 时整除得 0，贯穿 case 6，n 加两次。i=6 时商为 1，走 default。</p></details><label><input type="checkbox" id="pass4-9"> 已独立做对</label></section><section id="r4-10"><h3>4 · 10</h3><details><summary>查看输出与推演</summary><pre>sum=33</pre><p>外层每轮重置 m。四个阶乘依次为 1、2、6、24，再相加。</p></details><label><input type="checkbox" id="pass4-10"> 已独立做对</label></section><section id="r4-11"><h3>4 · 11</h3><details><summary>查看输出与推演</summary><pre>A2C4E6</pre><p>按半角括号理解 putchar。偶数偏移加在 A 上，奇数偏移加在字符 1 上。</p></details><label><input type="checkbox" id="pass4-11"> 已独立做对</label></section><section id="r4-12"><h3>4 · 12</h3><details><summary>查看输出与推演</summary><pre>1abCeD12dF</pre><p>!= 优先于按位与，故 a&amp;2!=0 按 a&amp;(2!=0) 计算。零起点奇数位且大于小写 a 才转大写。末尾另有换行和空格。</p></details><label><input type="checkbox" id="pass4-12"> 已独立做对</label></section><section id="r4-13"><h3>4 · 13</h3><details><summary>查看输出与推演</summary><pre>*
+**
+***
+****</pre><p>每行先输出一颗星，再打印 4−i 颗，共 1 至 4 颗。</p></details><label><input type="checkbox" id="pass4-13"> 已独立做对</label></section><section id="r4-14"><h3>4 · 14</h3><details><summary>查看输出与推演</summary><pre>1
+121
+12321
+1234321
+123454321</pre><p>这里列数字顺序。第 i 行先有 20−3i 个空格，每个数字用 %3d，先升到 i，再从 i−1 降到 1。</p></details><label><input type="checkbox" id="pass4-14"> 已独立做对</label></section><section id="r4-15"><h3>4 · 15</h3><details><summary>查看输出与推演</summary><pre>8</pre><p>b 从 1 每次加 3，始终余 1。第 7 次更新到 22，下一轮入口 a=8 时退出。</p></details><label><input type="checkbox" id="pass4-15"> 已独立做对</label></section><section id="r4-16"><h3>4 · 16</h3><details><summary>查看输出与推演</summary><pre>*#*#*#$</pre><p>仅 i=1、3、5 能执行两个输出，偶数轮直接跳过。最后额外打印 $。</p></details><label><input type="checkbox" id="pass4-16"> 已独立做对</label></section><section id="r4-17"><h3>4 · 17</h3><details><summary>查看输出与推演</summary><pre>8, 5, 4, 2,</pre><p>每轮体内和更新处各减一，入口为 8、6、4、2。只有 6 先减后打印，最后也有逗号和空格。</p></details><label><input type="checkbox" id="pass4-17"> 已独立做对</label></section><section id="r4-18"><h3>4 · 18</h3><details><summary>查看输出与推演</summary><pre>s=1</pre><p>do 先执行，1&amp;2 为 0，累加 1 后 k 变为 2。条件 k&gt;10 为假。</p></details><label><input type="checkbox" id="pass4-18"> 已独立做对</label></section></article><article id="q5"><small>Q5　 /　C PROGRAMMING</small><h2>第 5 章　函数读程题</h2><p>配合《4-8读程题》对应题号使用。网页仅列答案与推演，题干见本地版。按 ASCII 环境推演。输出保留主要内容，行尾空白与图形对齐以原格式串为准。</p><section id="r5-1"><h3>5 · 01</h3><details><summary>查看输出与推演</summary><pre>3</pre><p>代入 (4−3)×3。</p></details><label><input type="checkbox" id="pass5-1"> 已独立做对</label></section><section id="r5-2"><h3>5 · 02</h3><details><summary>查看输出与推演</summary><pre>9</pre><p>两个内层结果分别为 3、6。外层计算 (6−3)×3。</p></details><label><input type="checkbox" id="pass5-2"> 已独立做对</label></section><section id="r5-3"><h3>5 · 03</h3><details><summary>查看输出与推演</summary><pre>2,5,1
+2,3,-2</pre><p>外层 c=−2、b=3。内层 c=12/10=1，a 减为 2，再加 0。退出后外层 b、c 重新可见。</p></details><label><input type="checkbox" id="pass5-3"> 已独立做对</label></section><section id="r5-4"><h3>5 · 04</h3><details><summary>查看输出与推演</summary><pre>1.500000</pre><p>t 由 1 累加至 3、6，故 s 为 1+1/3+1/6。%f 默认六位小数。</p></details><label><input type="checkbox" id="pass5-4"> 已独立做对</label></section><section id="r5-5"><h3>5 · 05</h3><details><summary>查看输出与推演</summary><pre>3415</pre><p>依次取 13 的个位、45 的十位、13 的十位、45 的个位，按千百十个组合。</p></details><label><input type="checkbox" id="pass5-5"> 已独立做对</label></section><section id="r5-6"><h3>5 · 06</h3><details><summary>查看输出与推演</summary><pre>c1=3,c2=2,c3=2</pre><p>三个全局计数器从零开始。逐次取余并除以 10，1231142350 中 1、2、3 分别出现 3、2、2 次。</p></details><label><input type="checkbox" id="pass5-6"> 已独立做对</label></section><section id="r5-7"><h3>5 · 07</h3><details><summary>查看输出与推演</summary><pre>9</pre><p>6%33=6，33%6=3，两个余数相加。</p></details><label><input type="checkbox" id="pass5-7"> 已独立做对</label></section><section id="r5-8"><h3>5 · 08</h3><details><summary>查看输出与推演</summary><pre>14</pre><p>递归到 n=2 返回 2，逐层加 3、4、5。</p></details><label><input type="checkbox" id="pass5-8"> 已独立做对</label></section><section id="r5-9"><h3>5 · 09</h3><details><summary>查看输出与推演</summary><pre>2</pre><p>参数依次变为 (3,1)、(2,0)，第二项为 0 时返回第一项。</p></details><label><input type="checkbox" id="pass5-9"> 已独立做对</label></section><section id="r5-10"><h3>5 · 10</h3><details><summary>查看输出与推演</summary><pre>7</pre><p>相减法求公约数，(21,35)→(21,14)→(7,14)→(7,7)。</p></details><label><input type="checkbox" id="pass5-10"> 已独立做对</label></section><section id="r5-11"><h3>5 · 11</h3><details><summary>查看输出与推演</summary><pre>2</pre><p>从底向上，f(1)=3，f(3)=0，f(5)=5，f(7)=2。</p></details><label><input type="checkbox" id="pass5-11"> 已独立做对</label></section><section id="r5-12"><h3>5 · 12</h3><details><summary>查看输出与推演</summary><pre>25 8 4 512</pre><p>两个同名静态变量相互独立。第一处先平方再把值设为 2，第二处每次保留立方后的值。</p></details><label><input type="checkbox" id="pass5-12"> 已独立做对</label></section><section id="r5-13"><h3>5 · 13</h3><details><summary>查看输出与推演</summary><pre>8,17,</pre><p>函数内 m 初值为 0，i 初值为 2。两轮 (i,m) 为 (3,8)、(12,17)。主函数的 m 一直为 1。</p></details><label><input type="checkbox" id="pass5-13"> 已独立做对</label></section><section id="r5-14"><h3>5 · 14</h3><details><summary>查看输出与推演</summary><pre>64</pre><p>静态 x 连续翻倍，三次返回 2、4、8，主函数把它们相乘。</p></details><label><input type="checkbox" id="pass5-14"> 已独立做对</label></section><section id="r5-15"><h3>5 · 15</h3><details><summary>查看输出与推演</summary><pre>15</pre><p>静态 t 逐次累加 1 至 5，最后一次赋给 s 的值为 15。</p></details><label><input type="checkbox" id="pass5-15"> 已独立做对</label></section><section id="r5-16"><h3>5 · 16</h3><details><summary>查看输出与推演</summary><pre>5
+10
+6
+12</pre><p>函数先输出静态 z，再由主函数输出返回值。两次 x 形参为 3、4，局部 y 每次都增到 2。</p></details><label><input type="checkbox" id="pass5-16"> 已独立做对</label></section></article><article id="q6"><small>Q6　 /　C PROGRAMMING</small><h2>第 6 章　数组读程题</h2><p>配合《4-8读程题》对应题号使用。网页仅列答案与推演，题干见本地版。按 ASCII 环境推演。输出保留主要内容，行尾空白与图形对齐以原格式串为准。</p><section id="r6-1"><h3>6 · 01</h3><details><summary>查看输出与推演</summary><pre>14</pre><p>从 0 出发递推，n[1]=1、n[2]=4。两个输出间无分隔。</p></details><label><input type="checkbox" id="pass6-1"> 已独立做对</label></section><section id="r6-2"><h3>6 · 02</h3><details><summary>查看输出与推演</summary><pre>3</pre><p>第一轮 j=0 改写 n[0] 后，j=1 读到新值，数组变为 [1,2]。第二轮变成 [3,3]。</p></details><label><input type="checkbox" id="pass6-2"> 已独立做对</label></section><section id="r6-3"><h3>6 · 03</h3><details><summary>查看输出与推演</summary><pre>543216789</pre><p>仅前五项反转，输出只到下标 8，因此没有最后的 10。</p></details><label><input type="checkbox" id="pass6-3"> 已独立做对</label></section><section id="r6-4"><h3>6 · 04</h3><details><summary>查看输出与推演</summary><pre>1,2,3,4,9,8,7,6,5,0,</pre><p>c+4 起的五项降序，首四项与末尾 0 不动。</p></details><label><input type="checkbox" id="pass6-4"> 已独立做对</label></section><section id="r6-5"><h3>6 · 05</h3><details><summary>查看输出与推演</summary><pre>1,3,5,9,7,</pre><p>写下标仅在遇到奇数时递增，保留相对顺序，返回长度 5。</p></details><label><input type="checkbox" id="pass6-5"> 已独立做对</label></section><section id="r6-6"><h3>6 · 06</h3><details><summary>查看输出与推演</summary><pre>120</pre><p>条件是 i&lt;=3，连乘下标 0 至 3 的四项。原格式串另含空格。</p></details><label><input type="checkbox" id="pass6-6"> 已独立做对</label></section><section id="r6-7"><h3>6 · 07</h3><details><summary>查看输出与推演</summary><pre>-8,4,1,2,</pre><p>八个连续的 4 编为负次数和原值，后两个单独出现的数直接保留。</p></details><label><input type="checkbox" id="pass6-7"> 已独立做对</label></section><section id="r6-8"><h3>6 · 08</h3><details><summary>查看输出与推演</summary><pre>9</pre><p>形参起点是 a[3]，再偏移 5 得 a[8]。</p></details><label><input type="checkbox" id="pass6-8"> 已独立做对</label></section><section id="r6-9"><h3>6 · 09</h3><details><summary>查看输出与推演</summary><pre>0,2,4,6,</pre><p>函数直接改写原数组，第 j 项写为 2j。</p></details><label><input type="checkbox" id="pass6-9"> 已独立做对</label></section><section id="r6-10"><h3>6 · 10</h3><details><summary>查看输出与推演</summary><pre>-3,-1,1,3,</pre><p>逐行用主对角减副对角，即 1−4、6−7、11−10、16−13。</p></details><label><input type="checkbox" id="pass6-10"> 已独立做对</label></section><section id="r6-11"><h3>6 · 11</h3><details><summary>查看输出与推演</summary><pre>1,4,5,7,</pre><p>固定列再排序。对角线上依次取各列升序后的第 1、2、3、4 个数。</p></details><label><input type="checkbox" id="pass6-11"> 已独立做对</label></section></article><article id="q7"><small>Q7　 /　C PROGRAMMING</small><h2>第 7 章　指针读程题</h2><p>配合《4-8读程题》对应题号使用。网页仅列答案与推演，题干见本地版。按 ASCII 环境推演。输出保留主要内容，行尾空白与图形对齐以原格式串为准。</p><section id="r7-1"><h3>7 · 01</h3><details><summary>查看输出与推演</summary><pre>1,2,2,1</pre><p>仅交换两个指针的指向，原来的两个整数没被写入。</p></details><label><input type="checkbox" id="pass7-1"> 已独立做对</label></section><section id="r7-2"><h3>7 · 02</h3><details><summary>查看输出与推演</summary><pre>i=68,j=b</pre><p>先将 B 的编码 66 加到整数 2，再对字符加 32。</p></details><label><input type="checkbox" id="pass7-2"> 已独立做对</label></section><section id="r7-3"><h3>7 · 03</h3><details><summary>查看输出与推演</summary><pre>sum=19</pre><p>p 指向 a，三轮依次读到 1、3、5，累加器从 10 起步。</p></details><label><input type="checkbox" id="pass7-3"> 已独立做对</label></section><section id="r7-4"><h3>7 · 04</h3><details><summary>查看输出与推演</summary><pre>6, 10</pre><p>ptr 始终指向首项，偏移 2 的元素从 8 改成 10。</p></details><label><input type="checkbox" id="pass7-4"> 已独立做对</label></section><section id="r7-5"><h3>7 · 05</h3><details><summary>查看输出与推演</summary><pre>9  9  11</pre><p>实际以制表符分隔。先从下标 5 退到 4 再读，随后两次先读后移。</p></details><label><input type="checkbox" id="pass7-5"> 已独立做对</label></section><section id="r7-6"><h3>7 · 06</h3><details><summary>查看输出与推演</summary><pre>3,5,3,5</pre><p>两次交换的都是形参指针副本，没有写回指向的整数。</p></details><label><input type="checkbox" id="pass7-6"> 已独立做对</label></section><section id="r7-7"><h3>7 · 07</h3><details><summary>查看输出与推演</summary><pre>1,3</pre><p>移动 p 只影响局部指针，修改 *q 才会改变 n。</p></details><label><input type="checkbox" id="pass7-7"> 已独立做对</label></section><section id="r7-8"><h3>7 · 08</h3><details><summary>查看输出与推演</summary><pre>3</pre><p>s[0] 用作哨兵。由下标 5 逆向找 4，依次看到 6、5、4。</p></details><label><input type="checkbox" id="pass7-8"> 已独立做对</label></section><section id="r7-9"><h3>7 · 09</h3><details><summary>查看输出与推演</summary><pre>无唯一输出</pre><p>fun(a)+b 两侧的求值先后未指定。先调用再读可得 6、14，先读再调用可得 5、11，两轮顺序也可不同。请拆成语句后再推演。</p></details><label><input type="checkbox" id="pass7-9"> 已独立做对</label></section><section id="r7-10"><h3>7 · 10</h3><details><summary>查看输出与推演</summary><pre>5745</pre><p>第一次调用更新下标 0、1，静态 j 留在 2。第二次 do 先执行，把 a[2] 变为 7，最后从下标 1 打印。</p></details><label><input type="checkbox" id="pass7-10"> 已独立做对</label></section><section id="r7-11"><h3>7 · 11</h3><details><summary>查看输出与推演</summary><pre>14</pre><p>从末尾累加四项，5+4+3+2，未包含首项。</p></details><label><input type="checkbox" id="pass7-11"> 已独立做对</label></section><section id="r7-12"><h3>7 · 12</h3><details><summary>查看输出与推演</summary><pre>1,3,5,7,9,</pre><p>p 找空位，q 找非零段并向前搬运。输出只到 p 之前。</p></details><label><input type="checkbox" id="pass7-12"> 已独立做对</label></section><section id="r7-13"><h3>7 · 13</h3><details><summary>查看输出与推演</summary><pre>4,3</pre><p>交换三对元素后数组逆序。退出时 p 已退至下标 2，q 前进到下标 3。</p></details><label><input type="checkbox" id="pass7-13"> 已独立做对</label></section><section id="r7-14"><h3>7 · 14</h3><details><summary>查看输出与推演</summary><pre>37</pre><p>p 指向最小值 14，q 指向最大值 51，输出差。</p></details><label><input type="checkbox" id="pass7-14"> 已独立做对</label></section></article><article id="q8"><small>Q8　 /　C PROGRAMMING</small><h2>第 8 章　字符串读程题</h2><p>配合《4-8读程题》对应题号使用。网页仅列答案与推演，题干见本地版。按 ASCII 环境推演。输出保留主要内容，行尾空白与图形对齐以原格式串为准。</p><section id="r8-1"><h3>8 · 01</h3><details><summary>查看输出与推演</summary><pre>a\\</pre><p>四个连续反斜杠表示两个实际反斜杠。随后遇到空字符，循环停止。</p></details><label><input type="checkbox" id="pass8-1"> 已独立做对</label></section><section id="r8-2"><h3>8 · 02</h3><details><summary>查看输出与推演</summary><pre>ch=f,s=fg</pre><p>同一个 p+5，解引用配 %c 得单字符，直接配 %s 则读到结束符。</p></details><label><input type="checkbox" id="pass8-2"> 已独立做对</label></section><section id="r8-3"><h3>8 · 03</h3><details><summary>查看输出与推演</summary><pre>789</pre><p>a、b、c 的 ASCII 码分别为 97、98、99，逐项取个位。</p></details><label><input type="checkbox" id="pass8-3"> 已独立做对</label></section><section id="r8-4"><h3>8 · 04</h3><details><summary>查看输出与推演</summary><pre>love C?</pre><p>先执行 putchar 再比较返回值，所以问号也会显示。</p></details><label><input type="checkbox" id="pass8-4"> 已独立做对</label></section><section id="r8-5"><h3>8 · 05</h3><details><summary>查看输出与推演</summary><pre>xycdBCD</pre><p>从 p1+2 的 cd 后追加 BCD，再把整个 cdBCD 拷到 str+2，保留 xy。</p></details><label><input type="checkbox" id="pass8-5"> 已独立做对</label></section><section id="r8-6"><h3>8 · 06</h3><details><summary>查看输出与推演</summary><pre>原题条件损坏；按空字符判断时为 LBLMNP</pre><p>若修为 Arr1[i++]!=&#x27;\0&#x27;，初次写下标为 1，保留 Arr2[0] 的 L。依次复制 BLMNP 和结束符。</p></details><label><input type="checkbox" id="pass8-6"> 已独立做对</label></section><section id="r8-7"><h3>8 · 07</h3><details><summary>查看输出与推演</summary><pre>ABC6789</pre><p>按题意整行读入覆盖旧内容，再拼接四位数字。gets 已从 C11 移除，实际练习改用 fgets 并去掉换行。</p></details><label><input type="checkbox" id="pass8-7"> 已独立做对</label></section><section id="r8-8"><h3>8 · 08</h3><details><summary>查看输出与推演</summary><pre>10,9</pre><p>数组容量 10，五个数字加四个逗号共 9 个有效字符。</p></details><label><input type="checkbox" id="pass8-8"> 已独立做对</label></section><section id="r8-9"><h3>8 · 09</h3><details><summary>查看输出与推演</summary><pre>emoclew</pre><p>从下标 6 递减到 0，逆序打印 welcome。假设内存分配成功。</p></details><label><input type="checkbox" id="pass8-9"> 已独立做对</label></section><section id="r8-10"><h3>8 · 10</h3><details><summary>查看输出与推演</summary><pre>OTTF</pre><p>四个非空指针各取首字符，未显式初始化的第五个指针为空。</p></details><label><input type="checkbox" id="pass8-10"> 已独立做对</label></section><section id="r8-11"><h3>8 · 11</h3><details><summary>查看输出与推演</summary><pre>cat</pre><p>三个指针都指向同一缓冲区。把空格也算入下标，3、6、10 对应 c、a、t。</p></details><label><input type="checkbox" id="pass8-11"> 已独立做对</label></section><section id="r8-12"><h3>8 · 12</h3><details><summary>查看输出与推演</summary><pre>abc3！</pre><p>只将 ASCII 大写字母转小写，数字与全角标点保留。假设输入输出编码一致。</p></details><label><input type="checkbox" id="pass8-12"> 已独立做对</label></section><section id="r8-13"><h3>8 · 13</h3><details><summary>查看输出与推演</summary><pre>welcome</pre><p>按字典序依次为 beijing、china、tiananmen、welcome、you。下标 3 是第 4 个。</p></details><label><input type="checkbox" id="pass8-13"> 已独立做对</label></section><section id="r8-14"><h3>8 · 14</h3><details><summary>查看输出与推演</summary><pre>654321</pre><p>首尾成对交换，循环在左右指针相遇或交错后终止。</p></details><label><input type="checkbox" id="pass8-14"> 已独立做对</label></section><section id="r8-15"><h3>8 · 15</h3><details><summary>查看输出与推演</summary><pre>CQuPascal</pre><p>按题意整行读取。BASIC 不替换，QuickC 从下标 1 覆盖得 CQuickC，Ada 不替换，Pascal 从下标 3 写入。原格式串另有空格。</p></details><label><input type="checkbox" id="pass8-15"> 已独立做对</label></section><section id="r8-16"><h3>8 · 16</h3><details><summary>查看输出与推演</summary><pre>xy，aaaacc</pre><p>按长度升序交换指针，首尾长度为 2 和 6。原题首行少 #，输出用了中文逗号。</p></details><label><input type="checkbox" id="pass8-16"> 已独立做对</label></section></article></main><a href="#nav" id="back">目录 ↑</a><script>
+const checks=[...document.querySelectorAll("input")], ds=[...document.querySelectorAll("details")];
+function count(){document.querySelector("#progress").textContent="读程进度　"+checks.filter(x=>x.checked).length+" / 75"}
+for(const x of checks){try{x.checked=localStorage.getItem("lab26"+x.id)==="1"}catch{}x.onchange=()=>{count();try{localStorage.setItem("lab26"+x.id,x.checked?"1":"0")}catch{}}}count();
+let st=[];onbeforeprint=()=>{st=ds.map(d=>d.open);ds.forEach(d=>d.open=true)};onafterprint=()=>ds.forEach((d,i)=>d.open=st[i]);
+</script></html>
