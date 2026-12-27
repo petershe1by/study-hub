@@ -29,16 +29,16 @@ The eleven slide sets span 371 pages. Page references follow the original PDF or
 
 ### 期末复习重点 · Practice priorities
 
-老师确认的范围是第 6–11 章。以下顺序是根据课件例题和绘图要求给出的复习建议，不代表官方划重点或分值分配。
+老师确认的范围是第 6–11 章。下列编号用于定位练习，考前一天请按小节标签安排时间，不代表官方划重点或分值分配。
 
-1. [尾电流源差分对](#practice-7-13)　第 7 章 · 40–43 页　**优先练习**
-2. [跨接电阻差分对](#practice-7-15)　第 7 章 · 45–47 页　**优先练习**
-3. [三级运放例 15.4](#practice-8-5)　第 8 章 · 25–29 页　**优先练习**
-4. [米勒效应与上截止频率](#practice-11-5)　第 11 章 · 13–20 页　**优先练习**
-5. [低频电容设计](#practice-11-3)　第 11 章 · 11–12 页　**优先练习**
-6. [三种 MOS 电流镜](#practice-9-4)　第 9 章 · 23 页　**巩固练习**
-7. [有源负载与带载增益](#practice-10-2)　第 10 章 · 10–14 页　**巩固练习**
-8. [多级放大器的级间加载](#practice-6-2)　第 6 章 · 6.2–6.3 节　**巩固练习**
+1. [尾电流源差分对](#practice-7-13)　第 7 章 · 40–43 页　**专项练习**
+2. [跨接电阻差分对](#practice-7-15)　第 7 章 · 45–47 页　**专项练习**
+3. [三级运放例 15.4](#practice-8-5)　第 8 章 · 25–29 页　**专项练习**
+4. [米勒效应与上截止频率](#practice-11-5)　第 11 章 · 13–20 页　**专项练习**
+5. [低频电容设计](#practice-11-3)　第 11 章 · 11–12 页　**专项练习**
+6. [三种 MOS 电流镜](#practice-9-4)　第 9 章 · 23 页　**专项练习**
+7. [有源负载与带载增益](#practice-10-2)　第 10 章 · 10–14 页　**专项练习**
+8. [多级放大器的级间加载](#practice-6-2)　第 6 章 · 6.2–6.3 节　**专项练习**
 
 ### 按章练画和计算 · Drawing and calculation checklist
 
@@ -2321,7 +2321,7 @@ Find the common-gate input resistance, attenuation and total voltage gain.
 ---
 
 <a id="hw3"></a>
-### 作业重点 3　共射放大器的三只电容 · Homework 3 — CE capacitor sizing
+### 作业重点 3　共射放大器的三只电容【必看】 · Homework 3 — CE capacitor sizing
 
 **English**　For the common-emitter amplifier shown in Fig. A, determine the minimum values of the coupling capacitors $C_1$ and $C_2$ with a high-pass cutoff at 1 kHz. To simplify the calculations, the following small-signal resistances have already been obtained: $R_{in}=77.9\,\mathrm{k\Omega}$, $R_{out}=21.9\,\mathrm{k\Omega}$ and $g_m=9.80\,\mathrm{mS}$. Use the reduced AC circuits shown in Figures B and C to compute $C_1$ and $C_3$.
 
@@ -2405,7 +2405,7 @@ $$
 
 原课件 / Source PDF · 6_Multistage_II.pdf · 33 页 / pages
 
-### 6.1 级联的作用与三级电路 · Why stages are cascaded and the three-stage circuit
+### 6.1 级联的作用与三级电路【速看】 · Why stages are cascaded and the three-stage circuit
 
 *课件 PDF 页 / Source PDF pp. 1–16*
 
@@ -2445,9 +2445,9 @@ Compare the two drawings. Opening C3 and C5 in DC leaves each stage's bias indep
 
 <a id="practice-6-2"></a>
 
-### 6.2 电压增益与级间加载 · Voltage gain and interstage loading
+### 6.2 电压增益与级间加载【必看】 · Voltage gain and interstage loading
 
-> **巩固练习 08**　完整原题、参数及分问见下方。先从原电路独立作答。
+> **专项练习 08**　完整原题、参数及分问见下方。先从原电路独立作答。
 > Use the schematic and given values below.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 17–26*
@@ -2516,7 +2516,7 @@ Removing the third stage and connecting the 250 Ω load directly to the second c
 
 **电流和功率 / Current and power**　按课件取 Av≈998。源电流 ii＝vi/(10 kΩ＋1 MΩ)，负载电流 io＝998vi/250 Ω。两式相除得 Ai≈4.03×10⁶，取 20 log₁₀ 得 132.1 dB。Ap＝Av Ai≈4.02×10⁹，取 10 log₁₀ 得 96.0 dB。输入 0.10 mV 时负载电流约 0.399 mA。 / The current gain uses the source and load resistances. Multiply it by the voltage gain to obtain the power ratio.
 
-### 6.3 电流增益与功率增益 · Current and power gain
+### 6.3 电流增益与功率增益【必看】 · Current and power gain
 
 *课件 PDF 页 / Source PDF pp. 27*
 
@@ -2556,7 +2556,7 @@ Continuing at 0.10 mV, the source provides about 99.0 pA of AC current and the l
 
 
 
-### 6.4 下截止频率与短路时间常数 · Lower cutoff and short-circuit time constants
+### 6.4 下截止频率与短路时间常数【必看】 · Lower cutoff and short-circuit time constants
 
 *课件 PDF 页 / Source PDF pp. 28–32*
 
@@ -2654,7 +2654,7 @@ Trace all six test paths, indicating series and reflected resistances.
 
 
 
-### 6.5 LTspice 测量与数据对应 · LTspice measurements and circuit data
+### 6.5 LTspice 测量与数据对应【暂时跳过】 · LTspice measurements and circuit data
 
 *课件 PDF 页 / Source PDF pp. 33*
 
@@ -2723,7 +2723,7 @@ Check the MOS bias and scale the normalized AC result to a 1 mV input.
 ---
 
 <a id="hw3-sctc"></a>
-### 作业重点 3　用时间常数验算 · Homework 3 — Cutoff check
+### 作业重点 3　用时间常数验算【必看】 · Homework 3 — Cutoff check
 
 **题设 / Given**　图 A 中源阻 2 kΩ，输入、输出电阻分别为 77.9 和 21.9 kΩ，负载 100 kΩ，gm＝9.80 mS，RE＝3 kΩ，R₄＝10 kΩ。三只电容分别试用 20 nF、15 nF、0.68 μF。 / Use these three trial values with the circuit below.
 
@@ -2754,7 +2754,7 @@ If each capacitor contributes 1 kHz, is the overall lower corner also 1 kHz? Che
 
 原课件 / Source PDF · L7_DiffAmp_II.pdf · 47 页 / pages
 
-### 7.1 直流耦合与差分对原电路 · Direct Coupling and Differential Pair Topology
+### 7.1 直流耦合与差分对原电路【速看】 · Direct Coupling and Differential Pair Topology
 
 *课件 PDF 页 / Source PDF pp. 1–5*
 
@@ -2775,7 +2775,7 @@ Here $V_{EE}$ and $V_{SS}$ are positive magnitudes. The lower terminal of a ±15
 
 <a id="diff-pair-bias"></a>
 
-### 7.2 BJT 直流偏置与 Q 点 · BJT DC Bias and Operating Point
+### 7.2 BJT 直流偏置与 Q 点【必看】 · BJT DC Bias and Operating Point
 
 *课件 PDF 页 / Source PDF pp. 6–9*
 
@@ -2836,7 +2836,7 @@ With ±12 V and a 270 kΩ tail, begin with $I_T=11.30/270\,\mathrm{k\Omega}=41.8
 
 
 
-### 7.3 NMOS 直流偏置与物理解 · NMOS DC Bias and the Physical Root
+### 7.3 NMOS 直流偏置与物理解【速看】 · NMOS DC Bias and the Physical Root
 
 *课件 PDF 页 / Source PDF pp. 10–11*
 
@@ -2863,7 +2863,7 @@ Use the stated ±12 V rails, 15 kΩ tail resistor, 22 kΩ drain resistors, $K_n=
 
 <a id="diff-mode-halves"></a>
 
-### 7.4 差模与共模输入如何叠加 · Decomposing Differential and Common Inputs
+### 7.4 差模与共模输入如何叠加【必看】 · Decomposing Differential and Common Inputs
 
 *课件 PDF 页 / Source PDF pp. 12–15、18–19*
 
@@ -2910,7 +2910,7 @@ For 1.2 mV and 0.8 mV, the common input is 1.0 mV and the differential input is 
 
 Both drawings keep the left transistor. In A the incremental tail current vanishes, making the emitter a virtual AC ground while the DC emitter bias is still −0.70 V in the worked example. In B the original tail carries two equal increments. Represent their combined voltage drop using one branch current through $2R_{EE}$. A common-mode source drives the two half-circuit inputs in parallel.
 
-### 7.5 差模增益与两种端口电阻 · Differential Gain and Port Resistances
+### 7.5 差模增益与两种端口电阻【必看】 · Differential Gain and Port Resistances
 
 *课件 PDF 页 / Source PDF pp. 16–17*
 
@@ -2965,7 +2965,7 @@ Connect a 150 kΩ load between the outputs through DC blocking that is negligibl
 
 
 
-### 7.6 共模增益与共模输入电阻 · Common-Mode Gain and Input Resistance
+### 7.6 共模增益与共模输入电阻【必看】 · Common-Mode Gain and Input Resistance
 
 *课件 PDF 页 / Source PDF pp. 20–22*
 
@@ -2991,7 +2991,7 @@ $$
 
 The gain approximation requires a dominant tail term and large $\beta_0$. To measure $R_{ic}$, tie the inputs together and apply one voltage relative to ground, supplying a total current of $2i_b$. The ratio for one branch alone is twice as large. With ideal symmetry, both collectors respond equally and the common-to-differential gain $A_{dc}=v_{od}/v_{ic}$ is zero.
 
-### 7.7 CMRR 与共模练习 · Common-Mode Rejection and Worked Practice
+### 7.7 CMRR 与共模练习【必看】 · Common-Mode Rejection and Worked Practice
 
 *课件 PDF 页 / Source PDF pp. 23–24*
 
@@ -3040,7 +3040,7 @@ For the mixed input, the left collector includes −56.63 mV from differential d
 
 <a id="diff-pair-design"></a>
 
-### 7.8 由 46 dB 和 1 MΩ 反推元件值 · Designing from 46 dB and 1 MΩ
+### 7.8 由 46 dB 和 1 MΩ 反推元件值【暂时跳过】 · Designing from 46 dB and 1 MΩ
 
 *课件 PDF 页 / Source PDF p. 25*
 
@@ -3069,7 +3069,7 @@ These are nominal values for the slide model. Finite $r_o$ or an instrument load
 
 
 
-### 7.9 尾电流源与 MOS 半电路 · Tail Current Bias and MOS Half-Circuits
+### 7.9 尾电流源与 MOS 半电路【速看】 · Tail Current Bias and MOS Half-Circuits
 
 *课件 PDF 页 / Source PDF pp. 35–39 · 尾电流源与补充比较 / Tail current sources and comparison*
 
@@ -3111,7 +3111,7 @@ For the p. 10 NMOS pair, neglect gate leakage, body effect, and channel-length m
 
 ---
 
-### 7.10 从整图画出三张半电路 · Drawing three half-circuits
+### 7.10 从整图画出三张半电路【必看】 · Drawing three half-circuits
 
 *课件 PDF 页 / Source PDF pp. 26–29*
 
@@ -3135,7 +3135,7 @@ For the p. 10 NMOS pair, neglect gate leakage, body effect, and channel-length m
 
 **English**　Start with a symmetric drawing. Under opposite excitation the symmetry plane is an AC ground. Under equal excitation no current crosses it. Preserve each side's own components and the doubled share of the common tail resistor.
 
-### 7.11 带发射极电阻的差分对 · Emitter degeneration
+### 7.11 带发射极电阻的差分对【必看】 · Emitter degeneration
 
 *课件 PDF 页 / Source PDF pp. 30–32*
 
@@ -3168,7 +3168,7 @@ Draw the DC and signal half-circuits. Determine the bias, gains and rejection.
 
 
 
-### 7.12 共模直流输入能升到多高 · Positive common-mode limit
+### 7.12 共模直流输入能升到多高【速看】 · Positive common-mode limit
 
 *课件 PDF 页 / Source PDF pp. 33–34*
 
@@ -3203,9 +3203,9 @@ $$
 
 <a id="practice-7-13"></a>
 
-### 7.13 电流源偏置与端口电阻 · Current-source bias and ports
+### 7.13 电流源偏置与端口电阻【速看】 · Current-source bias and ports
 
-> **优先练习 01**　画直流、差模、共模三张半电路。先求 Q 点，再用同一输出端的两种增益求 CMRR。  
+> **专项练习 01**　画直流、差模、共模三张半电路。先求 Q 点，再用同一输出端的两种增益求 CMRR。  
 > Draw all three half-circuits and compare gains at the same output.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 35–43*
@@ -3252,7 +3252,7 @@ Draw the three half-circuits, find the bias, gains, port resistances and CMRR. R
 
 
 
-### 7.14 由输入电阻和抑制比反推尾源 · Reverse design
+### 7.14 由输入电阻和抑制比反推尾源【暂时跳过】 · Reverse design
 
 *课件 PDF 页 / Source PDF pp. 44*
 
@@ -3280,9 +3280,9 @@ Design the bias current and sink output resistance.
 
 <a id="practice-7-15"></a>
 
-### 7.15 横跨两侧的电阻怎样拆 · Bridged differential pair
+### 7.15 横跨两侧的电阻怎样拆【暂时跳过】 · Bridged differential pair
 
-> **优先练习 02**　遮住答案，分别画出 1 MΩ 和 5 kΩ 跨接电阻的差模、共模接法。解释为什么差模取一半，而共模可移除。  
+> **专项练习 02**　遮住答案，分别画出 1 MΩ 和 5 kΩ 跨接电阻的差模、共模接法。解释为什么差模取一半，而共模可移除。  
 > Halve each bridge in differential mode and remove it in common mode.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 45–47*
@@ -3326,7 +3326,7 @@ Draw both half-circuits and compute the operating point and gains.
 
 原课件 / Source PDF · 8_OpAmpEval_II (1).pdf · 33 页 / pages
 
-### 8.1 先沿信号走一遍 · Signal polarity
+### 8.1 先沿信号走一遍【速看】 · Signal polarity
 
 *课件 PDF 页 / Source PDF pp. 1–5*
 
@@ -3354,7 +3354,7 @@ Trace the signal polarity and repeat with the opposite collector.
 
 
 
-### 8.2 静态工作点与基极电流 · DC bias and base loading
+### 8.2 静态工作点与基极电流【必看】 · DC bias and base loading
 
 *课件 PDF 页 / Source PDF pp. 6–9*
 
@@ -3387,7 +3387,7 @@ Compute all bias points and check the PNP voltage assumption.
 
 
 
-### 8.3 差模、共模和级间负载 · Differential gain and loading
+### 8.3 差模、共模和级间负载【必看】 · Differential gain and loading
 
 *课件 PDF 页 / Source PDF pp. 10–16*
 
@@ -3437,7 +3437,7 @@ Find the gain limit, loaded gain, input and output resistances and CMRR.
 
 
 
-### 8.4 用电流源和跟随器改进 · Current sink and buffer
+### 8.4 用电流源和跟随器改进【暂时跳过】 · Current sink and buffer
 
 *课件 PDF 页 / Source PDF pp. 17–24*
 
@@ -3477,9 +3477,9 @@ Compare a current-source load, a direct 2 kΩ load and an emitter-follower buffe
 
 <a id="practice-8-5"></a>
 
-### 8.5 例 15.4 三个级怎样串起来 · Complete three-stage example
+### 8.5 例 15.4 三个级怎样串起来【必看】 · Complete three-stage example
 
-> **优先练习 03**　从输出往前算基极电流和级间负载，再从输入往后乘三级增益。检查两次反相后的符号。  
+> **专项练习 03**　从输出往前算基极电流和级间负载，再从输入往后乘三级增益。检查两次反相后的符号。  
 > Work backwards for loading, then multiply the loaded gains.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 25–29*
@@ -3513,7 +3513,7 @@ Find the required collector resistor, bias currents, loaded stage gains, overall
 
 
 
-### 8.6 换成 MOS 或混合器件 · CMOS, BiCMOS and BiFET
+### 8.6 换成 MOS 或混合器件【暂时跳过】 · CMOS, BiCMOS and BiFET
 
 *课件 PDF 页 / Source PDF pp. 30–33*
 
@@ -3543,7 +3543,7 @@ BiCMOS 图中依次辨认 PMOS 输入、带发射极电阻的 NPN 共射级和 P
 
 原课件 / Source PDF · 9_CurrentMirrors_II (1).pdf · 25 页 / pages
 
-### 9.1 两管怎样复制电流 · BJT reference and output
+### 9.1 两管怎样复制电流【必看】 · BJT reference and output
 
 *课件 PDF 页 / Source PDF pp. 1–11*
 
@@ -3583,7 +3583,7 @@ Size the reference resistor and evaluate the error for 22 kΩ.
 
 
 
-### 9.2 多路、上下镜和面积比 · Multiple outputs and scaling
+### 9.2 多路、上下镜和面积比【速看】 · Multiple outputs and scaling
 
 *课件 PDF 页 / Source PDF pp. 12–16*
 
@@ -3625,7 +3625,7 @@ Use the device multiplicities to find the reference current, the remaining outpu
 
 
 
-### 9.3 MOS 镜与沟道长度调制 · MOS mirrors and channel-length modulation
+### 9.3 MOS 镜与沟道长度调制【必看】 · MOS mirrors and channel-length modulation
 
 *课件 PDF 页 / Source PDF pp. 17–22*
 
@@ -3666,9 +3666,9 @@ Solve for gate bias and output current and verify saturation for the matched pai
 
 <a id="practice-9-4"></a>
 
-### 9.4 三幅变化图逐一代入 · Three worked configurations
+### 9.4 三幅变化图逐一代入【必看】 · Three worked configurations
 
-> **巩固练习 06**　每幅图先标漏、源电位并检查饱和条件。先按尺寸求镜比，再加入沟道长度调制。  
+> **专项练习 06**　每幅图先标漏、源电位并检查饱和条件。先按尺寸求镜比，再加入沟道长度调制。  
 > Check saturation and correct the geometry ratio for unequal drain voltages.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 23*
@@ -3701,7 +3701,7 @@ For each circuit find the output drain voltage, mirror ratios and currents with 
 
 
 
-### 9.5 Early 效应与两类镜的比较 · Early effect and comparison
+### 9.5 Early 效应与两类镜的比较【速看】 · Early effect and comparison
 
 *课件 PDF 页 / Source PDF pp. 24–25*
 
@@ -3734,7 +3734,7 @@ Compare the two mirror ratios including channel-length modulation, Early effect 
 ---
 
 <a id="hw4"></a>
-### 作业重点 4　三组 MOS 电流镜 · Homework 4 — Three MOS mirrors
+### 作业重点 4　三组 MOS 电流镜【必看】 · Homework 4 — Three MOS mirrors
 
 **English**　(a) Calculate the mirror ratio for the MOS current mirrors in the figure here for $\lambda=0$. (b) For $\lambda=0.02\,\mathrm{V^{-1}}$ if $V_{TN}=1\,\mathrm V$, $K'_n=25\,\mathrm{\mu A/V^2}$, and $I_{REF}=50\,\mathrm{\mu A}$.
 
@@ -3804,7 +3804,7 @@ $$
 
 原课件 / Source PDF · 10_ActiveLoad (1).pdf · 15 页 / pages
 
-### 10.1 为什么用电流镜做负载 · Replacing the resistor
+### 10.1 为什么用电流镜做负载【速看】 · Replacing the resistor
 
 *课件 PDF 页 / Source PDF pp. 1–6*
 
@@ -3820,9 +3820,9 @@ $$
 
 <a id="practice-10-2"></a>
 
-### 10.2 从节点方程推到增益 · From KCL to gain
+### 10.2 从节点方程推到增益【必看】 · From KCL to gain
 
-> **巩固练习 07**　在输出端画两只管的输出电阻，用节点方程求空载增益。接着做 10.3 的两种外接负载，比较衰减。  
+> **专项练习 07**　在输出端画两只管的输出电阻，用节点方程求空载增益。接着做 10.3 的两种外接负载，比较衰减。  
 > Derive the open-circuit gain, then repeat with each external load.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 7–10*
@@ -3858,7 +3858,7 @@ $$
 
 
 
-### 10.3 接入负载以后 · Loaded gain and attenuation
+### 10.3 接入负载以后【必看】 · Loaded gain and attenuation
 
 *课件 PDF 页 / Source PDF pp. 11–15*
 
@@ -3904,7 +3904,7 @@ Calculate output resistance, three loaded gains and swings, and the minimum load
 
 原课件 / Source PDF · 11_FreqResp.pdf · 21 页 / pages
 
-### 11.1 从曲线读通频带 · Reading the response curve
+### 11.1 从曲线读通频带【速看】 · Reading the response curve
 
 *课件 PDF 页 / Source PDF pp. 1–5*
 
@@ -3936,7 +3936,7 @@ Find the corner level, midband magnitude, bandwidth and gain–bandwidth product
 
 
 
-### 11.2 三个低频电容分别看见什么 · Short-circuit time constants
+### 11.2 三个低频电容分别看见什么【必看】 · Short-circuit time constants
 
 *课件 PDF 页 / Source PDF pp. 6–10*
 
@@ -3972,9 +3972,9 @@ $$
 
 <a id="practice-11-3"></a>
 
-### 11.3 设计下限 100 Hz · Designing the lower corner
+### 11.3 设计下限 100 Hz【必看】 · Designing the lower corner
 
-> **优先练习 05**　分别画出三只电容看到的电阻。按本例 10%、80%、10% 分配频率，选值后代回验证。  
+> **专项练习 05**　分别画出三只电容看到的电阻。按本例 10%、80%、10% 分配频率，选值后代回验证。  
 > Find the three resistances and recheck the lower corner after rounding.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 11–12*
@@ -4004,7 +4004,7 @@ Find the three resistances and capacitances. Recheck the rounded design and loca
 
 
 
-### 11.4 高频模型与米勒效应 · High-frequency model and Miller effect
+### 11.4 高频模型与米勒效应【必看】 · High-frequency model and Miller effect
 
 *课件 PDF 页 / Source PDF pp. 13–18*
 
@@ -4034,9 +4034,9 @@ $$
 
 <a id="practice-11-5"></a>
 
-### 11.5 从器件参数求上限 · Full upper-corner example
+### 11.5 从器件参数求上限【必看】 · Full upper-corner example
 
-> **优先练习 04**　区分跨接电容两端的内部增益与从信号源到输出的增益。
+> **专项练习 04**　区分跨接电容两端的内部增益与从信号源到输出的增益。
 > Use the gain across the feedback capacitor for Miller multiplication.　[↑ 复习重点](#priorities)
 
 *课件 PDF 页 / Source PDF pp. 19–20*
@@ -4076,7 +4076,7 @@ Draw the high-frequency model. Find the source-to-load gain, intrinsic and Mille
 
 
 
-### 11.6 课后拓展：换一种组态 · Comparing configurations
+### 11.6 课后拓展：换一种组态【暂时跳过】 · Comparing configurations
 
 *课件 PDF 页 / Source PDF pp. 21*
 
@@ -4117,7 +4117,7 @@ Find the input capacitance contribution for each gain and discuss bandwidth.
 ---
 
 <a id="hw3-freq"></a>
-### 作业重点 3　从单只电容到整机设计 · Homework 3 — Frequency response
+### 作业重点 3　从单只电容到整机设计【必看】 · Homework 3 — Frequency response
 
 **已知 / Given**　图 A 的 Rin＝77.9 kΩ，Rout＝21.9 kΩ，gm＝9.80 mS，RI＝2 kΩ，R₃＝100 kΩ，RE＝3 kΩ，R₄＝10 kΩ。
 
