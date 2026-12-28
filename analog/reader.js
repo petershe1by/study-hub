@@ -69,7 +69,8 @@ $('main').addEventListener('click',e=>{
  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!viewer.showModal)return
  e.preventDefault()
  const match=a.href.match(/(ch\d+|review)_p0*(\d+)\.jpg$/)
- const label=match?(match[1]==='review'?'期末复习':match[1]==='ch07'?'第 7–8 章':'第 '+Number(match[1].slice(2))+' 章')+' · 第 '+match[2]+' 页':a.textContent
+ const y26=a.href.match(/y26_(\d+)_(\d+)\.jpg$/)
+ const label=y26?'26 年 · '+document.getElementById('pdf26-'+y26[1]).textContent.split(' · ')[0]+' · 第 '+y26[2]+' 页':match?(match[1]==='review'?'25 年期末复习':match[1]==='ch07'?'第 7–8 章':'第 '+Number(match[1].slice(2))+' 章')+' · 第 '+match[2]+' 页':a.textContent
  caption.textContent=img.alt=a.querySelector('img')?.alt||label
  $('dialog a').href=img.src=a.href
  setZoom(false)
