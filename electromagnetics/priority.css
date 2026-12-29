@@ -1,0 +1,8 @@
+.rank{font:600 12px/1.6 "Microsoft YaHei",sans-serif;display:inline-block;vertical-align:middle;padding:1px 7px;letter-spacing:0;border-radius:4px;white-space:nowrap;margin:0 7px 2px 0}
+.r0{color:#005c4f;background:#d5f1e6}.r1{color:#774305;background:#fff0ce}.r2{color:#48576b;background:#e8edf2}
+nav .rank{font-size:11px;padding:0 4px;margin-right:4px}nav a[hidden],nav details[hidden]{display:none}
+.ranknote{font-size:14px;line-height:1.65;margin:6px 0 14px;color:#365262}
+h3:has(+.ranknote),h4:has(+.ranknote){margin-bottom:5px}
+.rankbox{border-left:4px solid #08766b;background:#f1f7f6;padding:14px 18px;margin:15px 0;font-size:14px;line-height:1.85}
+.rankbox a{font-weight:bold}.rankbox p{margin:5px 0}
+@media print{.rank{border:1px solid currentColor}}

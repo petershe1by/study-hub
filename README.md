@@ -1,6 +1,6 @@
 # 复习书架
 
-**[打开复习书架](https://petershe1by.github.io/study-hub/)**　·　[直接阅读电磁场理论复习课重点讲解](https://petershe1by.github.io/study-hub/electromagnetics/)
+**[打开复习书架](https://petershe1by.github.io/study-hub/)**　·　[阅读电磁场理论逐章讲解](https://petershe1by.github.io/study-hub/electromagnetics/)
 
 如需离线复习，可[下载完整书架 ZIP](https://github.com/petershe1by/study-hub/archive/refs/heads/main.zip)，解压后打开根目录的 `index.html`。
 
@@ -9,7 +9,7 @@
 
 | 资料 | 快速入口 | 文件与代码 |
 | --- | --- | --- |
-| [电磁场理论](electromagnetics/) | [复习课重点讲解](electromagnetics/) | [合订本](electromagnetics/review.pdf) |
+| [电磁场理论](electromagnetics/) | [日常板书](electromagnetics/boards.html) · [期末复习](electromagnetics/review.html) | [合订本](electromagnetics/review.pdf) |
 | [大学物理下 · 双语讲义](https://petershe1by.github.io/university-physics-ii-review/) | [振动](https://petershe1by.github.io/university-physics-ii-review/#chapter-9) · [波动](https://petershe1by.github.io/university-physics-ii-review/#chapter-10) · [光学](https://petershe1by.github.io/university-physics-ii-review/#chapter-11) · [气体动理论](https://petershe1by.github.io/university-physics-ii-review/#chapter-12) · [热力学](https://petershe1by.github.io/university-physics-ii-review/#chapter-13) · [相对论](https://petershe1by.github.io/university-physics-ii-review/#chapter-14) · [量子物理](https://petershe1by.github.io/university-physics-ii-review/#quantum-review) | [源码](https://github.com/petershe1by/university-physics-ii-review) |
 | [应用电磁学基础 · 第 8 版双语书房](https://petershe1by.github.io/applied-electromagnetics-bilingual/) | [传输线](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=61) · [矢量分析](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=145) · [静电学](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=187) · [静磁学](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=242) · [时变场](https://petershe1by.github.io/applied-electromagnetics-bilingual/#page=287) | [源码](https://github.com/petershe1by/applied-electromagnetics-bilingual) |
 | [微纳电子材料与器件 · 绪论至第 5 章](https://petershe1by.github.io/study-hub/microelectronics/) | [纳米效应](https://petershe1by.github.io/study-hub/microelectronics/#effects) · [半导体能带](https://petershe1by.github.io/study-hub/microelectronics/#bands) · [显微成像](https://petershe1by.github.io/study-hub/microelectronics/#stm) · [低维材料](https://petershe1by.github.io/study-hub/microelectronics/#carbon) · [光电器件](https://petershe1by.github.io/study-hub/microelectronics/#oled) · [光伏计算](https://petershe1by.github.io/study-hub/microelectronics/#efficiency) · [下载 PDF](https://petershe1by.github.io/study-hub/microelectronics/handout.pdf) | [讲义目录](microelectronics/) |
